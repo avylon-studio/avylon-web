@@ -271,7 +271,7 @@
           <label><span class="oculto">Mensaje</span><textarea name="mensaje" placeholder="Cuéntanos a qué se dedica tu negocio y qué te gustaría mejorar"></textarea></label>
           <button class="btn negro" type="submit">Enviar mensaje</button>
         </form>
-        <p class="correo">O escríbenos a <a href="mailto:hola@avylon.es">hola@avylon.es</a></p>
+        <p class="correo">O escríbenos a <a href="mailto:avylon.solutions@gmail.com">avylon.solutions@gmail.com</a></p>
       </div>
     </section>
 
@@ -290,7 +290,7 @@
     const d = new FormData(this);
     const asunto = 'Contacto web: ' + d.get('servicio');
     const cuerpo = 'Nombre: ' + d.get('nombre') + '\nCorreo: ' + d.get('email') + '\nNecesito: ' + d.get('servicio') + '\n\n' + d.get('mensaje');
-    location.href = 'mailto:hola@avylon.es?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
+    location.href = 'mailto:avylon.solutions@gmail.com?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
   });
 </script>
 
