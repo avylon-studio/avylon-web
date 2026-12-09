@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avylon | Webs, software y automatizaciones en Pamplona</title>
+<meta name="description" content="Avylon resuelve lo digital de tu negocio: páginas web, software a medida, automatizaciones, redes sociales y mantenimiento. Desde Pamplona.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blanco:#FFFFFF;
+    --gris:#F5F5F7;
+    --linea:#E3E3E6;
+    --tinta:#1D1D1F;
+    --suave:#6E6E73;
+    --max:1120px;
+    --gutter:clamp(16px,4vw,40px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--blanco);color:var(--tinta);font-family:"Outfit",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.55;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--tinta);outline-offset:3px;border-radius:6px}
+  h1,h2,h3{font-weight:500;letter-spacing:-.02em;line-height:1.08}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+
+  #gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+  .no-gl #gl{display:none}
+
+  /* Navegación */
+  header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(255,255,255,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid transparent;transition:border-color .3s}
+  header.borde{border-color:var(--linea)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:56px}
+  .logo{display:flex;color:var(--tinta)}
+  .logo .wordmark{height:14px;width:auto}
+  .nav ul{display:flex;gap:32px;list-style:none;font-size:14px;color:var(--suave)}
+  .nav ul a:hover{color:var(--tinta)}
+  .nav .mini{font-size:14px;font-weight:500}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-width:200px;height:48px;padding:0 28px;border-radius:999px;font-weight:500;font-size:15px;border:0;cursor:pointer;font-family:inherit;transition:background .2s,transform .2s}
+  .btn.negro{background:var(--tinta);color:var(--blanco)}
+  .btn.negro:hover{background:#000}
+  .btn.claro{background:rgba(245,245,247,.9);color:var(--tinta);backdrop-filter:blur(10px)}
+  .btn.claro:hover{background:var(--linea)}
+  .btn:active{transform:scale(.98)}
+
+  /* El viaje: el scroll mueve la cámara por el túnel */
+  #viaje{position:relative;height:520vh;z-index:1}
+  .escenario{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;pointer-events:none}
+  .capa{grid-area:1/1;text-align:center;padding:0 var(--gutter);opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .capa.on{opacity:1;transform:none}
+  .capa.on a{pointer-events:auto}
+  .marca{line-height:0}
+  .marca .wordmark{width:min(78vw,620px);height:auto;filter:drop-shadow(0 0 18px #fff) drop-shadow(0 0 18px #fff)}
+  .marca .wordmark g{stroke-width:3.8}
+  .lema{font-size:clamp(18px,2.2vw,24px);color:var(--suave);margin-top:28px;letter-spacing:-.01em;text-shadow:0 0 24px #fff,0 0 24px #fff}
+  .frase{font-size:clamp(36px,5.6vw,72px);font-weight:500;letter-spacing:-.025em;line-height:1.08;max-width:15ch;margin:0 auto;text-shadow:0 0 40px #fff,0 0 60px #fff}
+  .acciones{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:36px}
+  .pista{position:absolute;bottom:28px;left:0;right:0;text-align:center;font-size:13px;color:var(--suave);transition:opacity .4s}
+  .pista span{display:block;width:1px;height:32px;margin:10px auto 0;background:linear-gradient(var(--suave),transparent)}
+
+  /* Contenido */
+  .contenido{position:relative;z-index:1;background:var(--blanco)}
+  section{padding:clamp(88px,12vw,144px) 0}
+  .cabeza{text-align:center;margin-bottom:clamp(40px,6vw,72px)}
+  .cabeza h2{font-size:clamp(40px,6vw,72px)}
+  .cabeza p{font-size:clamp(18px,2vw,21px);color:var(--suave);margin-top:14px}
+
+  /* Servicios en mosaico */
+  .mosaico{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+  .pieza{background:var(--gris);border-radius:28px;padding:clamp(28px,3.4vw,44px);min-height:380px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+  .pieza h3{font-size:clamp(28px,3vw,40px)}
+  .pieza p{color:var(--suave);margin-top:10px;max-width:34ch}
+  .p-web{grid-column:span 4}
+  .p-soft{grid-column:span 2}
+  .p-auto,.p-redes{grid-column:span 3}
+  .p-mant{grid-column:span 6;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px;min-height:0;align-content:center;grid-template-rows:auto auto}
+  .p-mant .ilu{grid-column:2;grid-row:1/3;margin:0;padding:0;align-self:center}
+  .p-mant h3{align-self:end}
+  .p-mant p{align-self:start}
+  .p-oscura{background:var(--tinta);color:var(--blanco)}
+  .p-oscura p{color:#A1A1A6}
+  .ilu{margin-top:auto;padding-top:32px}
+
+  .ventana{background:var(--blanco);border-radius:14px;box-shadow:0 20px 40px -20px rgba(0,0,0,.18);height:170px;position:relative;margin-right:-12%}
+  .ventana::before{content:"";position:absolute;left:16px;top:14px;width:42px;height:8px;background:radial-gradient(circle,#D2D2D7 3.5px,transparent 4px) 0 0/14px 8px repeat-x}
+  .ventana i{position:absolute;left:16px;background:var(--gris);border-radius:6px;display:block}
+  .ventana i:nth-child(1){top:44px;width:46%;height:22px;background:var(--tinta)}
+  .ventana i:nth-child(2){top:78px;width:34%;height:10px}
+  .ventana i:nth-child(3){top:96px;width:28%;height:10px}
+  .ventana i:nth-child(4){left:auto;right:16px;top:44px;width:36%;height:110px}
+  .rejilla{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .rejilla span{aspect-ratio:1;border-radius:10px;background:var(--blanco)}
+  .rejilla span.sel{background:var(--tinta)}
+  .flujo{display:flex;align-items:center}
+  .flujo b{width:44px;height:44px;border-radius:50%;background:#2C2C2E;flex:none}
+  .flujo b.on{background:var(--blanco)}
+  .flujo em{flex:1;height:2px;background:#3A3A3C}
+  .publis{display:flex;gap:10px}
+  .publis span{flex:1;aspect-ratio:4/5;border-radius:12px;background:var(--blanco)}
+  .publis span:nth-child(2){background:var(--tinta)}
+  .estado li{list-style:none;display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--linea);font-size:15px}
+  .estado li b{font-weight:500;color:#1E8E3E}
+
+  .proceso{background:var(--gris)}
+  .pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,40px);list-style:none;counter-reset:paso}
+  .pasos li{counter-increment:paso;border-top:1px solid #D2D2D7;padding-top:24px}
+  .pasos li::before{content:counter(paso);display:block;font-size:15px;color:var(--suave);margin-bottom:28px}
+  .pasos h3{font-size:24px;margin-bottom:8px}
+  .pasos p{color:var(--suave);font-size:16px}
+
+  .nombre{text-align:center}
+  .nombre blockquote{font-size:clamp(30px,4.4vw,52px);font-weight:400;letter-spacing:-.02em;line-height:1.18;max-width:20ch;margin:0 auto}
+  .nombre p{color:var(--suave);max-width:56ch;margin:28px auto 0;font-size:18px}
+
+  .contacto{border-top:1px solid var(--linea)}
+  form{max-width:560px;margin:0 auto;display:grid;gap:14px}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  input,textarea,select{width:100%;font:inherit;font-size:16px;padding:16px 18px;border-radius:14px;border:1px solid transparent;background:var(--gris);color:var(--tinta);appearance:none}
+  select{background-image:linear-gradient(45deg,transparent 50%,var(--suave) 50%),linear-gradient(135deg,var(--suave) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--tinta);background-color:var(--blanco)}
+  textarea{min-height:150px;resize:vertical}
+  .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  form .btn{justify-self:center;margin-top:10px}
+  .correo{text-align:center;color:var(--suave);margin-top:24px;font-size:15px}
+  .correo a{color:var(--tinta);text-decoration:underline;text-underline-offset:3px}
+
+  footer{background:var(--gris);padding:24px 0;font-size:13px;color:var(--suave)}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  @media (max-width:900px){
+    .nav ul{display:none}
+    .p-web,.p-soft,.p-auto,.p-redes,.p-mant{grid-column:span 6}
+    .p-mant{display:flex}
+    .p-mant .ilu{margin-top:auto;padding-top:32px}
+    .pieza{min-height:320px}
+    .pasos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:560px){
+    .pasos{grid-template-columns:1fr}
+    .dos{grid-template-columns:1fr}
+    .btn{min-width:0;width:100%}
+    .acciones{width:100%;max-width:340px;margin-left:auto;margin-right:auto}
+  }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header id="cabecera">
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="Avylon, inicio"><svg class="wordmark" viewBox="-2 -2 398 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.4" stroke-linejoin="miter"><path d="M0 40 L24 0 L48 40"/><path d="M68 0 L92 40 L116 0"/><path d="M136 0 L160 21 L184 0 M160 21 V40"/><path d="M206 0 V40 H246"/><rect x="266" y="0" width="58" height="40" rx="9"/><path d="M346 40 V0 L394 40 V0"/></g></svg></a>
+    <ul>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#proceso">Proceso</a></li>
+      <li><a href="#nombre">Nosotros</a></li>
+    </ul>
+    <a href="#contacto" class="mini">Contacto</a>
+  </div>
+</header>
+
+<main>
+  <div id="viaje">
+    <div class="escenario">
+      <div class="capa on" data-desde="0" data-hasta=".16">
+        <h1 class="marca"><span class="oculto">Avylon</span><svg class="wordmark" viewBox="-2 -2 398 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.4" stroke-linejoin="miter"><path d="M0 40 L24 0 L48 40"/><path d="M68 0 L92 40 L116 0"/><path d="M136 0 L160 21 L184 0 M160 21 V40"/><path d="M206 0 V40 H246"/><rect x="266" y="0" width="58" height="40" rx="9"/><path d="M346 40 V0 L394 40 V0"/></g></svg></h1>
+        <p class="lema">Webs, software y automatizaciones. Hechos a medida.</p>
+      </div>
+      <div class="capa" data-desde=".26" data-hasta=".48">
+        <p class="frase">Cada negocio tiene un problema distinto.</p>
+      </div>
+      <div class="capa" data-desde=".56" data-hasta=".78">
+        <p class="frase">Nosotros construimos la solución para el tuyo.</p>
+      </div>
+      <div class="capa" data-desde=".88" data-hasta="1.01">
+        <p class="frase">Bienvenido a Avylon.</p>
+        <div class="acciones">
+          <a href="#contacto" class="btn negro">Pedir presupuesto</a>
+          <a href="#servicios" class="btn claro">Ver servicios</a>
+        </div>
+      </div>
+      <p class="pista" id="pista">Desliza para entrar<span></span></p>
+    </div>
+  </div>
+
+  <div class="contenido">
+    <section id="servicios">
+      <div class="wrap">
+        <div class="cabeza">
+          <h2>Todo lo digital. En un sitio.</h2>
+          <p>Lo que necesites, diseñado y construido por el mismo equipo.</p>
+        </div>
+        <div class="mosaico">
+          <article class="pieza p-web">
+            <h3>Páginas web</h3>
+            <p>Rápidas, bonitas y pensadas para que te encuentren y te escriban.</p>
+            <div class="ilu"><div class="ventana"><i></i><i></i><i></i><i></i></div></div>
+          </article>
+          <article class="pieza p-soft">
+            <h3>Software a medida</h3>
+            <p>Reservas, clientes, paneles. Hecho para cómo trabajas tú.</p>
+            <div class="ilu rejilla"><span></span><span></span><span class="sel"></span><span></span><span></span><span></span><span></span><span class="sel"></span></div>
+          </article>
+          <article class="pieza p-auto p-oscura">
+            <h3>Automatizaciones</h3>
+            <p>Correos, facturas y citas que funcionan solos.</p>
+            <div class="ilu flujo"><b class="on"></b><em></em><b></b><em></em><b class="on"></b></div>
+          </article>
+          <article class="pieza p-redes">
+            <h3>Redes sociales</h3>
+            <p>Contenido con criterio, cada semana, sin que lo pienses.</p>
+            <div class="ilu publis"><span></span><span></span><span></span></div>
+          </article>
+          <article class="pieza p-mant">
+            <h3>Mantenimiento</h3>
+            <p>Tu web siempre al día, segura y funcionando.</p>
+            <ul class="ilu estado"><li>Web <b>Online</b></li><li>Copia de seguridad <b>Hecha</b></li><li>Seguridad <b>Al día</b></li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="proceso" id="proceso">
+      <div class="wrap">
+        <div class="cabeza"><h2>Así de simple.</h2></div>
+        <ol class="pasos">
+          <li><h3>Nos cuentas</h3><p>Una charla sin compromiso sobre tu negocio y lo que no te funciona.</p></li>
+          <li><h3>Te proponemos</h3><p>Una solución concreta, con plazos y un precio cerrado.</p></li>
+          <li><h3>Lo construimos</h3><p>Ves los avances y opinas por el camino.</p></li>
+          <li><h3>Lo cuidamos</h3><p>Seguimos a tu lado después de la entrega.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="nombre" id="nombre">
+      <div class="wrap">
+        <blockquote>Avalon era la isla donde se forjaban las armas de los héroes.</blockquote>
+        <p>Y adonde volvían para curarse. Avylon nace con esa idea: forjamos las herramientas digitales de cada negocio y arreglamos lo que no funciona. Desde Pamplona.</p>
+      </div>
+    </section>
+
+    <section class="contacto" id="contacto">
+      <div class="wrap">
+        <div class="cabeza">
+          <h2>Hablemos.</h2>
+          <p>Te respondemos en menos de 24 horas.</p>
+        </div>
+        <form id="form-contacto">
+          <div class="dos">
+            <label><span class="oculto">Nombre</span><input name="nombre" placeholder="Nombre" autocomplete="name" required></label>
+            <label><span class="oculto">Correo electrónico</span><input name="email" type="email" placeholder="Correo electrónico" autocomplete="email" required></label>
+          </div>
+          <label><span class="oculto">Qué necesitas</span>
+            <select name="servicio">
+              <option>Una página web</option>
+              <option>Software a medida</option>
+              <option>Automatizar tareas</option>
+              <option>Redes sociales</option>
+              <option>Mantenimiento web</option>
+              <option>No lo tengo claro</option>
+            </select>
+          </label>
+          <label><span class="oculto">Mensaje</span><textarea name="mensaje" placeholder="Cuéntanos a qué se dedica tu negocio y qué te gustaría mejorar"></textarea></label>
+          <button class="btn negro" type="submit">Enviar mensaje</button>
+        </form>
+        <p class="correo">O escríbenos a <a href="mailto:hola@avylon.es">hola@avylon.es</a></p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <span>Avylon · Pamplona</span>
+        <span>© 2026 Avylon</span>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<script>
+  document.getElementById('form-contacto').addEventListener('submit', function(e){
+    e.preventDefault();
+    const d = new FormData(this);
+    const asunto = 'Contacto web: ' + d.get('servicio');
+    const cuerpo = 'Nombre: ' + d.get('nombre') + '\nCorreo: ' + d.get('email') + '\nNecesito: ' + d.get('servicio') + '\n\n' + d.get('mensaje');
+    location.href = 'mailto:hola@avylon.es?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
+  });
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const viaje = document.getElementById('viaje');
+const capas = [...document.querySelectorAll('.capa')];
+const pista = document.getElementById('pista');
+const cabecera = document.getElementById('cabecera');
+
+let objetivo = 0, progreso = 0;
+function leerScroll(){
+  const r = viaje.getBoundingClientRect();
+  objetivo = Math.min(1, Math.max(0, -r.top / (viaje.offsetHeight - innerHeight)));
+  cabecera.classList.toggle('borde', r.bottom < innerHeight * .5);
+}
+addEventListener('scroll', leerScroll, {passive:true});
+leerScroll();
+
+function actualizarCapas(p){
+  capas.forEach(c => c.classList.toggle('on', p >= +c.dataset.desde && p < +c.dataset.hasta));
+  pista.style.opacity = p < .04 ? 1 : 0;
+}
+
+const canvas = document.getElementById('gl');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({canvas, antialias:true}); }
+catch (e) { document.documentElement.classList.add('no-gl'); }
+
+if (renderer) {
+  await document.fonts.ready;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.4;
+
+  const BLANCO = new THREE.Color('#FFFFFF');
+  const scene = new THREE.Scene();
+  scene.background = BLANCO;
+  scene.fog = new THREE.Fog(BLANCO, 6, 34);
+
+  const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, .1, 120);
+  camera.position.set(0, 0, 5);
+
+  // Tarjetas limpias: bocetos de lo que hacemos
+  const temas = [
+    {t:'Páginas web', tipo:'web'}, {t:'Tienda online', tipo:'tienda'},
+    {t:'Reservas', tipo:'app'}, {t:'Automatizaciones', tipo:'flujo'},
+    {t:'Redes sociales', tipo:'social'}, {t:'Panel de clientes', tipo:'panel'},
+    {t:'Mantenimiento', tipo:'estado'}, {t:'Software a medida', tipo:'app'},
+    {t:'Facturas automáticas', tipo:'flujo'}, {t:'Tu marca', tipo:'marca'}
+  ];
+  const paletas = [
+    {fondo:'#FFFFFF', tinta:'#1D1D1F', acento:'#1D1D1F', suave:'#EDEDF0', borde:'#E3E3E6'},
+    {fondo:'#F5F5F7', tinta:'#1D1D1F', acento:'#1D1D1F', suave:'#FFFFFF', borde:'#E3E3E6'},
+    {fondo:'#FFFFFF', tinta:'#1D1D1F', acento:'#86868B', suave:'#F5F5F7', borde:'#E3E3E6'},
+    {fondo:'#1D1D1F', tinta:'#F5F5F7', acento:'#F5F5F7', suave:'#2C2C2E', borde:'#1D1D1F'}
+  ];
+  const rr = (x, a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, r); x.fill(); };
+
+  function textura(tema, pal){
+    const W = 640, H = 400, c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const x = c.getContext('2d');
+    x.fillStyle = pal.borde; rr(x, 0, 0, W, H, 34);
+    x.fillStyle = pal.fondo; rr(x, 2, 2, W - 4, H - 4, 32);
+    [34, 56, 78].forEach(cx => { x.fillStyle = pal.tinta; x.globalAlpha = .18; x.beginPath(); x.arc(cx, 32, 6, 0, 7); x.fill(); });
+    x.globalAlpha = 1;
+    x.fillStyle = pal.tinta; x.font = '500 40px Outfit, system-ui, sans-serif';
+    x.fillText(tema.t, 36, 112);
+    x.globalAlpha = .14; rr(x, 36, 136, 280, 10, 5); rr(x, 36, 156, 200, 10, 5); x.globalAlpha = 1;
+    x.fillStyle = pal.acento;
+    switch (tema.tipo) {
+      case 'web': rr(x, 36, 196, 150, 44, 22); x.fillStyle = pal.suave; rr(x, 360, 76, 244, 288, 20); break;
+      case 'tienda': for (let i=0;i<3;i++){ x.fillStyle = pal.suave; rr(x, 36+i*196, 200, 176, 150, 16); x.fillStyle = pal.acento; rr(x, 52+i*196, 310, 64, 20, 10);} break;
+      case 'app': for (let r=0;r<3;r++) for (let k=0;k<7;k++){ x.fillStyle = (r*7+k)%6===2 ? pal.acento : pal.suave; rr(x, 36+k*82, 200+r*56, 70, 44, 12);} break;
+      case 'flujo': { const ys=[262,230,282,246]; x.strokeStyle = pal.acento; x.globalAlpha=.35; x.lineWidth = 3; x.beginPath();
+        ys.forEach((y,i)=>{ const px=72+i*165; i?x.lineTo(px,y):x.moveTo(px,y); }); x.stroke(); x.globalAlpha=1;
+        ys.forEach((y,i)=>{ x.fillStyle = i%3===0?pal.acento:pal.suave; x.beginPath(); x.arc(72+i*165, y, 18, 0, 7); x.fill(); }); break; }
+      case 'social': for (let i=0;i<3;i++){ x.fillStyle = i===1?pal.acento:pal.suave; rr(x, 36+i*196, 192, 176, 176, 16);} break;
+      case 'panel': [60,110,80,150,120,170].forEach((h,i)=>{ x.fillStyle = i===5?pal.acento:pal.suave; rr(x, 40+i*94, 360-h, 64, h, 10); }); break;
+      case 'estado': ['Online','Copia de seguridad','Seguridad'].forEach((s,i)=>{ x.fillStyle = '#34C759'; x.beginPath(); x.arc(50, 214+i*52, 8, 0, 7); x.fill(); x.fillStyle = pal.tinta; x.font='500 26px Outfit, sans-serif'; x.fillText(s, 74, 223+i*52); }); break;
+      case 'marca': x.fillStyle = pal.tinta; x.font = '400 150px Outfit, sans-serif'; x.fillText('Aa', 32, 352); x.fillStyle = pal.suave; x.beginPath(); x.arc(484, 270, 84, 0, 7); x.fill(); break;
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    return tex;
+  }
+
+  // ===== TUS TRABAJOS REALES =====
+  // Pon las fotos (.jpg, .png, .webp) y vídeos (.mp4) en la carpeta "trabajos" junto a este archivo
+  // y añade aquí sus nombres. Aparecen en una de cada tres tarjetas del túnel.
+  const TRABAJOS = [
+    // Vídeos navegando por tus webs (y alguna foto), alternados
+    'trabajos/ecomvault-web.mp4',
+    'trabajos/zelta-portada.mp4',
+    'trabajos/nitida-web.mp4',
+    'trabajos/cafe-carta.mp4',
+    'trabajos/portfolio-branding-web.mp4',
+    'trabajos/zelta-valores.mp4',
+    'trabajos/cafe-portada.mp4',
+    'trabajos/portfolio-proyectos.mp4',
+    'trabajos/ecomvault-web.mp4',
+    'trabajos/zelta-scroll.mp4',
+    'trabajos/nitida-web.mp4',
+    'trabajos/cafe-final.mp4',
+    'trabajos/portfolio-portada.mp4',
+    'trabajos/zelta-final.mp4',
+    'trabajos/cafe-fotos.jpg',
+    'trabajos/portfolio-posters.jpg',
+    'trabajos/portfolio-webs.jpg',
+    'trabajos/zelta-servicios.jpg',
+  ];
+
+  // Máscara de esquinas redondeadas para fotos y vídeos
+  const mc = document.createElement('canvas'); mc.width = 640; mc.height = 400;
+  const mx2 = mc.getContext('2d'); mx2.fillStyle = '#000'; mx2.fillRect(0, 0, 640, 400);
+  mx2.fillStyle = '#fff'; mx2.beginPath(); mx2.roundRect(0, 0, 640, 400, 34); mx2.fill();
+  const mascara = new THREE.CanvasTexture(mc);
+
+  // Recorta la foto o el vídeo para que llene la tarjeta sin deformarse
+  function encajar(tex, w, h){
+    const r = (w / h) / (3.1 / 1.94);
+    if (r > 1) { tex.repeat.set(1 / r, 1); tex.offset.set((1 - 1 / r) / 2, 0); }
+    else { tex.repeat.set(1, r); tex.offset.set(0, (1 - r) / 2); }
+  }
+  const cargador = new THREE.TextureLoader();
+  const texturasReales = TRABAJOS.map(src => {
+    let tex;
+    if (/\.(mp4|webm|mov)$/i.test(src)) {
+      const v = document.createElement('video');
+      Object.assign(v, {src, muted: true, loop: true, playsInline: true, autoplay: true, crossOrigin: 'anonymous'});
+      v.addEventListener('loadedmetadata', () => encajar(tex, v.videoWidth, v.videoHeight));
+      v.play().catch(() => {});
+      tex = new THREE.VideoTexture(v);
+    } else {
+      tex = cargador.load(src, t => encajar(t, t.image.width, t.image.height));
+    }
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  });
+  let real = 0;
+
+  const ANILLOS = 13, POR_ANILLO = 10, RADIO = 5.4, SEP = 4, LARGO = ANILLOS * SEP;
+  const tunel = new THREE.Group();
+  scene.add(tunel);
+  const geo = new THREE.PlaneGeometry(3.1, 1.94);
+  const texturas = [];
+  temas.forEach((t, i) => paletas.forEach((p, j) => texturas.push(textura(t, paletas[(i + j) % paletas.length]))));
+  let n = 0;
+  for (let a = 0; a < ANILLOS; a++) {
+    for (let k = 0; k < POR_ANILLO; k++) {
+      if ((a * 7 + k * 3) % 11 === 0) { n++; continue; }
+      const pivote = new THREE.Group();
+      pivote.position.z = -a * SEP - (k % 2) * SEP * .5;
+      pivote.rotation.z = (k / POR_ANILLO) * Math.PI * 2 + a * .31;
+      // pocas tarjetas oscuras: el blanco manda
+      const idx = (n * 7) % texturas.length;
+      const tex = (idx % 4 === 3 && n % 3) ? texturas[idx - 1] : texturas[idx];
+      const usarReal = texturasReales.length && n % 3 === 0;
+      const material = usarReal
+        ? new THREE.MeshBasicMaterial({map: texturasReales[real++ % texturasReales.length], alphaMap: mascara, side: THREE.DoubleSide, transparent: true, alphaTest: .5})
+        : new THREE.MeshBasicMaterial({map: tex, side: THREE.DoubleSide, transparent: true, alphaTest: .5});
+      const tarjeta = new THREE.Mesh(geo, material);
+      tarjeta.position.x = RADIO + ((n * 13) % 5) * .12;
+      tarjeta.rotation.y = -Math.PI / 2;
+      tarjeta.rotation.x = (((n * 5) % 7) - 3) * .04;
+      pivote.add(tarjeta);
+      tunel.add(pivote);
+      n++;
+    }
+  }
+
+  let mx = 0, my = 0;
+  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+  addEventListener('resize', () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+    leerScroll();
+  });
+
+  const reloj = new THREE.Clock();
+  let visible = true;
+  (function frame(){
+    requestAnimationFrame(frame);
+    const t = reduce ? 0 : reloj.getElapsedTime();
+    progreso += (objetivo - progreso) * (reduce ? 1 : .08);
+    actualizarCapas(progreso);
+    // cuando el contenido tapa la pantalla, no hace falta dibujar
+    visible = viaje.getBoundingClientRect().bottom > 0;
+    if (!visible) return;
+
+    camera.position.z = 5 - progreso * (LARGO + 2.6);
+    camera.position.x += (mx * .6 - camera.position.x) * .05;
+    camera.position.y += (-my * .6 - camera.position.y) * .05;
+    camera.lookAt(camera.position.x * .3, camera.position.y * .3, camera.position.z - 10);
+
+    tunel.rotation.z = progreso * 1.4 + t * .03;
+
+    renderer.render(scene, camera);
+  })();
+} else {
+  addEventListener('scroll', () => actualizarCapas(objetivo), {passive:true});
+  actualizarCapas(objetivo);
+}
+</script>
+</body>
+</html>
