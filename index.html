@@ -281,7 +281,7 @@
   .srv-fijo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);align-items:center;
     padding:70px 0 30px max(var(--gutter),calc((100vw - var(--max)) / 2 + var(--gutter)))}
   .srv-eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:.32em;color:var(--suave)}
-  .srv-num{font-size:clamp(110px,15vw,230px);font-weight:500;line-height:.9;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.4px var(--tinta);margin:18px 0 10px;
+  .srv-num{font-size:clamp(110px,15vw,230px);font-weight:500;line-height:.9;letter-spacing:-.04em;color:#E4E4E8;margin:18px 0 10px;
     font-variant-numeric:tabular-nums}
   .srv-titulo{font-size:clamp(36px,4.6vw,64px);font-weight:500;letter-spacing:-.025em;line-height:1.02}
   .srv-desc{font-size:clamp(17px,1.6vw,20px);color:var(--suave);margin-top:14px;max-width:26em;min-height:3.2em}
@@ -325,7 +325,7 @@
   .pc-pasos li{flex:0 0 clamp(290px,36vw,540px);padding-right:clamp(28px,4vw,64px);opacity:.28;transform:translateY(24px);transition:opacity .8s ease,transform 1s cubic-bezier(.16,.84,.24,1)}
   .pc-pasos li.on{opacity:1;transform:none}
   .pc-num{display:block;font-size:clamp(96px,12vw,190px);font-weight:500;letter-spacing:-.04em;line-height:.9;margin-bottom:26px;color:transparent;
-    -webkit-text-stroke:1.2px var(--tinta);background:linear-gradient(var(--tinta),var(--tinta)) 0 100%/100% 0% no-repeat;-webkit-background-clip:text;background-clip:text;
+    background:linear-gradient(var(--tinta),var(--tinta)) 0 100%/100% 0% no-repeat,linear-gradient(#DCDCE0,#DCDCE0);-webkit-background-clip:text;background-clip:text;
     transition:background-size 1.1s cubic-bezier(.16,.84,.24,1)}
   .pc-pasos li.on .pc-num{background-size:100% 100%}
   .pc-pasos h3{font-size:clamp(24px,2.4vw,34px);font-weight:500;letter-spacing:-.02em;margin-bottom:8px}
@@ -347,7 +347,7 @@
   .cintas{overflow:hidden;margin:0 0 clamp(64px,9vw,120px);user-select:none}
   .cinta{display:flex;white-space:nowrap;font-size:clamp(52px,9vw,150px);font-weight:500;letter-spacing:-.035em;line-height:1.08;will-change:transform}
   .cinta span{flex:none;padding-right:.25em}
-  .cinta.hueca{color:transparent;-webkit-text-stroke:1.2px var(--tinta)}
+  .cinta.hueca{color:#E3E3E6}
 
   /* Contacto: el título llega desde gigante */
   .contacto{overflow:hidden}
