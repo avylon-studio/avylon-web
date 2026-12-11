@@ -1235,6 +1235,7 @@
           <p>Rellena los huecos. Te respondemos en menos de 24 horas.</p>
         </div>
         <form id="form-contacto" class="ct-form" novalidate>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <p class="ct-frase">Hola, soy <label class="hueco"><span class="oculto">Tu nombre</span><input name="nombre" placeholder="tu nombre" autocomplete="name" required></label>.
             Mi negocio se dedica a <label class="hueco"><span class="oculto">A qué se dedica tu negocio</span><input name="negocio" placeholder="lo que hacéis"></label>
             y necesito <label class="hueco sel"><span class="oculto">Qué necesitas</span><select name="servicio">
@@ -1281,10 +1282,23 @@ document.querySelectorAll('.btn').forEach(b => {
     let falta = null;
     f.querySelectorAll('[required]').forEach(el => { const mal = !el.value.trim() || (el.type === 'email' && !el.checkValidity()); el.closest('.hueco').classList.toggle('mal', mal); if (mal && !falta) falta = el; });
     if (falta) { aviso.textContent = falta.type === 'email' ? 'Falta tu correo para poder responderte.' : 'Falta tu nombre.'; falta.focus(); return; }
-    aviso.textContent = 'Abriendo tu correo…';
-    const asunto = 'Contacto web: ' + d.get('servicio');
-    const cuerpo = 'Nombre: ' + d.get('nombre') + '\nCorreo: ' + d.get('email') + '\nNegocio: ' + (d.get('negocio') || '-') + '\nNecesito: ' + d.get('servicio') + '\n\n' + (d.get('mensaje') || '');
-    location.href = 'mailto:avylon.solutions@gmail.com?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
+    // se envía sola: llega directamente a avylon.solutions@gmail.com
+    if (f.dataset.enviando) return; f.dataset.enviando = '1';
+    const boton = document.getElementById('ct-enviar'); boton.disabled = true; boton.style.opacity = '.6';
+    aviso.textContent = 'Enviando…';
+    const datos = {
+      _subject: 'Nuevo contacto web · ' + d.get('servicio') + ' · ' + d.get('nombre'),
+      _template: 'table', _captcha: 'false', _replyto: d.get('email'), _honey: d.get('_honey') || '',
+      Nombre: d.get('nombre'), Correo: d.get('email'), Negocio: d.get('negocio') || '-', Necesita: d.get('servicio'), Mensaje: d.get('mensaje') || '-'
+    };
+    fetch('https://formsubmit.co/ajax/avylon.solutions@gmail.com', {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(datos)})
+      .then(r => r.json()).then(r => {
+        if (String(r.success) !== 'true') throw new Error(r.message || 'error');
+        aviso.textContent = '¡Enviado! Te respondemos en menos de 24 horas.';
+        f.reset(); f.querySelectorAll('.hueco input, .hueco select').forEach(el => el.dispatchEvent(new Event('input')));
+      })
+      .catch(() => { aviso.innerHTML = 'No se ha podido enviar. Escríbenos a <a href="mailto:avylon.solutions@gmail.com">avylon.solutions@gmail.com</a>.'; })
+      .finally(() => { delete f.dataset.enviando; boton.disabled = false; boton.style.opacity = ''; });
   });
 </script>
 
