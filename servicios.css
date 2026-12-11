@@ -56,3 +56,5 @@ footer .base{border-top:1px solid var(--linea);margin-top:28px;padding-top:18px;
 @media (max-width:900px){.rejilla{grid-template-columns:1fr 1fr}.pasos{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){header nav{display:none}.rejilla,.pasos{grid-template-columns:1fr}.acciones .btn{width:100%}}
 @media (max-width:1000px){header nav{display:none}}
+.legales{display:flex;gap:18px;flex-wrap:wrap}
+.legales a:hover{color:var(--tinta)}
