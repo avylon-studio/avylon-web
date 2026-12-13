@@ -1137,13 +1137,13 @@
   .pj-indice button:hover,.pj-indice button.on{opacity:1}
   @media (max-width:900px){
     .pj-pista{height:700vh}
-    .pj-fijo{--mw:calc(100vw - var(--gutter) * 2);--dcha:var(--gutter)}
+    .pj-fijo{--mw:min(calc(100vw - var(--gutter) * 2),calc((100svh - 380px) * 1.6));--dcha:var(--gutter)}
     .pj-textos{left:var(--gutter);right:var(--gutter);width:auto;max-width:none;top:84px;height:190px;transform:none}
     .pj-t{justify-content:flex-start}
     .pj-nombre{font-size:clamp(40px,11vw,62px);margin-top:12px}
     .pj-desc{font-size:15px;margin-top:12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
     .pj-tags{display:none}
-    .pj-m{top:63%}
+    .pj-m{top:calc(290px + (100svh - 370px) / 2);left:calc(50vw - var(--mw) / 2)}
     .pj-sat-h{width:46%;left:-3%;bottom:-22%}
     .pj-sat-v{width:28%;left:-3%;bottom:-26%}
     .pj-indice button{font-size:0;gap:0}
