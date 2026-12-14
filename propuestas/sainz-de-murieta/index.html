@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-visual">
+<title>Clínica Dental Sainz de Murieta · Propuesta de web · Avylon</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Clínica dental en el centro de Pamplona desde 1968. Endodoncia, implantología, periodoncia, ortodoncia, estética dental, cirugía oral y odontología preventiva para niños y adultos.">
+<meta property="og:title" content="Clínica Dental Sainz de Murieta · Su dentista de toda la vida en Pamplona">
+<meta property="og:locale" content="es_ES">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dentist","name":"Clínica Dental Sainz de Murieta","url":"https://dentistas-pamplona.es/","telephone":"+34948223888","email":"isainzdm@infomed.es","foundingDate":"1968",
+"address":{"@type":"PostalAddress","streetAddress":"Calle Francisco Bergamín, 31, bajo","postalCode":"31003","addressLocality":"Pamplona","addressRegion":"Navarra","addressCountry":"ES"},
+"founder":{"@type":"Person","name":"José María Sainz de Murieta"},"employee":[{"@type":"Person","name":"Ignacio Sainz de Murieta","jobTitle":"Odontólogo"},{"@type":"Person","name":"Marta Colomer","jobTitle":"Odontóloga"}],
+"medicalSpecialty":"Dentistry","areaServed":"Pamplona"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--azul:#2F78C4;--cielo:#E7F0FA;--noche:#0E2742;--papel:#FAFCFE;--tinta:#0F2236;--gris:#566778;--linea:rgba(15,34,54,.12);--g:max(6vw,20px);--ser:"Fraunces",Georgia,serif}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;background:var(--papel)}
+body{background:var(--papel);color:var(--tinta);font:17px/1.65 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--ser);font-weight:300;letter-spacing:-.02em;line-height:1.04;font-variation-settings:"SOFT" 50}
+h1 em,h2 em{font-style:italic;color:var(--azul)}
+.band{padding-left:var(--g);padding-right:var(--g)}
+.et{display:inline-flex;align-items:center;gap:12px;font-size:14px;font-weight:600;color:var(--azul);margin-bottom:18px}
+.et::before{content:"";width:22px;height:1.5px;background:currentColor;border-radius:2px}
+:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:16px;height:56px;padding:0 8px 0 26px;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;font:inherit;font-size:15px;font-weight:600;cursor:pointer;overflow:hidden;isolation:isolate;white-space:nowrap;transition:color .5s cubic-bezier(.7,0,.2,1),border-color .5s}
+.btn::before{content:"";position:absolute;inset:-1px;border-radius:inherit;background:var(--bf,var(--azul));transform:translateY(102%);transition:transform .55s cubic-bezier(.7,0,.2,1);z-index:-1}
+.btn:hover::before,.btn:focus-visible::before{transform:none}.btn:hover,.btn:focus-visible{color:var(--bt,#fff);border-color:var(--bf,var(--azul))}
+.btn .o{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:currentColor;flex:none}
+.btn .o svg{width:16px;height:16px;color:var(--bo,var(--papel));transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.btn:hover .o svg{transform:translateX(3px);color:var(--bf,var(--azul))}
+.btn.lleno{background:var(--azul);color:#fff;border-color:var(--azul);--bf:var(--noche)}.btn.lleno .o{background:#fff}.btn.lleno .o svg{color:var(--azul)}
+.btn.lleno:hover .o{background:#fff}.btn.lleno:hover .o svg{color:var(--noche)}
+.btn.claro{--bf:#fff;--bt:var(--noche)}
+.btn.peq{height:44px;padding-left:20px;gap:12px;font-size:14px}.btn.peq .o{width:30px;height:30px}
+.ic{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.cab{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;justify-content:space-between;height:78px;padding:0 var(--g);transition:background .35s,box-shadow .35s}
+.cab.fondo{background:rgba(250,252,254,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--linea)}
+.marca{display:grid;line-height:1}
+.marca b{font-family:var(--ser);font-weight:400;font-size:23px;letter-spacing:-.01em}
+.marca small{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--azul);margin-top:5px}
+.cab nav{display:flex;align-items:center;gap:clamp(18px,2.4vw,34px);font-size:15px;font-weight:500}
+.cab nav > a:not(.btn){position:relative}
+.cab nav > a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:var(--azul);transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.cab nav > a:not(.btn):hover::after{transform:none;transform-origin:left}
+.mn{display:none;position:relative;width:48px;height:48px;border-radius:50%;border:1px solid var(--linea);background:transparent;cursor:pointer;color:var(--tinta);transition:background .45s,border-color .45s,color .45s}
+.mn i{position:absolute;left:14px;width:18px;height:1.5px;border-radius:2px;background:currentColor;transition:transform .55s cubic-bezier(.7,0,.2,1),width .55s cubic-bezier(.7,0,.2,1),top .55s cubic-bezier(.7,0,.2,1)}
+.mn i:nth-child(1){top:19px}.mn i:nth-child(2){top:26px;width:11px}
+.cab.abierto{background:var(--papel)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+.cab.abierto .mn{background:var(--azul);border-color:var(--azul);color:#fff}
+.cab.abierto .mn i:nth-child(1){top:22.5px;transform:rotate(45deg)}.cab.abierto .mn i:nth-child(2){top:22.5px;width:18px;transform:rotate(-45deg)}
+.mn-pie{display:none}
+@media (max-width:900px){
+  .cab nav{position:fixed;inset:78px 0 0;flex-direction:column;align-items:flex-start;gap:0;padding:clamp(24px,5vh,50px) var(--g) 70px;background:var(--papel);font-family:var(--ser);font-weight:300;font-size:clamp(34px,9.5vw,46px);letter-spacing:-.02em;line-height:1.1;clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.7,0,.2,1);overflow-y:auto}
+  .cab.abierto nav{clip-path:inset(0 0 0 0)}
+  .cab nav > a:not(.btn){display:block;width:100%;padding:11px 0;border-bottom:1px solid var(--linea);opacity:0;transform:translateY(26px);transition:opacity .5s,transform .8s cubic-bezier(.2,.8,.2,1)}
+  .cab nav > a:not(.btn)::after{display:none}
+  .cab.abierto nav > a:not(.btn){opacity:1;transform:none}
+  .cab.abierto nav > a:nth-child(1){transition-delay:.16s}.cab.abierto nav > a:nth-child(2){transition-delay:.22s}.cab.abierto nav > a:nth-child(3){transition-delay:.28s}.cab.abierto nav > a:nth-child(4){transition-delay:.34s}.cab.abierto nav > a:nth-child(5){transition-delay:.40s}
+  .cab nav .btn{font-family:"DM Sans",sans-serif;font-size:15px;letter-spacing:0;margin-top:28px;opacity:0;transition:opacity .5s .45s,color .5s,border-color .5s}
+  .cab.abierto nav .btn{opacity:1}
+  .mn-pie{display:grid;gap:2px;margin-top:auto;padding-top:28px;font-family:"DM Sans",sans-serif;font-size:15px;letter-spacing:0;line-height:1.7;color:var(--gris);opacity:0;transition:opacity .5s .5s}
+  .mn-pie a{color:var(--tinta)}.cab.abierto .mn-pie{opacity:1}
+  .mn{display:block}
+}
+</style>
+<header class="cab" id="cab">
+  <a class="marca" href="#inicio" aria-label="Clínica Dental Sainz de Murieta, inicio"><b>Sainz de Murieta</b><small>Clínica dental · Pamplona</small></a>
+  <nav id="nav" aria-label="Principal"><a href="#historia">Nuestra historia</a><a href="#tratamientos">Tratamientos</a><a href="#casos">Casos</a><a href="#equipo">Equipo</a><a href="#contacto">Contacto</a><a class="btn peq lleno" href="tel:+34948223888">948 223 888<span class="o"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h14M9 2l6 6-6 6"/></svg></span></a>
+    <div class="mn-pie"><a href="tel:+34948223888">948 223 888</a><a href="mailto:isainzdm@infomed.es">isainzdm@infomed.es</a><span>Francisco Bergamín, 31 · Pamplona</span></div></nav>
+  <button class="mn" id="mn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><i></i><i></i></button>
+</header>
+
+<main id="inicio">
+<svg class="hilo" id="hilo" aria-hidden="true"><path id="hilo-p"/><circle id="hilo-c" r="5"/></svg>
+<style>
+main{position:relative}
+.hilo{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:2;overflow:visible}
+.hilo path{fill:none;stroke:var(--azul);stroke-width:1.6;stroke-linecap:round;opacity:.6}
+.hilo circle{fill:var(--azul)}
+@media (max-width:760px){.hilo{display:none}}
+.hero{min-height:calc(100svh);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(30px,5vw,90px);align-items:center;padding-top:110px;padding-bottom:60px;position:relative}
+.hero h1{font-size:clamp(52px,7.2vw,124px);letter-spacing:-.035em;line-height:.98}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .l span{display:inline-block;animation:sube 1.2s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.15s + var(--d,0)*.12s)}
+@keyframes sube{from{transform:translateY(105%)}to{transform:none}}
+.hero p.lead{font-size:clamp(17px,1.4vw,20px);color:var(--gris);max-width:30em;margin:30px 0 36px;animation:fun 1s ease .7s both}
+.hero .acc{display:flex;flex-wrap:wrap;gap:14px;animation:fun 1s ease .85s both}
+.hero .dato{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:34px;font-size:15px;color:var(--gris);animation:fun 1s ease 1s both}
+.hero .dato a{color:var(--tinta);font-weight:600}
+@keyframes fun{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.fachada{position:relative;justify-self:end;width:min(100%,520px)}
+.fachada .ft{aspect-ratio:4/5;border-radius:280px 280px 24px 24px;overflow:hidden;background:var(--cielo);clip-path:inset(100% 0 0 0 round 280px 280px 24px 24px);animation:abre 1.4s cubic-bezier(.7,0,.2,1) .3s forwards}
+@keyframes abre{to{clip-path:inset(0 0 0 0 round 280px 280px 24px 24px)}}
+.fachada img{width:100%;height:112%;object-fit:cover;object-position:40% 50%;will-change:transform}
+.fachada figcaption{margin-top:14px;font-size:14px;color:var(--gris)}
+.sello{position:absolute;left:-54px;bottom:70px;width:128px;height:128px;border-radius:50%;background:var(--noche);color:#fff;display:grid;place-items:center;box-shadow:0 20px 40px -20px rgba(14,39,66,.6);animation:fun 1s ease 1.2s both}
+.sello svg{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);animation:gira 22s linear infinite}
+.sello text{font-size:9.4px;letter-spacing:2.6px;fill:#fff;font-family:"DM Sans",sans-serif;font-weight:600}
+.sello b{font-family:var(--ser);font-weight:300;font-size:30px;line-height:1}
+@keyframes gira{to{transform:rotate(360deg)}}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:100px}.fachada{justify-self:center;width:min(100%,440px)}.sello{left:-10px;width:108px;height:108px}.sello b{font-size:24px}}
+</style>
+<section class="band hero" id="hero" aria-labelledby="t-hero" data-h="0.53">
+  <div>
+    <p class="et">Clínica dental en Pamplona · desde 1968</p>
+    <h1 id="t-hero"><span class="l"><span style="--d:0">Su dentista</span></span><span class="l"><span style="--d:1">de <em>toda la vida.</em></span></span></h1>
+    <p class="lead">Dos generaciones cuidando la salud dental de familias de Pamplona, con odontología de calidad para niños y adultos y un trato cercano y personalizado.</p>
+    <div class="acc"><a class="btn lleno" href="#contacto">Pedir cita<span class="o"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h14M9 2l6 6-6 6"/></svg></span></a><a class="btn" href="#tratamientos">Ver tratamientos<span class="o"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h14M9 2l6 6-6 6"/></svg></span></a></div>
+    <p class="dato"><span>Francisco Bergamín, 31 bajo · Pamplona</span><a href="tel:+34948223888">Tel. 948 223 888</a></p>
+  </div>
+  <figure class="fachada">
+    <div class="ft"><img id="fach-img" src="https://dentistas-pamplona.es/assets/img/oficina.jpg" alt="Entrada de la Clínica Dental Sainz de Murieta en la calle Francisco Bergamín de Pamplona" width="800" height="504"></div>
+    <div class="sello" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="circ" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs><text><textPath href="#circ">SAINZ DE MURIETA · DESDE 1968 · </textPath></text></svg><b>1968</b></div>
+    <figcaption>En el centro de Pamplona, en las antiguas oficinas del DNI.</figcaption>
+  </figure>
+</section>
+
+<style>
+.historia{padding-top:clamp(110px,13vw,200px);padding-bottom:clamp(90px,11vw,170px)}
+.hi-cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:end;margin-bottom:clamp(60px,8vw,120px)}
+.hi-cab h2{font-size:clamp(38px,4.6vw,76px)}
+.hi-cab p{color:var(--gris);max-width:32em}
+.hi-cab p + p{margin-top:14px}
+.linea-t{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,50px)}
+.linea-t::before{content:"";position:absolute;left:0;right:0;top:15px;height:1px;background:var(--linea)}
+.linea-t::after{content:"";position:absolute;left:0;top:14px;height:3px;width:100%;background:var(--azul);transform-origin:left;transform:scaleX(var(--lt,0));border-radius:3px}
+.hito{position:relative;padding-top:56px}
+.hito::before{content:"";position:absolute;left:0;top:4px;width:24px;height:24px;border-radius:50%;background:var(--papel);border:1.5px solid var(--azul);z-index:1;transition:background .5s,transform .5s}
+.hito.on::before{background:var(--azul);transform:scale(1.1)}
+.hito b{display:block;font-family:var(--ser);font-weight:300;font-size:clamp(34px,3.4vw,54px);letter-spacing:-.03em;line-height:1;color:var(--azul);margin-bottom:12px}
+.hito h3{font-family:"DM Sans",sans-serif;font-weight:600;font-size:18px;letter-spacing:0;margin-bottom:6px}
+.hito p{font-size:15px;color:var(--gris)}
+.cita{margin-top:clamp(80px,10vw,150px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:start}
+.cita svg{width:clamp(50px,6vw,90px);color:var(--azul)}
+.cita blockquote p{font-family:var(--ser);font-weight:300;font-size:clamp(28px,3.4vw,54px);line-height:1.18;letter-spacing:-.02em;max-width:22em}
+.cita blockquote p span{color:rgba(15,34,54,.18);transition:color .5s}
+.cita blockquote p span.on{color:var(--tinta)}
+.cita cite{display:block;margin-top:22px;font-style:normal;font-size:15px;color:var(--gris)}
+@media (max-width:860px){.hi-cab{grid-template-columns:1fr}.linea-t{grid-template-columns:1fr;gap:34px}.linea-t::before,.linea-t::after{left:11px;right:auto;top:0;bottom:0;width:1px;height:auto}.linea-t::after{width:3px;left:10px;transform-origin:top;transform:scaleY(var(--lt,0))}.hito{padding-top:0;padding-left:52px}.cita{grid-template-columns:1fr}}
+</style>
+<section class="band historia" id="historia" aria-labelledby="t-hi" data-h="0.04">
+  <div class="hi-cab"><div><p class="et">Nuestra historia</p><h2 id="t-hi">Una consulta familiar, con más de <em>medio siglo</em> de experiencia.</h2></div>
+    <div><p>En la Clínica Dental Sainz de Murieta realizamos trabajos de odontología de calidad. Cuidamos el detalle porque sabemos que la salud dental de nuestros pacientes es básica.</p><p>Gracias a nuestra infraestructura podemos resolver cualquier problema odontológico, tanto en niños como en adultos, de una forma integral y multidisciplinar.</p></div></div>
+  <div class="linea-t" id="linea-t">
+    <div class="hito"><b>1968</b><h3>Nace la consulta</h3><p>José María Sainz de Murieta funda la clínica en Pamplona.</p></div>
+    <div class="hito"><b>Relevo</b><h3>Segunda generación</h3><p>Ignacio Sainz de Murieta continúa con la misma forma de trabajar y la confianza de las familias.</p></div>
+    <div class="hito"><b>Hoy</b><h3>Formación continua</h3><p>Un equipo al día en las últimas novedades odontológicas, con trato y seguimiento personalizado.</p></div>
+  </div>
+  <figure class="cita" data-h="0.96">
+    <svg viewBox="0 0 48 40" class="ic" aria-hidden="true" style="stroke-width:1.6"><path d="M4 36V22C4 12 9 5 19 3M27 36V22c0-10 5-17 15-19M4 22h13v14H4zM27 22h13v14H27z"/></svg>
+    <blockquote><p id="cita-p">Llevamos de siempre acudiendo a nuestro dentista de toda la vida, antes con su padre, ahora con otro Sainz de Murieta, y eso nos da tranquilidad. Conocen todo nuestro historial bucal.</p><cite>María José, paciente de la clínica</cite></blockquote>
+  </figure>
+</section>
+
+<style>
+.trat{background:var(--noche);color:#fff;padding-top:clamp(100px,12vw,180px);padding-bottom:clamp(100px,12vw,180px);position:relative;z-index:3}
+.tr-cab{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px 60px;margin-bottom:clamp(50px,6vw,90px)}
+.tr-cab .et{color:#8EC2F2}
+.tr-cab h2{font-size:clamp(38px,4.6vw,76px);max-width:11em}
+.tr-cab h2 em{color:#8EC2F2}
+.tr-cab p{max-width:26em;color:rgba(255,255,255,.7)}
+.rej{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sv{position:relative;display:flex;flex-direction:column;min-height:290px;padding:30px;border-radius:24px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);cursor:pointer;text-align:left;color:inherit;font:inherit;transition:background .5s,transform .6s cubic-bezier(.2,.8,.2,1),border-color .5s}
+.sv:hover,.sv:focus-visible{background:var(--azul);border-color:var(--azul);transform:translateY(-6px)}
+.sv svg{width:62px;height:62px;color:#8EC2F2;margin-bottom:auto;transition:color .4s}
+.sv:hover svg{color:#fff}
+.sv svg path,.sv svg circle,.sv svg rect{stroke-dasharray:120;stroke-dashoffset:var(--dib,120);transition:stroke-dashoffset 1.4s cubic-bezier(.7,0,.2,1)}
+.sv.vis svg *{--dib:0}
+.sv h3{font-size:clamp(25px,2vw,31px);margin-top:28px}
+.sv p{font-size:15px;color:rgba(255,255,255,.66);margin-top:8px;transition:color .4s}
+.sv:hover p{color:rgba(255,255,255,.9)}
+.sv .mas{position:absolute;right:24px;top:24px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;transition:transform .5s cubic-bezier(.2,.8,.2,1),background .4s}
+.sv .mas svg{width:15px;height:15px;margin:0;color:#fff}
+.sv:hover .mas{transform:rotate(-45deg);background:#fff}.sv:hover .mas svg{color:var(--azul)}
+.sv.cta{background:#fff;color:var(--noche);justify-content:space-between}
+.sv.cta h3{margin-top:0}.sv.cta p{color:var(--gris)}
+.sv.cta:hover{background:#8EC2F2;border-color:#8EC2F2}
+@media (max-width:1000px){.rej{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.rej{grid-template-columns:1fr}.sv{min-height:0}}
+</style>
+<section class="band trat" id="tratamientos" aria-labelledby="t-tr">
+  <div class="tr-cab"><div><p class="et">Tratamientos</p><h2 id="t-tr">Atención odontológica <em>especializada</em> y de calidad.</h2></div><p>Cada paciente tiene su propia sonrisa. Valoramos cada caso de forma individual para que el resultado encaje con su cara y su carácter.</p></div>
+  <div class="rej" id="rej"></div>
+</section>
+
+<style>
+.casos{padding-top:clamp(110px,13vw,200px);padding-bottom:clamp(90px,11vw,160px)}
+.ca-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr);gap:clamp(24px,4vw,60px);align-items:start}
+.ca-cab h2{font-size:clamp(38px,4.6vw,76px);margin-bottom:18px}
+.ca-cab p{color:var(--gris);max-width:30em;margin-bottom:clamp(40px,5vw,70px)}
+.comp{position:relative;aspect-ratio:370/211;border-radius:24px;overflow:hidden;background:var(--cielo);user-select:none;touch-action:pan-y;cursor:ew-resize}
+.comp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:opacity .5s}
+.comp .desp{clip-path:inset(0 0 0 var(--x,50%))}
+.comp .eti{position:absolute;top:16px;padding:7px 14px;border-radius:999px;background:rgba(15,34,54,.7);color:#fff;font-size:13px;font-weight:600;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.comp .eti.a{left:16px}.comp .eti.d{right:16px;background:var(--azul)}
+.tirador{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(15,34,54,.15)}
+.tirador button{position:absolute;top:50%;left:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;border:0;background:#fff;color:var(--azul);display:grid;place-items:center;cursor:ew-resize;box-shadow:0 10px 30px -10px rgba(15,34,54,.5);transition:transform .3s}
+.tirador button:hover{transform:scale(1.08)}
+.tirador svg{width:26px;height:26px}
+.lista-casos{display:grid;gap:10px}
+.lista-casos button{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;align-items:center;padding:8px;border-radius:16px;border:1px solid var(--linea);background:#fff;font:inherit;text-align:left;cursor:pointer;transition:border-color .3s,background .3s,transform .4s}
+.lista-casos button img{width:86px;height:50px;object-fit:cover;border-radius:10px}
+.lista-casos button b{font-weight:600;font-size:15px}
+.lista-casos button span{display:block;font-size:13px;color:var(--gris)}
+.lista-casos button[aria-pressed="true"]{border-color:var(--azul);background:var(--cielo);transform:translateX(-6px)}
+.ca-nota{font-size:13px;color:var(--gris);margin-top:16px}
+@media (max-width:900px){.ca-grid{grid-template-columns:1fr}.lista-casos{grid-template-columns:repeat(3,minmax(0,1fr))}.lista-casos button{grid-template-columns:1fr}.lista-casos button img{width:100%;height:auto;aspect-ratio:370/211}.lista-casos button span{display:none}.lista-casos button[aria-pressed="true"]{transform:none}}
+</style>
+<section class="band casos" id="casos" aria-labelledby="t-ca" data-h="0.97">
+  <div class="ca-cab"><p class="et">Casos reales</p><h2 id="t-ca">El resultado de nuestros <em>tratamientos.</em></h2><p>Arrastre el tirador para comparar el antes y el después de pacientes de la clínica.</p></div>
+  <div class="ca-grid">
+    <div><div class="comp" id="comp" style="--x:50%"><img id="c-antes" alt="Sonrisa antes del tratamiento"><img class="desp" id="c-desp" alt="Sonrisa después del tratamiento"><span class="eti a">Antes</span><span class="eti d">Después</span>
+      <div class="tirador"><button id="tir" aria-label="Comparar antes y después: use las flechas izquierda y derecha"><svg viewBox="0 0 24 24" class="ic" style="stroke-width:1.8"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></button></div></div>
+      <p class="ca-nota">Fotografías de casos reales de la galería de su web actual.</p></div>
+    <div class="lista-casos" id="lista-casos"></div>
+  </div>
+</section>
+
+<style>
+.opin{background:var(--cielo);padding-top:clamp(100px,12vw,170px);padding-bottom:clamp(100px,12vw,170px);position:relative;z-index:3}
+.op-in{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(30px,6vw,100px);align-items:center}
+.op-in h2{font-size:clamp(36px,4vw,64px)}
+.op-ctl{display:flex;gap:10px;margin-top:30px}
+.op-ctl button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(15,34,54,.2);background:transparent;cursor:pointer;color:var(--tinta);display:grid;place-items:center;transition:background .4s,color .4s,border-color .4s}
+.op-ctl button:hover{background:var(--azul);color:#fff;border-color:var(--azul)}
+.op-ctl svg{width:16px;height:16px}
+.op-esc{position:relative;min-height:300px}
+.op{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(-16px);transition:opacity .4s,transform .6s;pointer-events:none}
+.op.on{opacity:1;transform:none;pointer-events:auto;transition:opacity .7s .35s,transform .9s cubic-bezier(.2,.8,.2,1) .35s}
+.op p{font-family:var(--ser);font-weight:300;font-size:clamp(24px,2.6vw,40px);line-height:1.25;letter-spacing:-.015em}
+.op span{margin-top:24px;font-size:15px;font-weight:600;color:var(--azul)}
+.puntos{display:flex;gap:8px;margin-top:26px}
+.puntos i{width:26px;height:3px;border-radius:3px;background:rgba(15,34,54,.15);transition:background .4s,width .4s}
+.puntos i.on{background:var(--azul);width:46px}
+@media (max-width:860px){.op-in{grid-template-columns:1fr}.op-esc{min-height:340px}}
+</style>
+<section class="band opin" id="opiniones" aria-labelledby="t-op">
+  <div class="op-in">
+    <div><p class="et">Opiniones</p><h2 id="t-op">Lo que dicen nuestros pacientes.</h2>
+      <div class="op-ctl"><button id="op-ant" aria-label="Opinión anterior"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 8H1M7 2 1 8l6 6"/></svg></button><button id="op-sig" aria-label="Opinión siguiente"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h14M9 2l6 6-6 6"/></svg></button></div></div>
+    <div><div class="op-esc" id="op-esc" aria-live="polite"></div><div class="puntos" id="puntos"></div></div>
+  </div>
+</section>
+
+<style>
+.equipo{padding-top:clamp(110px,13vw,200px);padding-bottom:clamp(90px,11vw,160px)}
+.eq-cab{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px 60px;margin-bottom:clamp(50px,6vw,90px)}
+.eq-cab h2{font-size:clamp(38px,4.6vw,76px);max-width:12em}
+.eq-cab p{max-width:26em;color:var(--gris)}
+.miembros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,30px)}
+.mb{padding:30px 26px 28px;border-radius:24px;background:#fff;border:1px solid var(--linea);transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s}
+.mb:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(15,34,54,.3)}
+.mono{position:relative;width:96px;height:96px;border-radius:50%;background:var(--cielo);display:grid;place-items:center;font-family:var(--ser);font-size:34px;color:var(--azul);margin-bottom:26px}
+.mono svg{position:absolute;inset:-6px;width:108px;height:108px;transform:rotate(-90deg)}
+.mono circle{fill:none;stroke:var(--azul);stroke-width:1.4;stroke-dasharray:330;stroke-dashoffset:330;transition:stroke-dashoffset 1.4s cubic-bezier(.7,0,.2,1)}
+.mb:hover .mono circle,.mb.vis .mono circle{stroke-dashoffset:0}
+.mb h3{font-size:24px}
+.mb p{font-size:15px;color:var(--gris);margin-top:4px}
+.eq-nota{font-size:13px;color:var(--gris);margin-top:18px}
+@media (max-width:1000px){.miembros{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.miembros{grid-template-columns:1fr}}
+</style>
+<section class="band equipo" id="equipo" aria-labelledby="t-eq" data-h="0.03">
+  <div class="eq-cab"><div><p class="et">Equipo</p><h2 id="t-eq">Un equipo humano en <em>formación permanente.</em></h2></div><p>La calidad de nuestro trabajo así lo exige. Le atendemos con cercanía y le explicamos cada paso del tratamiento.</p></div>
+  <div class="miembros" id="miembros"></div>
+  <p class="eq-nota">Espacio pensado para las fotos del equipo en la web definitiva.</p>
+</section>
+
+<style>
+.contacto{padding-top:clamp(60px,7vw,110px);padding-bottom:clamp(100px,12vw,180px)}
+.ct-box{background:var(--noche);color:#fff;border-radius:clamp(24px,3vw,40px);padding:clamp(34px,6vw,90px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);position:relative;overflow:hidden;z-index:3}
+.ct-box::before{content:"";position:absolute;right:-180px;top:-180px;width:460px;height:460px;border-radius:50%;border:1px solid rgba(142,194,242,.25)}
+.ct-box::after{content:"";position:absolute;right:-120px;top:-120px;width:340px;height:340px;border-radius:50%;border:1px solid rgba(142,194,242,.15)}
+.ct-box .et{color:#8EC2F2}
+.ct-box h2{font-size:clamp(46px,6vw,100px);letter-spacing:-.035em;line-height:.95}
+.ct-box h2 em{color:#8EC2F2}
+.tel{display:inline-block;font-family:var(--ser);font-weight:300;font-size:clamp(34px,4vw,62px);letter-spacing:-.02em;margin-top:34px;border-bottom:1px solid rgba(255,255,255,.25);transition:color .4s,border-color .4s}
+.tel:hover{color:#8EC2F2;border-color:#8EC2F2}
+.ct-dat{display:grid;gap:18px;margin-top:34px;font-size:16px;color:rgba(255,255,255,.75)}
+.ct-dat b{display:block;font-size:13px;font-weight:600;color:#8EC2F2;margin-bottom:2px}
+.ct-dat a{color:#fff}
+.ct-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-content:start;position:relative;z-index:1}
+.ct-form .full{grid-column:1/-1}
+.ct-form label{display:grid;gap:6px;font-size:13px;font-weight:600;color:rgba(255,255,255,.6)}
+.ct-form input,.ct-form select,.ct-form textarea{font:inherit;font-size:17px;font-weight:400;color:#fff;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.25);padding:8px 0 12px;border-radius:0;width:100%;transition:border-color .4s}
+.ct-form select option{color:var(--tinta)}
+.ct-form input:focus,.ct-form select:focus,.ct-form textarea:focus{outline:none;border-color:#8EC2F2}
+.ct-form textarea{min-height:100px;resize:vertical}
+.ct-form .chk{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:14px;color:rgba(255,255,255,.78)}
+.ct-form .chk input{width:18px;height:18px;flex:none;margin-top:3px;accent-color:#8EC2F2}
+.ct-form .btn{justify-self:start}
+.ok{display:none;color:#8EC2F2;font-size:15px}.ok.on{display:block}
+@media (max-width:900px){.ct-box{grid-template-columns:1fr}}
+@media (max-width:560px){.ct-form{grid-template-columns:1fr}}
+</style>
+<section class="band contacto" id="contacto" aria-labelledby="t-ct" data-h="0.5">
+  <div class="ct-box">
+    <div><p class="et">Contacto</p><h2 id="t-ct">Pida su <em>cita.</em></h2>
+      <a class="tel" href="tel:+34948223888">948 223 888</a>
+      <div class="ct-dat">
+        <p><b>Dirección</b>Francisco Bergamín, 31 bajo · 31003 Pamplona (Navarra)<br>En el centro, en las antiguas oficinas del DNI.</p>
+        <p><b>Correo</b><a href="mailto:isainzdm@infomed.es">isainzdm@infomed.es</a></p>
+        <p><a class="btn peq claro" href="https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica+Dental+Sainz+de+Murieta+Francisco+Bergam%C3%ADn+31+Pamplona" target="_blank" rel="noopener">Cómo llegar<span class="o"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h14M9 2l6 6-6 6"/></svg></span></a></p>
+      </div></div>
+    <form class="ct-form" id="form" novalidate>
+      <label for="f-n">Nombre<input id="f-n" autocomplete="name" required></label>
+      <label for="f-t">Teléfono<input id="f-t" type="tel" autocomplete="tel" required></label>
+      <label class="full" for="f-e">Correo electrónico<input id="f-e" type="email" autocomplete="email"></label>
+      <label class="full" for="f-a">Motivo de la consulta<select id="f-a"><option>Revisión</option><option>Endodoncia</option><option>Implantología</option><option>Periodoncia</option><option>Ortodoncia</option><option>Estética dental</option><option>Cirugía oral</option><option>Odontología preventiva</option><option>Urgencia</option></select></label>
+      <label class="full" for="f-m">Mensaje (opcional)<textarea id="f-m"></textarea></label>
+      <label class="chk full" for="f-p"><input id="f-p" type="checkbox" required> Acepto la política de privacidad.</label>
+      <button class="btn claro" type="submit">Solicitar cita<span class="o"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h14M9 2l6 6-6 6"/></svg></span></button>
+      <p class="ok full" id="ok" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<style>
+.pie{padding-top:clamp(40px,5vw,70px);padding-bottom:30px;font-size:14px;color:var(--gris)}
+.pie-in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px 60px;padding-bottom:40px;border-bottom:1px solid var(--linea)}
+.pie nav{display:flex;flex-wrap:wrap;gap:10px 28px}
+.pie a:hover{color:var(--azul)}
+.pie-b{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;padding-top:24px;font-size:13px}
+.prop{position:fixed;left:14px;bottom:14px;z-index:70;background:rgba(14,39,66,.86);color:#fff;font-size:11px;padding:6px 11px;border-radius:999px}
+.flota{display:none}
+@media (max-width:700px){.flota{position:fixed;right:14px;bottom:14px;z-index:65;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--azul);color:#fff;box-shadow:0 10px 26px -10px rgba(0,0,0,.45);transform:translateY(calc((1 - var(--fl,0))*90px));transition:transform .6s cubic-bezier(.2,.8,.2,1)}.flota svg{width:22px;height:22px}}
+</style>
+<footer class="band pie">
+  <div class="pie-in"><a class="marca" href="#inicio"><b>Sainz de Murieta</b><small>Clínica dental · Pamplona</small></a>
+    <nav aria-label="Pie"><a href="#historia">Nuestra historia</a><a href="#tratamientos">Tratamientos</a><a href="#casos">Casos</a><a href="#equipo">Equipo</a><a href="#contacto">Contacto</a><a href="tel:+34948223888">948 223 888</a></nav></div>
+  <div class="pie-b"><span>© 2026 Clínica Dental Sainz de Murieta · Francisco Bergamín, 31 bajo, Pamplona</span><span><a href="#">Aviso legal</a> · <a href="#">Privacidad</a> · <a href="#">Cookies</a></span></div>
+</footer>
+<div class="prop">Propuesta de diseño · Avylon</div>
+<a class="flota" id="flota" href="tel:+34948223888" aria-label="Llamar al 948 223 888"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+
+<style>
+.velo{position:fixed;inset:0;z-index:80;background:rgba(14,39,66,.45);opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.velo.on{opacity:1;visibility:visible;transition:opacity .5s}
+.cajon{position:fixed;top:0;right:0;bottom:0;z-index:81;width:min(620px,100%);background:var(--papel);overflow-y:auto;overscroll-behavior:contain;transform:translateX(102%);transition:transform .8s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column}
+.cajon.on{transform:none}
+.cj-top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px clamp(22px,4vw,44px);background:rgba(250,252,254,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+.cj-top .nv{display:flex;gap:8px}
+.cj-top button{width:46px;height:46px;border-radius:50%;border:1px solid var(--linea);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--tinta);transition:background .3s,color .3s,border-color .3s}
+.cj-top button:hover{background:var(--azul);color:#fff;border-color:var(--azul)}
+.cj-top svg{width:16px;height:16px}
+.cj-top small{font-size:13px;color:var(--gris)}
+.cj-cuerpo{padding:clamp(30px,5vw,56px) clamp(22px,4vw,44px) 50px;transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.cj-cuerpo.fuera{opacity:0;transform:translateX(var(--dx,40px))}
+.cj-ic{width:110px;height:110px;border-radius:30px;background:var(--cielo);display:grid;place-items:center;color:var(--azul);margin-bottom:30px}
+.cj-ic svg{width:66px;height:66px}
+.cj-ic svg *{stroke-dasharray:120;stroke-dashoffset:120;animation:dib 1.4s cubic-bezier(.7,0,.2,1) .3s forwards}
+@keyframes dib{to{stroke-dashoffset:0}}
+.cajon h2{font-size:clamp(36px,4.4vw,60px)}
+.cajon .d{color:var(--gris);font-size:18px;margin:20px 0 34px}
+.cajon h3{font-family:"DM Sans",sans-serif;font-weight:600;font-size:15px;letter-spacing:0;color:var(--azul);margin-bottom:10px}
+.cajon ul{list-style:none;margin-bottom:34px}
+.cajon li{display:flex;gap:14px;align-items:baseline;padding:14px 0;border-top:1px solid var(--linea);font-size:17px}
+.cajon li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--azul);flex:none;transform:translateY(-2px)}
+.cj-nota{font-size:13px;color:var(--gris);margin-top:24px}
+</style>
+<div class="velo" id="velo"></div>
+<aside class="cajon" id="cajon" role="dialog" aria-modal="true" aria-labelledby="cj-t">
+  <div class="cj-top"><button id="cj-x" aria-label="Cerrar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2l12 12M14 2 2 14"/></svg></button><small id="cj-n"></small><div class="nv"><button id="cj-a" aria-label="Tratamiento anterior"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 8H1M7 2 1 8l6 6"/></svg></button><button id="cj-s" aria-label="Tratamiento siguiente"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h14M9 2l6 6-6 6"/></svg></button></div></div>
+  <div class="cj-cuerpo" id="cj-cuerpo">
+    <div class="cj-ic" id="cj-ic"></div>
+    <h2 id="cj-t"></h2><p class="d" id="cj-d"></p>
+    <h3>Cuándo se recomienda</h3><ul id="cj-l"></ul>
+    <a class="btn lleno" href="#contacto" id="cj-cita">Pedir cita<span class="o"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h14M9 2l6 6-6 6"/></svg></span></a>
+    <p class="cj-nota">Textos de los tratamientos redactados para esta propuesta, pendientes de revisar con la clínica.</p>
+  </div>
+</aside>
+
+<script>
+{
+const U='https://dentistas-pamplona.es/assets/img/';
+const FL='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h14M9 2l6 6-6 6"/></svg>';
+const DIENTE='M7.5 3.5c-2.3 0-3.8 1.7-3.8 4.2 0 2.3 1.1 3.8 1.7 5.8.6 2.1.7 5.6 2 7.6.6 1 1.6.8 1.9-.3l1.1-4.6c.3-1.2 1.8-1.2 2.1 0l1.1 4.6c.3 1.1 1.3 1.3 1.9.3 1.3-2 1.4-5.5 2-7.6.6-2 1.7-3.5 1.7-5.8 0-2.5-1.5-4.2-3.8-4.2-1.8 0-2.7 1-4.4 1s-2.6-1-4.4-1Z';
+const SV=[
+ {id:'endodoncia',t:'Endodoncia',c:'Tratamos el interior del diente para conservar la pieza natural.',h:'Endodoncia en Pamplona',d:'Cuando la caries o un golpe llegan al nervio, limpiamos y sellamos el interior del diente para eliminar el dolor y conservar la pieza.',ic:`<path d="${DIENTE}"/><path d="M10.4 9v6.5M13.6 9v6.5"/>`,
+  l:['Dolor intenso o sensibilidad que no desaparece.','Caries profundas que alcanzan el nervio.','Dientes con infección o fracturas profundas.']},
+ {id:'implantologia',t:'Implantología',c:'Reponemos dientes perdidos con soluciones fijas y naturales.',h:'Implantes dentales en Pamplona',d:'Sustituimos los dientes que faltan por implantes que recuperan la función, la estética y la comodidad al masticar.',ic:'<path d="M6.5 3.5c-2 0-3 1.4-3 3.3 0 1.5.6 2.5 1 3.4h15c.4-.9 1-1.9 1-3.4 0-1.9-1-3.3-3-3.3-1.7 0-2.6.8-5.5.8S8.2 3.5 6.5 3.5Z"/><path d="M9 10.2h6l-.6 2.4H9.6zM9.6 14.4h4.8M10 16.6h4M10.4 18.8h3.2M11 21h2"/>',
+  l:['Falta una o varias piezas dentales.','Prótesis removibles que resultan incómodas.','Para recuperar una masticación firme y segura.']},
+ {id:'periodoncia',t:'Periodoncia',c:'Cuidamos las encías para proteger los dientes y su soporte.',h:'Periodoncia en Pamplona',d:'Tratamos la inflamación y las infecciones de las encías para proteger el hueso y los tejidos que sujetan los dientes.',ic:`<path d="${DIENTE}"/><path d="M2 12.5c1.8-1.3 3.6-1.3 5.4 0s3.6 1.3 5.4 0 3.6-1.3 5.4 0 2 1 2 1"/>`,
+  l:['Encías que sangran al cepillarse.','Encías inflamadas o retraídas.','Dientes que se mueven o mal aliento persistente.']},
+ {id:'ortodoncia',t:'Ortodoncia',c:'Alineamos los dientes para una mordida y una sonrisa equilibradas.',h:'Ortodoncia en Pamplona',d:'Corregimos la posición de los dientes y la mordida en niños, adolescentes y adultos, con el sistema que mejor se adapta a cada caso.',ic:'<path d="M2.5 12h19"/><rect x="4" y="8.5" width="4.4" height="7" rx="1.4"/><rect x="9.8" y="8.5" width="4.4" height="7" rx="1.4"/><rect x="15.6" y="8.5" width="4.4" height="7" rx="1.4"/>',
+  l:['Dientes apiñados o separados.','Problemas de mordida.','Revisiones de ortodoncia en niños desde edades tempranas.']},
+ {id:'estetica',t:'Estética dental',c:'Mejoramos el color y la forma de la sonrisa de forma natural.',h:'Estética dental en Pamplona',d:'Cuidamos la forma y el color de los dientes para que la sonrisa encaje con el resto de la cara y con su carácter.',ic:`<path d="${DIENTE}"/><path d="M19.5 2v4M17.5 4h4M3.5 15.5v3M2 17h3"/>`,
+  l:['Dientes oscurecidos o con manchas.','Pequeñas fracturas o desgastes.','Para armonizar la forma de la sonrisa.']},
+ {id:'cirugia',t:'Cirugía oral',c:'Extracciones complejas y cirugía dentro de la boca.',h:'Cirugía oral en Pamplona',d:'Realizamos las intervenciones quirúrgicas que necesita la boca, como extracciones complejas o la retirada de muelas del juicio.',ic:'<path d="M4 20 13.5 10.5"/><path d="M13.5 10.5 18 6l2 2-4.5 4.5z"/><path d="M5.5 14.5l4 4"/>',
+  l:['Muelas del juicio que dan problemas.','Extracciones complejas.','Frenillos y pequeñas cirugías de la boca.']},
+ {id:'preventiva',t:'Odontología preventiva',c:'Revisiones y limpiezas para cuidar su boca a tiempo.',h:'Odontología preventiva en Pamplona',d:'La mejor forma de cuidar los dientes: revisiones periódicas, limpiezas profesionales y consejos de higiene para toda la familia.',ic:'<path d="M4 20 14.5 9.5"/><rect x="14" y="3.5" width="5" height="9" rx="1.6" transform="rotate(45 16.5 8)"/><path d="M15 2.5v2M18.5 1.5v2M21 4h-2"/>',
+  l:['Revisiones periódicas para niños y adultos.','Limpiezas profesionales.','Detección precoz de caries y problemas de encías.']}
+];
+const CASOS=[['7a.jpg','7b.jpg'],['9a.jpg','9b.jpg'],['mond4a.jpg','mond4b.jpg'],['mond6a.jpg','mond6b.jpg'],['mond5a.jpg','mond5b.jpg'],['mond2a.jpg','mond2b.jpg']];
+const OPS=[['El tratamiento que requería mi problema dental era complicado. Necesitaba encontrar un dentista en Pamplona que me diera las suficientes garantías de calidad. Estoy mucho más que satisfecho. Muchas gracias.','Carlos Álvarez'],
+ ['A mi edad, necesitaba ponerme varios implantes y estoy muy contenta con los que me pusieron aquí. Además, las operaciones que se hacen no me dolieron, y eso también ayuda.','Julia Rodríguez'],
+ ['Llevamos de siempre acudiendo a nuestro dentista de toda la vida, antes con su padre, ahora con otro Sainz de Murieta, y eso nos da tranquilidad.','María José']];
+const EQ=[['Ignacio Sainz de Murieta','Odontólogo','IS'],['Marta Colomer','Odontóloga','MC'],['Adriana Turrillas','Higienista','AT'],['Inma Puertas','Auxiliar','IP']];
+const $=s=>document.querySelector(s), c=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// tratamientos
+$('#rej').innerHTML=SV.map(s=>`<a class="sv" href="#${s.id}"><svg viewBox="0 0 24 24" class="ic">${s.ic}</svg><span class="mas">${FL}</span><h3>${s.t}</h3><p>${s.c}</p></a>`).join('')+`<a class="sv cta" href="#contacto"><h3>¿No sabe qué necesita?</h3><p>Pida una revisión y le explicamos las opciones con calma.</p><span class="btn peq lleno" style="align-self:flex-start">Pedir cita<span class="o">${FL}</span></span></a>`;
+// casos
+const comp=$('#comp'), cA=$('#c-antes'), cD=$('#c-desp'), lista=$('#lista-casos');
+lista.innerHTML=CASOS.map(([a,d],i)=>`<button aria-pressed="${i?'false':'true'}" data-i="${i}"><img src="${U}trabajos/${d}" alt="" loading="lazy"><span><b>Caso ${i+1}</b><span>Antes y después</span></span></button>`).join('');
+function caso(i){ const [a,d]=CASOS[i]; cA.style.opacity=cD.style.opacity=0; setTimeout(()=>{cA.src=U+'trabajos/'+a; cD.src=U+'trabajos/'+d; cA.style.opacity=cD.style.opacity=1;},250);
+  lista.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i)); animarX(78,50); }
+lista.addEventListener('click',e=>{const b=e.target.closest('button'); if(b) caso(+b.dataset.i);});
+cA.src=U+'trabajos/'+CASOS[0][0]; cD.src=U+'trabajos/'+CASOS[0][1];
+let X=50, arr=false; const setX=v=>{X=c(v,0,100); comp.style.setProperty('--x',X+'%');};
+function animarX(desde,hasta){ if(red){setX(hasta);return;} const t0=performance.now(); const f=t=>{const k=ease(c((t-t0)/900)); setX(desde+(hasta-desde)*k); if(k<1) requestAnimationFrame(f);}; requestAnimationFrame(f); }
+const mover=e=>{const r=comp.getBoundingClientRect(); setX((e.clientX-r.left)/r.width*100);};
+comp.addEventListener('pointerdown',e=>{arr=true; comp.setPointerCapture(e.pointerId); mover(e);});
+comp.addEventListener('pointermove',e=>{if(arr) mover(e);});
+comp.addEventListener('pointerup',()=>arr=false); comp.addEventListener('pointercancel',()=>arr=false);
+$('#tir').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){setX(X-5);e.preventDefault();} if(e.key==='ArrowRight'){setX(X+5);e.preventDefault();}});
+let casoVisto=false;
+// opiniones
+const esc=$('#op-esc'), pts=$('#puntos'); esc.innerHTML=OPS.map(([t,n],i)=>`<figure class="op${i?'':' on'}"><p>«${t}»</p><span>${n}</span></figure>`).join(''); pts.innerHTML=OPS.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+let oi=0, ot; const opEls=[...esc.children], ptEls=[...pts.children];
+function op(i){ oi=(i+OPS.length)%OPS.length; opEls.forEach((e,j)=>e.classList.toggle('on',j===oi)); ptEls.forEach((e,j)=>e.classList.toggle('on',j===oi)); clearInterval(ot); if(!red) ot=setInterval(()=>op(oi+1),7000); }
+$('#op-ant').addEventListener('click',()=>op(oi-1)); $('#op-sig').addEventListener('click',()=>op(oi+1)); op(0);
+// equipo
+$('#miembros').innerHTML=EQ.map(([n,r,m])=>`<article class="mb"><div class="mono">${m}<svg viewBox="0 0 108 108" aria-hidden="true"><circle cx="54" cy="54" r="52"/></svg></div><h3>${n}</h3><p>${r}</p></article>`).join('');
+// cita de María José palabra a palabra
+const cp=$('#cita-p'); cp.innerHTML=cp.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' '); const pal=[...cp.querySelectorAll('span')];
+
+// cabecera y menú
+const cab=$('#cab'), mn=$('#mn');
+const cerrarMenu=()=>{cab.classList.remove('abierto');mn.setAttribute('aria-expanded',false);mn.setAttribute('aria-label','Abrir menú');document.documentElement.style.overflow='';};
+mn.addEventListener('click',()=>{const o=cab.classList.toggle('abierto');mn.setAttribute('aria-expanded',o);mn.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');document.documentElement.style.overflow=o?'hidden':'';});
+$('#nav').addEventListener('click',e=>{if(e.target.closest('a'))cerrarMenu();});
+
+// el hilo: una línea que recorre la web mientras se baja
+const main=$('main'), hilo=$('#hilo'), hp=$('#hilo-p'), hc=$('#hilo-c'); let LH=0;
+function trazar(){ if(innerWidth<=760) return; const W=main.clientWidth, H=main.scrollHeight, mt=main.getBoundingClientRect().top+scrollY; hilo.setAttribute('height',H); hilo.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const pts=[...document.querySelectorAll('[data-h]')].map(el=>{const r=el.getBoundingClientRect(); return [parseFloat(el.dataset.h)*W, r.top+scrollY-mt+Math.min(r.height*.5,500)];});
+  pts.unshift([W*.53,0]); pts.sort((a,b)=>a[1]-b[1]);
+  let d=`M${pts[0][0]} ${pts[0][1]}`; for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],m=(y1-y0)*.55; d+=` C${x0} ${y0+m} ${x1} ${y1-m} ${x1} ${y1}`;}
+  hp.setAttribute('d',d); LH=hp.getTotalLength(); hp.style.strokeDasharray=LH; marco(); }
+const lineaT=$('#linea-t'), hitos=[...lineaT.children], svs=[...document.querySelectorAll('.sv')], mbs=[...document.querySelectorAll('.mb')], fachImg=$('#fach-img'), flota=$('#flota');
+function marco(){ const IH=innerHeight;
+  cab.classList.toggle('fondo',cab.classList.contains('abierto')||scrollY>30);
+  if(flota) flota.style.setProperty('--fl',scrollY>IH*.6?1:0);
+  if(LH){ const r=main.getBoundingClientRect(), k=red?1:c((IH*.55-r.top)/main.scrollHeight); hp.style.strokeDashoffset=(LH*(1-k)).toFixed(1); const pt=hp.getPointAtLength(LH*k); hc.setAttribute('cx',pt.x); hc.setAttribute('cy',pt.y); }
+  const rf=fachImg.parentElement.getBoundingClientRect(); if(!red) fachImg.style.transform=`translate3d(0,${(-rf.top*.08).toFixed(1)}px,0)`;
+  const rl=lineaT.getBoundingClientRect(), kl=red?1:ease(c((IH*.8-rl.top)/(IH*.5))); lineaT.style.setProperty('--lt',kl.toFixed(4)); hitos.forEach((h,i)=>h.classList.toggle('on',kl>=i/(hitos.length-1)-.01));
+  const rc=cp.getBoundingClientRect(), kc=red?1:c((IH*.85-rc.top)/(rc.height+IH*.35)); const n=Math.round(kc*pal.length); pal.forEach((s,i)=>s.classList.toggle('on',i<n));
+  svs.forEach(s=>{ if(s.getBoundingClientRect().top<IH*.9) s.classList.add('vis'); });
+  mbs.forEach(s=>{ if(s.getBoundingClientRect().top<IH*.85) s.classList.add('vis'); });
+  if(!casoVisto && comp.getBoundingClientRect().top<IH*.7){ casoVisto=true; animarX(85,50); }
+}
+let pend=false; const pedir=()=>{if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;marco();});}};
+addEventListener('scroll',pedir,{passive:true}); addEventListener('resize',()=>{clearTimeout(window.__rt); window.__rt=setTimeout(trazar,150);});
+marco(); addEventListener('load',trazar); if(document.fonts) document.fonts.ready.then(trazar); setTimeout(trazar,1200);
+
+// cajón de cada tratamiento
+const cajon=$('#cajon'), velo=$('#velo'), cuerpo=$('#cj-cuerpo'); let abierto=false, actual=-1;
+function pintar(i){ const s=SV[i]; $('#cj-ic').innerHTML=`<svg viewBox="0 0 24 24" class="ic">${s.ic}</svg>`; $('#cj-t').textContent=s.h; $('#cj-d').textContent=s.d;
+  $('#cj-l').innerHTML=s.l.map(x=>`<li>${x}</li>`).join(''); $('#cj-n').textContent=`${i+1} de ${SV.length}`; cajon.scrollTop=0; actual=i; document.title=s.h+' · Clínica Dental Sainz de Murieta'; }
+function abrir(id){ const i=SV.findIndex(s=>s.id===id); if(i<0) return cerrar();
+  if(abierto&&i!==actual&&!red){ const dir=(i>actual)?1:-1; cuerpo.style.setProperty('--dx',(-40*dir)+'px'); cuerpo.classList.add('fuera');
+    setTimeout(()=>{ pintar(i); cuerpo.style.transition='none'; cuerpo.style.setProperty('--dx',(40*dir)+'px'); void cuerpo.offsetWidth; cuerpo.style.transition=''; cuerpo.classList.remove('fuera'); },350); return; }
+  pintar(i); abierto=true; cajon.classList.add('on'); velo.classList.add('on'); document.documentElement.style.overflow='hidden'; }
+function cerrar(){ if(!abierto) return; abierto=false; actual=-1; cajon.classList.remove('on'); velo.classList.remove('on'); document.documentElement.style.overflow=''; document.title='Clínica Dental Sainz de Murieta · Propuesta de web · Avylon'; }
+const quitarHash=()=>history.replaceState(null,'',location.pathname+location.search);
+function ruta(){ const h=location.hash.slice(1); if(SV.some(s=>s.id===h)) abrir(h); else cerrar(); }
+addEventListener('hashchange',ruta); ruta();
+$('#cj-x').addEventListener('click',()=>{quitarHash();cerrar();}); velo.addEventListener('click',()=>{quitarHash();cerrar();});
+$('#cj-a').addEventListener('click',()=>{location.hash=SV[(actual-1+SV.length)%SV.length].id;});
+$('#cj-s').addEventListener('click',()=>{location.hash=SV[(actual+1)%SV.length].id;});
+$('#cj-cita').addEventListener('click',e=>{e.preventDefault(); quitarHash(); cerrar(); setTimeout(()=>$('#contacto').scrollIntoView(),100);});
+addEventListener('keydown',e=>{ if(!abierto) return; if(e.key==='Escape'){quitarHash();cerrar();} if(e.key==='ArrowRight') $('#cj-s').click(); if(e.key==='ArrowLeft') $('#cj-a').click(); });
+
+// formulario de muestra
+$('#form').addEventListener('submit',e=>{ e.preventDefault(); const f=e.target, ok=$('#ok'), v=f.checkValidity();
+  ok.textContent=v?'Gracias. En la web real su solicitud llegaría a la clínica y le llamaríamos para darle cita.':'Falta su nombre, su teléfono o aceptar la política de privacidad.'; ok.classList.add('on'); if(v) f.reset(); });
+}
+</script>
+</body>
+</html>
