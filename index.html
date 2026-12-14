@@ -1246,6 +1246,33 @@ fija();addEventListener('resize',function(){if(!tactil||Math.abs(innerWidth-anch
   footer a:hover,footer .legales a:hover{color:#fff}
   footer .wordmark,footer .firma{color:#fff}
   footer .base{border-top-color:#2C2C2E}
+
+  /* ===================== v10 · Envío: la carta se dobla, entra en un sobre de verdad y se cierra con sello ===================== */
+  .ct-correo{perspective:1100px}
+  .ct-hoja{position:absolute;inset:0;z-index:2;transform-origin:50% 100%;perspective:2000px;will-change:transform}
+  .ct-carta.doblada{clip-path:inset(50% 0 0 0 round 0 0 8px 8px)}
+  .cc-pliegue{position:absolute;left:0;top:0;width:100%;height:50%;z-index:3;transform-origin:50% 100%;transform-style:preserve-3d;display:none}
+  .cc-pliegue.on{display:block}
+  .pl-cara{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .pl-a{border-radius:8px 8px 0 0}
+  .pl-a .ct-carta{inset:0 0 auto 0!important;height:200%;transform:none!important;box-shadow:none;clip-path:none}
+  .pl-b{transform:rotateX(180deg);border-radius:0 0 8px 8px;background:#F4F3EF;background-image:repeating-linear-gradient(180deg,transparent 0 31px,rgba(29,29,31,.025) 31px 32px);
+    box-shadow:inset 0 -1px 0 rgba(0,0,0,.04)}
+  .pl-a::after,.pl-b::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.0),rgba(0,0,0,.5));opacity:var(--sombra,0);pointer-events:none}
+  .ct-correo .sb{left:2%;right:auto;width:96%;top:50%;bottom:auto;height:48%;opacity:var(--sb-o,0);transform:translateY(var(--sb-y,0px));pointer-events:none;background:none;clip-path:none;box-shadow:none;border-radius:0}
+  .ct-correo .sb-sombra{z-index:0;top:94%;height:9%;left:6%;width:88%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);filter:blur(10px)}
+  .ct-correo .sb-fondo{z-index:1;border-radius:9px;background:linear-gradient(180deg,#C9C5BC,#DCD8D0 38%,#E6E3DC);box-shadow:inset 0 14px 22px -14px rgba(0,0,0,.45)}
+  .ct-correo .sb-frente{z-index:3}
+  .ct-correo .sb-frente svg{display:block;width:100%;height:100%;filter:drop-shadow(0 28px 34px rgba(0,0,0,.5))}
+  .ct-correo .sb-solapa{z-index:1;height:28.5%;transform-origin:50% 0;transform-style:preserve-3d;transform:translateY(var(--sb-y,0px)) rotateX(var(--sl,180deg))}
+  .sl-cara{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .sl-cara svg{display:block;width:100%;height:100%}
+  .sl-fuera svg{filter:drop-shadow(0 5px 5px rgba(0,0,0,.22)) drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+  .sl-dentro{transform:rotateX(180deg)}
+  .ct-correo .sb-sello{z-index:5;left:50%;top:calc(50% + 28.5% - 7%);width:46px;height:46px;margin-left:-23px;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 36% 30%,#48484A,#1D1D1F 68%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 12px -4px rgba(0,0,0,.55);
+    transform:translateY(var(--sb-y,0px)) scale(var(--se,0)) rotate(-8deg)}
+  .sb-sello svg{width:20px;fill:none;stroke:#fff;stroke-width:5}
 </style>
 <script type="importmap">
 { "imports": {
@@ -1694,7 +1721,9 @@ fija();addEventListener('resize',function(){if(!tactil||Math.abs(innerWidth-anch
           <div class="ct-der">
             <div class="ct-mesa" id="ct-mesa">
               <div class="ct-correo" id="ct-correo" aria-hidden="true">
+                <div class="sb sb-sombra"></div>
                 <div class="sb sb-fondo"></div>
+                <div class="ct-hoja" id="ct-hoja">
                 <div class="ct-carta" id="ct-carta">
                   <div class="cc-cab">
                     <div><small>Para</small><b>Avylon</b></div>
@@ -1709,8 +1738,24 @@ fija();addEventListener('resize',function(){if(!tactil||Math.abs(innerWidth-anch
                   <p class="cc-msg" data-c="mensaje" data-vacio="Aquí aparecerá lo que nos cuentes.">Aquí aparecerá lo que nos cuentes.</p>
                   <div class="cc-pie"><svg viewBox="-2 -2 398 44"><g fill="none" stroke="currentColor" stroke-width="4"><path d="M0 40 L24 0 L48 40"/><path d="M68 0 L92 40 L116 0"/><path d="M136 0 L160 21 L184 0 M160 21 V40"/><path d="M206 0 V40 H246"/><rect x="266" y="0" width="58" height="40" rx="9"/><path d="M346 40 V0 L394 40 V0"/></g></svg><span>avylon.es</span></div>
                 </div>
-                <div class="sb sb-frente"></div>
-                <div class="sb sb-solapa"></div>
+                <div class="cc-pliegue" id="cc-pliegue"></div>
+                </div>
+                <div class="sb sb-frente"><svg viewBox="0 0 400 240" preserveAspectRatio="none"><defs>
+                  <clipPath id="sbx-borde"><rect width="400" height="240" rx="9"/></clipPath>
+                  <linearGradient id="sbx-l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E4E0D8"/><stop offset="1" stop-color="#EFECE6"/></linearGradient>
+                  <linearGradient id="sbx-r" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#DEDAD1"/><stop offset="1" stop-color="#ECE9E3"/></linearGradient>
+                  <linearGradient id="sbx-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4F0"/><stop offset="1" stop-color="#E8E5DE"/></linearGradient>
+                  <filter id="sbx-difu" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+                  <g clip-path="url(#sbx-borde)">
+                    <path d="M0 4 L200 136 L0 240 Z" fill="url(#sbx-l)"/>
+                    <path d="M400 4 L200 136 L400 240 Z" fill="url(#sbx-r)"/>
+                    <path d="M0 240 L200 104 L400 240 Z" fill="rgba(0,0,0,.16)" filter="url(#sbx-difu)"/>
+                    <path d="M-2 242 L200 112 Q200 112 200 112 L402 242 Z" fill="url(#sbx-b)"/>
+                    <path d="M0 240 L200 112 L400 240" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1"/>
+                    <path d="M0 4 L200 136 L400 4" fill="none" stroke="rgba(0,0,0,.06)" stroke-width="1"/>
+                  </g></svg></div>
+                <div class="sb sb-solapa"><div class="sl-cara sl-fuera"><svg viewBox="0 0 400 160" preserveAspectRatio="none"><defs><linearGradient id="sbx-sf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F1EC"/><stop offset="1" stop-color="#E2DED6"/></linearGradient></defs><path d="M0 0 H400 L214 150 Q200 160 186 150 Z" fill="url(#sbx-sf)" stroke="rgba(0,0,0,.07)" stroke-width="1"/><path d="M0 .5 H400" stroke="rgba(0,0,0,.08)"/></svg></div><div class="sl-cara sl-dentro"><svg viewBox="0 0 400 160" preserveAspectRatio="none"><defs><linearGradient id="sbx-sd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFCBC2"/><stop offset="1" stop-color="#DDD9D0"/></linearGradient></defs><path d="M0 0 H400 L214 150 Q200 160 186 150 Z" fill="url(#sbx-sd)"/></svg></div></div>
+                <div class="sb sb-sello"><svg viewBox="-8 -8 64 56"><path d="M0 40 L24 0 L48 40"/></svg></div>
               </div>
               <div class="ct-hecho" id="ct-hecho">
                 <span class="ch-ok" aria-hidden="true"><svg viewBox="0 0 40 40"><path pathLength="1" d="M11 21 l6 6 l13 -14"/></svg></span>
@@ -2831,52 +2876,82 @@ if (renderer) {
   }
   requestAnimationFrame(marco);
 
-  /* ---- Enviar: la carta entra en el sobre, llega el dron, lo engancha y se lo lleva ---- */
+  /* ---- Enviar: la carta se dobla, entra en el sobre, se cierra con sello y el dron se la lleva ---- */
   const dron = window.DronAvylon ? window.DronAvylon.crear() : null;
+  const hoja = document.getElementById('ct-hoja'), pliegue = document.getElementById('cc-pliegue');
+  const sello = correo.querySelector('.sb-sello'), solapa = correo.querySelector('.sb-solapa');
+  const rebote = x => { const c1 = 1.70158, c3 = c1 + 1; return x <= 0 ? 0 : 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  let caraA = null, caraB = null;
+  function prepararPliegue(){
+    const copia = carta.cloneNode(true); copia.removeAttribute('id'); copia.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+    copia.classList.remove('doblada'); copia.querySelectorAll('.escribe').forEach(x => x.classList.remove('escribe'));
+    caraA = document.createElement('div'); caraA.className = 'pl-cara pl-a'; caraA.append(copia);
+    caraB = document.createElement('div'); caraB.className = 'pl-cara pl-b';
+    pliegue.replaceChildren(caraA, caraB); pliegue.classList.add('on'); carta.classList.add('doblada');
+  }
   function paso(dt){
     const e = envio; e.t += dt; if (e.t < 0) return; const T = e.t;
-    // 1 · la carta baja y entra en el sobre (0 – 1.3 s)
-    const a = suave(c(T / .7, 0, 1)), b = suave(c((T - .55) / .55, 0, 1)), sol = suave(c((T - 1) / .45, 0, 1));
-    carta.style.transform = `translateY(${(-a * 9 + b * 5).toFixed(2)}%) scale(${(1 - a * .4).toFixed(3)}) rotate(${(-3 * (1 - a)).toFixed(2)}deg)`;
-    carta.style.opacity = (1 - suave(c((T - .85) / .3, 0, 1))).toFixed(3);
-    const ap = suave(c((T - .25) / .35, 0, 1));
-    partes.fondo.style.opacity = partes.frente.style.opacity = partes.solapa.style.opacity = ap.toFixed(3);
-    partes.solapa.style.transform = `rotateX(${(180 - 180 * sol).toFixed(1)}deg)`;
-    partes.solapa.style.zIndex = sol > .5 ? 4 : 0;
+    const rm = mesa.getBoundingClientRect(), rp = panel.getBoundingClientRect();
+    // 1 · la carta se endereza y se levanta un poco (0 – .35 s)
+    const sube = suave(c(T / .35, 0, 1));
+    carta.style.transform = `rotate(${(-3 * (1 - sube)).toFixed(2)}deg)`;
+    // 2 · se dobla por la mitad: la parte de arriba gira sobre el pliegue (.3 – 1 s)
+    const dobla = suave(c((T - .3) / .7, 0, 1));
+    if (dobla > 0 && !e.pl) { e.pl = true; prepararPliegue(); }
+    if (e.pl) {
+      pliegue.style.transform = `rotateX(${(-179.6 * dobla).toFixed(2)}deg)`;
+      caraA.style.setProperty('--sombra', (Math.sin(dobla * Math.PI / 2) * .55).toFixed(3));
+      caraB.style.setProperty('--sombra', ((1 - dobla) * .28).toFixed(3));
+    }
+    // 3 · se hace pequeña, sube y entra en el sobre (.85 – 2.1 s)
+    const encoge = suave(c((T - .85) / .6, 0, 1)), entra = suave(c((T - 1.45) / .7, 0, 1));
+    const esc = 1 + .025 * sube * (1 - encoge) - .2 * encoge;
+    const ty = -2 * sube * (1 - encoge) - 44 * encoge * (1 - entra) - 6.5 * entra;
+    hoja.style.transform = `translateY(${ty.toFixed(2)}%) scale(${esc.toFixed(4)})`;
+    // el sobre sube desde abajo mientras tanto
+    const sobre = sale(c((T - .85) / .65, 0, 1));
+    const asienta = Math.sin(Math.PI * c((T - 2.42) / .3, 0, 1)) * 4;
+    correo.style.setProperty('--sb-o', c(sobre * 3, 0, 1).toFixed(3));
+    correo.style.setProperty('--sb-y', ((1 - sobre) * rm.height * .3 + asienta).toFixed(1) + 'px');
+    // 4 · la solapa se cierra en 3D y se pega el sello (2.05 – 2.8 s)
+    const cierra = suave(c((T - 2.05) / .42, 0, 1));
+    correo.style.setProperty('--sl', (180 - 180 * cierra).toFixed(2) + 'deg');
+    solapa.style.zIndex = cierra > .5 ? 4 : 1;
+    correo.style.setProperty('--se', rebote(c((T - 2.48) / .32, 0, 1)).toFixed(3));
     // el sobre, en coordenadas del panel
-    const rp = panel.getBoundingClientRect(), rm = mesa.getBoundingClientRect();
-    const sx = rm.left - rp.left + rm.width / 2, sy = rm.top - rp.top + rm.height * .7;
+    const sx = rm.left - rp.left + rm.width / 2, sy = rm.top - rp.top + rm.height * .74, arriba = rm.height * .24;
     if (!e.ok) { e.ok = true; e.ex = sx; e.ey = sy; e.vx = e.vy = 0; e.rot = 0;
       if (dron) { dron.reiniciar(); dron.f.mira = dron.f.miraObj = -1; dron.f.x = -260; dron.f.y = sy - H * .35; dron.f.ok = true; } }
+    if (!e.vuela) { e.ex = sx; e.ey = sy; }
     const base = dron ? window.DronAvylon.tamano(innerWidth) * (innerWidth < 700 ? .55 : .5) : 0;
-    const cuerda = rm.height * .26, colgado = 152 * base * .46;
-    // 2 · el dron llega y se queda encima (1.2 – 2.6 s); 3 · tira y se va (2.6 s en adelante)
-    const llega = c((T - 1.1) / 1.3, 0, 1), vuela = T > 2.7;
+    const cuerda = rm.height * .2, colgado = 152 * base * .46;
+    // 5 · el dron llega y se queda encima (2.7 – 4 s); 6 · tira y se va (4.1 s en adelante)
+    const llega = c((T - 2.7) / 1.3, 0, 1), vuela = T > 4.1; e.vuela = vuela;
     let ox, oy;
-    if (!vuela) { ox = sx + (1 - sale(llega)) * -W * .6; oy = sy - rm.height * .25 - cuerda - colgado - (1 - sale(llega)) * H * .15 + Math.sin(t * 1.4) * 4; }
-    else { const k = (T - 2.7); ox = sx + k * k * W * .55 + k * 60; oy = sy - rm.height * .25 - cuerda - colgado - k * k * H * .35 - k * 30; }
+    if (!vuela) { ox = sx + (1 - sale(llega)) * -W * .6; oy = sy - arriba - cuerda - colgado - (1 - sale(llega)) * H * .15 + Math.sin(t * 1.4) * 4; }
+    else { const k = (T - 4.1); ox = sx + k * k * W * .55 + k * 60; oy = sy - arriba - cuerda - colgado - k * k * H * .35 - k * 30; }
     if (dron) dron.volar(ox, oy, dt, t, vuela ? 0 : 1, 1);
     const dx = dron ? dron.f.x : ox, dy = dron ? dron.f.y + colgado : oy + colgado;
     // el sobre cuelga del dron con algo de inercia una vez enganchado
     if (vuela) {
-      const tx = dx, ty = dy + cuerda + rm.height * .25, K = 60, C = 2 * Math.sqrt(K) * .6;
-      e.vx += (K * (tx - e.ex) - C * e.vx) * dt; e.vy += (K * (ty - e.ey) - C * e.vy) * dt; e.ex += e.vx * dt; e.ey += e.vy * dt;
+      const tx = dx, tyy = dy + cuerda + arriba, K = 60, C = 2 * Math.sqrt(K) * .6;
+      e.vx += (K * (tx - e.ex) - C * e.vx) * dt; e.vy += (K * (tyy - e.ey) - C * e.vy) * dt; e.ex += e.vx * dt; e.ey += e.vy * dt;
       e.rot += (c((e.ex - tx) * -.25, -18, 18) - e.rot) * (1 - Math.pow(.01, dt));
     }
     correo.style.transform = `translate(${(e.ex - sx).toFixed(1)}px,${(e.ey - sy).toFixed(1)}px) rotate(${e.rot.toFixed(2)}deg)`;
     // dibujar dron y cuerda
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-    if (dron && T > 1.05) {
-      const engancha = suave(c((T - 2.2) / .4, 0, 1));
+    if (dron && T > 2.65) {
+      const engancha = suave(c((T - 3.6) / .4, 0, 1));
       if (engancha > 0) {
-        const topY = e.ey - rm.height * .25 + rm.height * .02;
+        const topY = e.ey - arriba + 3;
         ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1.2; ctx.beginPath();
         ctx.moveTo(dx, dy); ctx.lineTo(dx + (e.ex - dx) * engancha, dy + (topY - dy) * engancha); ctx.stroke();
       }
-      dron.dibujar(ctx, c((T - 1.05) / 1.2, 0, 1), t, dt, base, 1);
+      dron.dibujar(ctx, c((T - 2.65) / 1.2, 0, 1), t, dt, base, 1);
     }
-    // 4 · fuera de pantalla: resultado
-    if (T > 2.7 && (e.ey < -rm.height || e.ex > W + rm.width || T > 6)) { if (!e.fuera) { e.fuera = true; e.listo(); } }
+    // 7 · fuera de pantalla: resultado
+    if (T > 4.1 && (e.ey < -rm.height || e.ex > W + rm.width || T > 8)) { if (!e.fuera) { e.fuera = true; e.listo(); } }
   }
   function animarEnvio(){
     return new Promise(res => {
@@ -2889,7 +2964,9 @@ if (renderer) {
   function restaurar(){
     envio = null; ctx.clearRect(0, 0, cv.width, cv.height);
     correo.style.transform = ''; correo.style.opacity = '';
-    carta.style.opacity = ''; Object.values(partes).forEach(p => { p.style.opacity = ''; p.style.transform = ''; p.style.zIndex = ''; });
+    ['--sb-o', '--sb-y', '--sl', '--se'].forEach(v => correo.style.removeProperty(v)); solapa.style.zIndex = '';
+    hoja.style.transform = ''; pliegue.classList.remove('on'); pliegue.replaceChildren(); pliegue.style.transform = '';
+    carta.classList.remove('doblada'); carta.style.opacity = '';
     hecho.classList.remove('on');
   }
   chOtro.addEventListener('click', () => { restaurar(); f.elements.nombre.focus(); });
