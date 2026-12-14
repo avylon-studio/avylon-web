@@ -448,8 +448,9 @@ $('#nav').addEventListener('click',e=>{if(e.target.closest('a'))cerrarMenu();});
 // el hilo: una línea que recorre la web mientras se baja
 const main=$('main'), hilo=$('#hilo'), hp=$('#hilo-p'), hc=$('#hilo-c'); let LH=0;
 function trazar(){ if(innerWidth<=760) return; const W=main.clientWidth, H=main.scrollHeight, mt=main.getBoundingClientRect().top+scrollY; hilo.setAttribute('height',H); hilo.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  const pts=[...document.querySelectorAll('[data-h]')].map(el=>{const r=el.getBoundingClientRect(); return [parseFloat(el.dataset.h)*W, r.top+scrollY-mt+Math.min(r.height*.5,500)];});
-  pts.unshift([W*.53,0]); pts.sort((a,b)=>a[1]-b[1]);
+  const estrecho=W<1000, X=f=>estrecho?(f<.5?W*.025:W*.975):f*W;
+  const pts=[...document.querySelectorAll('[data-h]')].map(el=>{const r=el.getBoundingClientRect(); return [X(parseFloat(el.dataset.h)), r.top+scrollY-mt+Math.min(r.height*.5,500)];});
+  pts.unshift([X(.53),0]); pts.sort((a,b)=>a[1]-b[1]);
   let d=`M${pts[0][0]} ${pts[0][1]}`; for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],m=(y1-y0)*.55; d+=` C${x0} ${y0+m} ${x1} ${y1-m} ${x1} ${y1}`;}
   hp.setAttribute('d',d); LH=hp.getTotalLength(); hp.style.strokeDasharray=LH; marco(); }
 const lineaT=$('#linea-t'), hitos=[...lineaT.children], svs=[...document.querySelectorAll('.sv')], mbs=[...document.querySelectorAll('.mb')], fachImg=$('#fach-img'), flota=$('#flota');
