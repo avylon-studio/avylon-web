@@ -59,19 +59,35 @@ h1,h2,h3{font-weight:400}
 .cab nav a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.7,0,.2,1)}
 .cab nav a:hover::after{transform:none;transform-origin:left}
 .cab nav .cta::after{display:none}
-.mn{display:none;background:none;border:0;font:inherit;font-size:15px;font-weight:600;color:inherit;height:44px;cursor:pointer}
+.mn{display:none;position:relative;width:48px;height:48px;border-radius:50%;border:1px solid var(--linea);background:transparent;cursor:pointer;color:var(--tinta);transition:background .45s,border-color .45s,color .45s}
+.mn i{position:absolute;left:14px;width:18px;height:1.5px;border-radius:2px;background:currentColor;transition:transform .55s cubic-bezier(.7,0,.2,1),width .55s cubic-bezier(.7,0,.2,1),top .55s cubic-bezier(.7,0,.2,1)}
+.mn i:nth-child(1){top:19px}.mn i:nth-child(2){top:26px;width:11px}
+.mn:hover i:nth-child(2){width:18px}
+.cab.abierto .mn{background:var(--tinta);border-color:var(--tinta);color:var(--blanco)}
+.cab.abierto .mn i:nth-child(1){top:22.5px;transform:rotate(45deg)}
+.cab.abierto .mn i:nth-child(2){top:22.5px;width:18px;transform:rotate(-45deg)}
+.mn-pie{display:none}
+.cab.abierto{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--blanco)!important;box-shadow:none!important}
 @media (max-width:820px){
-  .cab nav{position:fixed;inset:68px 0 auto;flex-direction:column;align-items:flex-start;gap:6px;padding:20px var(--g) 30px;background:var(--blanco);box-shadow:0 1px 0 var(--linea);font-family:var(--serif);font-weight:300;font-size:40px;line-height:1.15;
-    clip-path:inset(0 0 100% 0);transition:clip-path .55s cubic-bezier(.7,0,.2,1)}
+  .cab nav{position:fixed;inset:68px 0 0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;padding:clamp(24px,6vh,56px) var(--g) 64px;background:var(--blanco);
+    font-family:var(--serif);font-weight:300;font-size:clamp(36px,10vw,48px);letter-spacing:-.03em;line-height:1.1;clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.7,0,.2,1);overflow-y:auto}
   .cab.abierto nav{clip-path:inset(0 0 0 0)}
-  .cab nav .cta{font-family:var(--serif);font-size:15px;margin-top:14px}
+  .cab nav > a:not(.cta){display:block;width:100%;padding:12px 0;border-bottom:1px solid var(--linea);opacity:0;transform:translateY(26px);transition:opacity .5s,transform .8s cubic-bezier(.2,.8,.2,1)}
+  .cab nav > a:not(.cta)::after{display:none}
+  .cab.abierto nav > a:not(.cta){opacity:1;transform:none}
+  .cab.abierto nav > a:nth-child(1){transition-delay:.18s}.cab.abierto nav > a:nth-child(2){transition-delay:.24s}.cab.abierto nav > a:nth-child(3){transition-delay:.30s}.cab.abierto nav > a:nth-child(4){transition-delay:.36s}
+  .cab nav .cta{font-size:15px;letter-spacing:.01em;margin-top:30px;opacity:0;transition:opacity .5s .42s,color .5s,border-color .5s}
+  .cab.abierto nav .cta{opacity:1}
+  .mn-pie{display:grid;gap:4px;margin-top:auto;padding-top:30px;font-size:15px;letter-spacing:0;line-height:1.6;color:var(--gris);opacity:0;transition:opacity .5s .5s}
+  .mn-pie a{color:var(--tinta)}
+  .cab.abierto .mn-pie{opacity:1}
   .mn{display:block}
 }
 </style>
 <header class="cab" id="cab">
   <a href="#inicio" aria-label="Molins Andrés Abogados, inicio"><img src="https://molinsandres.com/wp-content/uploads/2023/05/MolinsAndres-logo.svg" alt="Molins | Andrés Abogados" width="150" height="30"></a>
-  <nav id="nav" aria-label="Principal"><a href="#areas">Áreas</a><a href="#socias">Socias</a><a href="#trayectoria">Trayectoria</a><a href="#contacto">Contacto</a><a class="cta btn peq" href="#contacto">Pedir cita<span class="o"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 8h14M9 2l6 6-6 6"/></svg></span></a></nav>
-  <button class="mn" id="mn" aria-expanded="false" aria-controls="nav">Menú</button>
+  <nav id="nav" aria-label="Principal"><a href="#areas">Áreas</a><a href="#socias">Socias</a><a href="#trayectoria">Trayectoria</a><a href="#contacto">Contacto</a><a class="cta btn peq" href="#contacto">Pedir cita<span class="o"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 8h14M9 2l6 6-6 6"/></svg></span></a><div class="mn-pie"><a href="tel:+34948226787">948 226 787</a><a href="mailto:despacho@molinsandres.com">despacho@molinsandres.com</a><span>Avenida Carlos III, 11, 3º izda. · Pamplona</span></div></nav>
+  <button class="mn" id="mn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><i></i><i></i></button>
 </header>
 
 <main id="inicio">
@@ -475,8 +491,8 @@ const fr=$('#frase'); fr.innerHTML=fr.textContent.split(' ').map(w=>`<span>${w}<
 const palabras=[...fr.querySelectorAll('span')];
 
 const cab=$('#cab'), mn=$('#mn');
-mn.addEventListener('click',()=>{const o=cab.classList.toggle('abierto');mn.setAttribute('aria-expanded',o);mn.textContent=o?'Cerrar':'Menú';marco();});
-$('#nav').addEventListener('click',e=>{if(e.target.closest('a')){cab.classList.remove('abierto');mn.textContent='Menú';mn.setAttribute('aria-expanded',false);}});
+mn.addEventListener('click',()=>{const o=cab.classList.toggle('abierto');mn.setAttribute('aria-expanded',o);mn.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');document.documentElement.style.overflow=o?'hidden':'';marco();});
+$('#nav').addEventListener('click',e=>{if(e.target.closest('a')){cab.classList.remove('abierto');mn.setAttribute('aria-label','Abrir menú');mn.setAttribute('aria-expanded',false);document.documentElement.style.overflow='';}});
 
 const hero=$('#hero'), pega=$('#pega'), zoom=$('#zoom'), mkF=$('#mk-fondo'), mk=$('#mk'), mg=$('#mg'), mc=$('#mc'), mcL=$('#mc-l'), zimg=$('#zimg'), velo=$('#velo'), citaImg=$('#cita-img'), logoCab=document.querySelector('.cab > a');
 const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
