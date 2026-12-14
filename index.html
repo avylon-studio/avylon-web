@@ -2,7 +2,14 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-visual">
+<script>
+/* En móvil, las secciones largas fijan su altura en píxeles al cargar. Así, al abrir el teclado o al esconderse
+   la barra del navegador, la página no cambia de largo y el scroll no salta a otra sección. Solo se recalcula al girar el móvil. */
+(function(){var r=document.documentElement,tactil=matchMedia('(pointer: coarse)').matches,ancho=innerWidth;
+function fija(){r.style.setProperty('--vhf',Math.max(innerHeight,r.clientHeight)/100+'px');}
+fija();addEventListener('resize',function(){if(!tactil||Math.abs(innerWidth-ancho)>60){ancho=innerWidth;fija();}});})();
+</script>
 <title>Avylon | Diseño web, software y automatizaciones en Pamplona</title>
 <meta name="description" content="Agencia digital en Pamplona: diseño de páginas web y tiendas online, software a medida, automatizaciones, gestión de redes sociales y mantenimiento web. Presupuesto sin compromiso.">
 <link rel="canonical" href="https://www.avylon.es/">
@@ -39,7 +46,7 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--blanco);color:var(--tinta);font-family:"Outfit",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.55;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{background:var(--blanco);color:var(--tinta);font-family:"Outfit",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.55;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
   a{color:inherit;text-decoration:none}
   :focus-visible{outline:2px solid var(--tinta);outline-offset:3px;border-radius:6px}
   h1,h2,h3{font-weight:500;letter-spacing:-.02em;line-height:1.08}
@@ -115,8 +122,8 @@
   .btn:active{transform:translateY(0) scale(.97);transition-duration:.15s}
 
   /* El viaje: el scroll mueve la cámara por el túnel */
-  #viaje{position:relative;height:520vh;z-index:1}
-  .escenario{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;pointer-events:none}
+  #viaje{position:relative;height:calc(520 * var(--vhf, 1vh));z-index:1}
+  .escenario{position:sticky;top:0;height:calc(100 * var(--vhf, 1vh));height:100svh;display:grid;place-items:center;pointer-events:none}
   .capa{grid-area:1/1;text-align:center;padding:0 var(--gutter);opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
   .capa.on{opacity:1;transform:none}
   .capa.on a{pointer-events:auto}
@@ -243,7 +250,7 @@
   /* Galería de proyectos inmersiva */
   .proyectos{padding:0;background:var(--gris)}
   .pr-pista{position:relative}
-  .pr-fijo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:200px minmax(0,1fr) 340px;align-items:center;gap:clamp(16px,3vw,48px);padding:80px clamp(16px,4vw,56px) 40px}
+  .pr-fijo{position:sticky;top:0;height:calc(100 * var(--vhf, 1vh));height:100svh;overflow:hidden;display:grid;grid-template-columns:200px minmax(0,1fr) 340px;align-items:center;gap:clamp(16px,3vw,48px);padding:80px clamp(16px,4vw,56px) 40px}
   .pr-lista{list-style:none;align-self:center;font-size:13px;color:var(--suave);display:grid;gap:14px}
   .pr-lista li{display:flex;gap:12px;align-items:center;transition:color .4s}
   .pr-lista li::before{content:"";width:16px;height:1px;background:currentColor;transition:width .5s cubic-bezier(.16,.84,.24,1)}
@@ -289,8 +296,8 @@
   .holo{padding:0;background:var(--blanco)}
   #dron{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15;visibility:hidden}
   #dron.on{visibility:visible}
-  .holo-pista{position:relative;height:300vh}
-  .holo-fijo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+  .holo-pista{position:relative;height:calc(300 * var(--vhf, 1vh))}
+  .holo-fijo{position:sticky;top:0;height:calc(100 * var(--vhf, 1vh));height:100svh;overflow:hidden}
   #luz{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
   .holo-centro{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:left;
     padding:0 var(--gutter);max-width:var(--max);margin:0 auto;z-index:2}
@@ -325,8 +332,8 @@
   /* ===================== Segunda mitad: misma línea que el inicio ===================== */
   /* Servicios: anillo 3D que gira con el scroll */
   .srv{padding:0;background:var(--blanco)}
-  .srv-pista{position:relative;height:520vh}
-  .srv-fijo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);align-items:center;
+  .srv-pista{position:relative;height:calc(520 * var(--vhf, 1vh))}
+  .srv-fijo{position:sticky;top:0;height:calc(100 * var(--vhf, 1vh));height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);align-items:center;
     padding:70px 0 30px max(var(--gutter),calc((100vw - var(--max)) / 2 + var(--gutter)))}
   .srv-eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:.32em;color:var(--suave)}
   .srv-num{font-size:clamp(110px,15vw,230px);font-weight:500;line-height:.9;letter-spacing:-.04em;color:#E4E4E8;margin:18px 0 10px;
@@ -359,8 +366,8 @@
 
   /* Proceso: una vía que se recorre de lado */
   .proceso{padding:0}
-  .pc-pista{position:relative;height:340vh}
-  .pc-fijo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+  .pc-pista{position:relative;height:calc(340 * var(--vhf, 1vh))}
+  .pc-fijo{position:sticky;top:0;height:calc(100 * var(--vhf, 1vh));height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
   .pc-cab{max-width:var(--max);width:100%;margin:0 auto 7vh;padding:0 var(--gutter)}
   .pc-cab h2{font-size:clamp(44px,7vw,100px);font-weight:500;letter-spacing:-.03em;line-height:1}
   .pc-cab p{color:var(--suave);font-size:clamp(17px,1.7vw,20px);margin-top:14px}
@@ -381,8 +388,8 @@
 
   /* Nombre: la isla de partículas y las palabras que se encienden */
   .nombre{padding:0;text-align:center}
-  .nb-pista{position:relative;height:260vh}
-  .nb-fijo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+  .nb-pista{position:relative;height:calc(260 * var(--vhf, 1vh))}
+  .nb-fijo{position:sticky;top:0;height:calc(100 * var(--vhf, 1vh));height:100svh;overflow:hidden;display:grid;place-items:center}
   .nb-isla{position:absolute;inset:0;width:100%;height:100%}
   .nb-texto{position:relative;z-index:1}
   .nombre blockquote{font-size:clamp(32px,5vw,64px);font-weight:500;letter-spacing:-.025em;line-height:1.12;max-width:18ch;margin:0 auto}
@@ -408,7 +415,7 @@
   .firma g>*:nth-child(2){transition-delay:.15s}.firma g>*:nth-child(3){transition-delay:.3s}.firma g>*:nth-child(4){transition-delay:.45s}.firma g>*:nth-child(5){transition-delay:.6s}.firma g>*:nth-child(6){transition-delay:.75s}
 
   @media (max-width:900px){
-    .srv-pista{height:480vh}
+    .srv-pista{height:calc(480 * var(--vhf, 1vh))}
     .srv-fijo{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:76px var(--gutter) 20px}
     .srv-num{font-size:clamp(64px,18vw,110px);margin:8px 0 4px}
     .srv-desc{min-height:0;font-size:16px}
@@ -416,7 +423,7 @@
     .srv-carta{--w:min(290px,70vw);--h:min(370px,48vh);padding:24px}
     .srv-anillo{left:50%}
     .pc-pasos li{flex-basis:78vw}
-    .nb-pista{height:220vh}
+    .nb-pista{height:calc(220 * var(--vhf, 1vh))}
   }
   @media (prefers-reduced-motion:reduce){
     .srv-pista,.pc-pista,.nb-pista{height:auto}
@@ -438,8 +445,8 @@
 
   /* --- Servicios: rueda 3D de nombres + una pantalla que se transforma --- */
   .sv{padding:0;background:var(--blanco)}
-  .sv-pista{position:relative;height:560vh}
-  .sv-fijo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:clamp(20px,4vw,64px);
+  .sv-pista{position:relative;height:calc(560 * var(--vhf, 1vh))}
+  .sv-fijo{position:sticky;top:0;height:calc(100 * var(--vhf, 1vh));height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:clamp(20px,4vw,64px);
     padding:80px max(var(--gutter),calc((100vw - var(--max)) / 2 + var(--gutter))) 40px}
   .sv-izq{position:relative;display:flex;flex-direction:column;justify-content:center;height:100%;max-height:760px}
   .sv-rueda{--fs:clamp(34px,3.4vw,56px);position:relative;height:calc(var(--fs) * 5.2);margin:18px 0 10px;perspective:900px;perspective-origin:50% 50%;
@@ -570,8 +577,8 @@
 
   /* --- Proceso: contador que rueda, iconos que se dibujan, un riel --- */
   .ps{padding:0;background:var(--blanco)}
-  .ps-pista{position:relative;height:420vh}
-  .ps-fijo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,5vh,56px);
+  .ps-pista{position:relative;height:calc(420 * var(--vhf, 1vh))}
+  .ps-fijo{position:sticky;top:0;height:calc(100 * var(--vhf, 1vh));height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,5vh,56px);
     padding:80px max(var(--gutter),calc((100vw - var(--max)) / 2 + var(--gutter))) 48px}
   .ps-cab h2{font-size:clamp(36px,4.6vw,64px);font-weight:500;letter-spacing:-.03em;line-height:1;margin-top:12px}
   .ps-cuerpo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,6vw,110px);align-items:center}
@@ -654,7 +661,7 @@
   footer{background:var(--blanco);border-top:1px solid var(--linea)}
 
   @media (max-width:900px){
-    .sv-pista{height:520vh}
+    .sv-pista{height:calc(520 * var(--vhf, 1vh))}
     .sv-fijo{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:18px;padding:76px var(--gutter) 24px}
     .sv-izq{height:auto}
     .sv-rueda{--fs:clamp(30px,8.4vw,46px);height:calc(var(--fs) * 3.6);margin:10px 0 4px}
@@ -685,7 +692,7 @@
   /* ===================== v5 · Más movimiento: textos en horizontal, imágenes con profundidad ===================== */
   [data-mov]{will-change:transform}
   /* Manifiesto: frases gigantes que cruzan en horizontal, fotos a distintas profundidades */
-  .mf{position:relative;height:190vh;overflow:hidden;background:var(--blanco);padding:0}
+  .mf{position:relative;height:calc(190 * var(--vhf, 1vh));overflow:hidden;background:var(--blanco);padding:0}
   .mf-lineas{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:2;pointer-events:none}
   .mf-l{font-size:clamp(64px,13vw,220px);font-weight:500;letter-spacing:-.055em;line-height:.95;white-space:nowrap;text-align:center;color:var(--tinta)}
   .mf-gris{color:#D2D2D7}
@@ -700,8 +707,8 @@
 
   /* Profundidad: volamos entre pantallas hacia el fondo */
   .pf{padding:0;background:var(--blanco)}
-  .pf-pista{position:relative;height:380vh}
-  .pf-fijo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:900px;perspective-origin:50% 50%}
+  .pf-pista{position:relative;height:calc(380 * var(--vhf, 1vh))}
+  .pf-fijo{position:sticky;top:0;height:calc(100 * var(--vhf, 1vh));height:100svh;overflow:hidden;perspective:900px;perspective-origin:50% 50%}
   .pf-mundo{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
   .pf-i{position:absolute;width:clamp(220px,26vw,440px);aspect-ratio:16/10;object-fit:cover;border-radius:16px;left:calc(clamp(220px,26vw,440px) / -2);top:calc(clamp(220px,26vw,440px) * -.3125);
     box-shadow:0 50px 90px -40px rgba(0,0,0,.4);backface-visibility:hidden;will-change:transform,opacity}
@@ -710,7 +717,7 @@
   .pf-texto .pf-b{color:#A1A1A6}
 
   /* Bajada: mucho aire y frases que caen más despacio que el scroll */
-  .bj{position:relative;height:200vh;background:var(--blanco);overflow:hidden;padding:0}
+  .bj{position:relative;height:calc(200 * var(--vhf, 1vh));background:var(--blanco);overflow:hidden;padding:0}
   .bj-linea{position:absolute;left:50%;top:0;width:1px;height:100%;background:linear-gradient(transparent,#D2D2D7 20%,#D2D2D7 80%,transparent);transform-origin:50% 0}
   .bj-t{position:absolute;font-size:clamp(34px,5.4vw,88px);font-weight:500;letter-spacing:-.04em;line-height:1;color:var(--tinta)}
   .bj-t.t1{left:max(var(--gutter),8%);top:10%}
@@ -732,10 +739,10 @@
   .sube.visto > span{transform:none}
 
   @media (max-width:900px){
-    .mf{height:150vh}
+    .mf{height:calc(150 * var(--vhf, 1vh))}
     .mf-f.f1{width:44vw;left:-4%}.mf-f.f2{width:30vw}.mf-f.f3{width:52vw;left:8%}.mf-f.f4{width:38vw}.mf-f.f5{width:24vw;left:56%}
     .pf-i{width:52vw;left:-26vw;top:-16.25vw}
-    .bj{height:160vh}
+    .bj{height:calc(160 * var(--vhf, 1vh))}
     .bj-t.t3{left:var(--gutter)}
   }
   @media (prefers-reduced-motion:reduce){
@@ -747,8 +754,8 @@
 
   /* ===================== Lo que forjamos: un viaje horizontal con pantallas en 3D ===================== */
   .fj{padding:0;background:var(--blanco)}
-  .fj-pista{position:relative;height:720vh}
-  .fj-fijo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+  .fj-pista{position:relative;height:calc(720 * var(--vhf, 1vh))}
+  .fj-fijo{position:sticky;top:0;height:calc(100 * var(--vhf, 1vh));height:100svh;overflow:hidden}
   .fj-via{position:absolute;inset:0;display:flex;will-change:transform}
   .fj-portada,.fj-panel{position:relative;flex:0 0 100vw;height:100%}
   .fj-portada{display:flex;flex-direction:column;justify-content:center;padding:0 max(var(--gutter),calc((100vw - var(--max)) / 2 + var(--gutter)))}
@@ -788,7 +795,7 @@
   .fj-progreso li.on{color:var(--tinta)}
 
   @media (max-width:900px){
-    .fj-pista{height:640vh}
+    .fj-pista{height:calc(640 * var(--vhf, 1vh))}
     .fj-panel{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:28px;padding:84px var(--gutter) 90px}
     .fj-escena{order:-1}
     .fj-equipo{border-radius:16px}
@@ -801,14 +808,14 @@
   @media (prefers-reduced-motion:reduce){
     .fj-pista{height:auto}.fj-fijo{position:relative;height:auto}
     .fj-via{position:relative;flex-direction:column;transform:none!important}
-    .fj-portada,.fj-panel{flex-basis:auto;min-height:100vh}
+    .fj-portada,.fj-panel{flex-basis:auto;min-height:calc(100 * var(--vhf, 1vh))}
     .fj-progreso{display:none}
   }
 
   /* ===================== v7 · Proceso: una misma pieza que se transforma ===================== */
   .pz{padding:0;background:var(--blanco)}
-  .pz-pista{position:relative;height:560vh}
-  .pz-fijo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:center;gap:clamp(20px,3vw,56px);
+  .pz-pista{position:relative;height:calc(560 * var(--vhf, 1vh))}
+  .pz-fijo{position:sticky;top:0;height:calc(100 * var(--vhf, 1vh));height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:center;gap:clamp(20px,3vw,56px);
     padding:84px max(var(--gutter),calc((100vw - var(--max)) / 2 + var(--gutter))) 96px}
   .pz-fondo{position:absolute;left:0;top:50%;display:flex;gap:.35em;white-space:nowrap;font-size:clamp(140px,21vw,380px);font-weight:500;letter-spacing:-.06em;line-height:1;
     color:transparent;-webkit-text-stroke:1.2px #ECECEF;transform:translate3d(0,-50%,0);will-change:transform;pointer-events:none;user-select:none}
@@ -950,8 +957,8 @@
 
   /* ===================== v7 · Nosotros: Avalon se convierte en Avylon ===================== */
   .av{padding:0;background:var(--blanco)}
-  .av-pista{position:relative;height:380vh}
-  .av-fijo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+  .av-pista{position:relative;height:calc(380 * var(--vhf, 1vh))}
+  .av-fijo{position:sticky;top:0;height:calc(100 * var(--vhf, 1vh));height:100svh;overflow:hidden}
   .av-isla{position:absolute;inset:0;width:100%;height:100%}
   .av-ojo{position:absolute;left:0;right:0;top:15vh;text-align:center;opacity:0}
   .av-marca{position:absolute;left:50%;top:40%;width:min(80vw,1180px);color:var(--tinta);will-change:transform}
@@ -990,7 +997,7 @@
   .agencia .ag-v h3{margin-top:28px}
 
   @media (max-width:900px){
-    .pz-pista{height:520vh}
+    .pz-pista{height:calc(520 * var(--vhf, 1vh))}
     .pz-fijo{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-items:stretch;gap:6px;padding:74px var(--gutter) 70px}
     .pz-num{font-size:56px;margin:8px 0 6px}
     .pz-num small{font-size:11px}
@@ -1003,7 +1010,7 @@
     .pz-sat{font-size:11.5px;padding:8px 12px 8px 10px}
     .pz-sat-col i{width:18px;height:18px}.pz-sat-aa b{font-size:18px}.pz-sat-cal span{width:28px;height:30px}
     .pz-riel{bottom:30px}.pz-riel span{font-size:10px}
-    .av-pista{height:340vh}
+    .av-pista{height:calc(340 * var(--vhf, 1vh))}
     .av-marca{width:88vw;top:40%}
     .av-frases{bottom:18vh;font-size:clamp(22px,6.4vw,30px)}
     .ag-cifras{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}
@@ -1013,7 +1020,7 @@
 
   /* ===================== v7 · Contacto: panel negro, carta que se escribe sola y el dron que se la lleva ===================== */
   .contacto{padding:0 0 clamp(20px,3vw,40px);overflow:visible;border-top:0}
-  .ct-panel{position:relative;background:var(--tinta);color:#fff;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;align-items:center;
+  .ct-panel{position:relative;background:var(--tinta);color:#fff;overflow:hidden;min-height:calc(100 * var(--vhf, 1vh));min-height:100svh;display:flex;align-items:center;
     clip-path:inset(0 0 0 0 round 0);will-change:clip-path}
   .ct-dron{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
   .ct-grid{position:relative;z-index:2;width:100%;max-width:var(--max);margin:0 auto;padding:clamp(110px,14vh,150px) var(--gutter) clamp(80px,12vh,120px);
@@ -1099,9 +1106,9 @@
 
   /* ===================== v7 · Proyectos: un escaparate de color ===================== */
   .pj{padding:0;background:var(--blanco)}
-  .pj-pista{position:relative;height:740vh}
+  .pj-pista{position:relative;height:calc(740 * var(--vhf, 1vh))}
   .pj-fijo{--marg:max(var(--gutter),calc((100vw - var(--max)) / 2 + var(--gutter)));--mw:min(50vw,880px);--dcha:4vw;
-    position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg,#fff);color:var(--fg,#1D1D1F);transition:color .6s ease}
+    position:sticky;top:0;height:calc(100 * var(--vhf, 1vh));height:100svh;overflow:hidden;background:var(--bg,#fff);color:var(--fg,#1D1D1F);transition:color .6s ease}
   .pj-fondo{position:absolute;left:0;bottom:-.16em;font-size:clamp(160px,23vw,420px);font-weight:500;letter-spacing:-.065em;line-height:1;white-space:nowrap;
     color:transparent;-webkit-text-stroke:1.2px currentColor;opacity:0;will-change:transform,opacity;pointer-events:none;user-select:none}
   .pj-intro{position:absolute;left:0;right:0;top:50%;text-align:center;z-index:5;pointer-events:none;transform:translateY(-50%)}
@@ -1136,7 +1143,7 @@
   .pj-indice button span{font-variant-numeric:tabular-nums}
   .pj-indice button:hover,.pj-indice button.on{opacity:1}
   @media (max-width:900px){
-    .pj-pista{height:700vh}
+    .pj-pista{height:calc(700 * var(--vhf, 1vh))}
     .pj-fijo{--mw:min(calc(100vw - var(--gutter) * 2),calc((100svh - 380px) * 1.6));--dcha:var(--gutter)}
     .pj-textos{left:var(--gutter);right:var(--gutter);width:auto;max-width:none;top:84px;height:190px;transform:none}
     .pj-t{justify-content:flex-start}
@@ -1150,6 +1157,95 @@
     .pj-indice button span{font-size:12px}
     .pj-barra{bottom:58px}
   }
+
+  /* ===================== v8 · Lo que forjamos: un mosaico donde cada pieza se abre a pantalla completa ===================== */
+  .bn{padding:0;background:var(--blanco)}
+  .bn-pista{position:relative;height:calc(720 * var(--vhf, 1vh))}
+  .bn-fijo{--marg:max(var(--gutter),calc((100vw - var(--max)) / 2 + var(--gutter)));position:sticky;top:0;height:calc(100 * var(--vhf, 1vh));height:100svh;overflow:hidden;perspective:1800px}
+  .bn-cab{position:absolute;left:var(--marg);right:var(--marg);top:max(86px,11vh);display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .bn-cab .ojo{position:absolute;top:-26px;left:0}
+  .bn-titulo{font-size:clamp(48px,6.6vw,112px);font-weight:500;letter-spacing:-.055em;line-height:.92}
+  .bn-titulo span{display:inline-block;will-change:transform,opacity}
+  .bn-titulo span + span{color:#A1A1A6}
+  .bn-sub{font-size:clamp(15px,1.2vw,18px);color:var(--suave);padding-bottom:.5em}
+  .bn-rejilla{position:absolute;left:var(--marg);right:var(--marg);top:calc(max(86px,11vh) + clamp(64px,8.4vw,136px));bottom:5vh;
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:12px;visibility:hidden;pointer-events:none}
+  .bn-rejilla i:nth-child(1){grid-column:1 / 3;grid-row:1 / 3}
+  .bn-rejilla i:nth-child(2){grid-column:3 / 5;grid-row:1}
+  .bn-rejilla i:nth-child(3){grid-column:3;grid-row:2}
+  .bn-rejilla i:nth-child(4){grid-column:4;grid-row:2 / 4}
+  .bn-rejilla i:nth-child(5){grid-column:1 / 4;grid-row:3}
+  .bt{position:absolute;left:0;top:0;width:100px;height:100px;overflow:hidden;background:var(--bg);color:var(--fg);border-radius:22px;will-change:left,top,width,height,transform;
+    box-shadow:inset 0 0 0 1px rgba(29,29,31,.05)}
+  .bt a{color:inherit}
+  .bt-mini{position:absolute;left:clamp(18px,1.8vw,28px);top:clamp(16px,1.6vw,24px);right:clamp(18px,1.8vw,28px);z-index:3;transition:opacity .5s ease .25s}
+  .bt.sin-mini .bt-mini{opacity:0;transition:opacity .18s ease}
+  .bt-n{font-size:12px;letter-spacing:.14em;color:var(--su);font-variant-numeric:tabular-nums}
+  .bt-t{font-size:clamp(20px,1.7vw,28px);font-weight:500;letter-spacing:-.035em;line-height:1.05;margin-top:8px}
+  .bt-c{font-size:14px;color:var(--su);margin-top:6px;max-width:22em}
+  .bt-full{position:absolute;left:var(--marg);top:50%;width:min(40vw,520px);transform:translateY(-50%);z-index:3;pointer-events:none}
+  .bt-full > *{opacity:0;transform:translateY(14px);transition:opacity .22s ease,transform .3s ease}
+  .bt.abierta .bt-full > *{opacity:1;transform:none;transition:opacity .7s ease,transform 1s cubic-bezier(.16,.84,.24,1)}
+  .bt.abierta .bt-full > :nth-child(2){transition-delay:.06s}.bt.abierta .bt-full > :nth-child(3){transition-delay:.16s}.bt.abierta .bt-full > :nth-child(4){transition-delay:.24s}.bt.abierta .bt-full > :nth-child(5){transition-delay:.36s}
+  .bt-full > .bt-tg{opacity:1;transform:none}
+  .bt.abierta .bt-full{pointer-events:auto}
+  .bt-full .bt-n{display:flex;align-items:center;gap:12px}
+  .bt-full .bt-n i{width:44px;height:1px;background:currentColor;opacity:.5}
+  .bt-tg{font-size:min(6.4vw,112px,calc(min(40vw,520px) / (var(--lw) * .55)));font-weight:500;letter-spacing:-.06em;line-height:.92;margin-top:20px;overflow:hidden;padding-bottom:.08em}
+  .bt-tg span{display:block;transform:translateY(112%);transition:transform .3s ease}
+  .bt.abierta .bt-tg span{transform:none;transition:transform 1.05s cubic-bezier(.16,.84,.24,1) .04s}
+  .bt-d{font-size:clamp(16px,1.35vw,20px);line-height:1.5;color:var(--su);margin-top:22px;max-width:26em}
+  .bt-pts{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin-top:26px}
+  .bt-pts li{position:relative;padding-left:24px;font-size:15px;line-height:1.35;opacity:0;transform:translateY(10px);transition:opacity .2s ease,transform .3s ease}
+  .bt-pts li::before{content:"";position:absolute;left:0;top:.18em;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1.4px currentColor;opacity:.55}
+  .bt-pts li::after{content:"";position:absolute;left:5px;top:calc(.18em + 3.5px);width:3px;height:6px;border:solid currentColor;border-width:0 1.4px 1.4px 0;transform:rotate(45deg)}
+  .bt.abierta .bt-pts li{opacity:1;transform:none;transition:opacity .6s ease .3s,transform .9s cubic-bezier(.16,.84,.24,1) .3s}
+  .bt.abierta .bt-pts li:nth-child(2){transition-delay:.36s}.bt.abierta .bt-pts li:nth-child(3){transition-delay:.42s}.bt.abierta .bt-pts li:nth-child(4){transition-delay:.48s}
+  .bt-mas{display:inline-flex;align-items:center;gap:12px;margin-top:30px;font-size:15px;font-weight:500}
+  .bt-mas::after{content:"";width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px currentColor;opacity:.9;
+    background:linear-gradient(currentColor,currentColor) 50% 50%/11px 1.4px no-repeat;transition:transform .5s cubic-bezier(.16,.84,.24,1)}
+  .bt-mas:hover::after{transform:translateX(5px)}
+  .bt-num{position:absolute;right:-.04em;bottom:-.2em;font-size:clamp(200px,30vw,520px);font-weight:500;letter-spacing:-.07em;line-height:1;color:transparent;
+    -webkit-text-stroke:1.2px currentColor;opacity:0;z-index:0;pointer-events:none;transform:translateX(6vw);transition:opacity .3s ease,transform .4s ease}
+  .bt.abierta .bt-num{opacity:.09;transform:none;transition:opacity 1.2s ease .2s,transform 1.6s cubic-bezier(.16,.84,.24,1)}
+  .bt-dev{position:absolute;left:0;top:0;width:760px;height:504px;transform-origin:0 0;border-radius:22px;background:var(--blanco);overflow:hidden;z-index:2;color:var(--tinta);
+    box-shadow:0 0 0 1px rgba(29,29,31,.08),0 60px 110px -50px rgba(0,0,0,.5),0 20px 44px -28px rgba(0,0,0,.3);will-change:transform}
+  .bt.quieta .sv-p *{animation-play-state:paused!important}
+  .bn-puntos{position:absolute;left:50%;bottom:22px;z-index:20;display:flex;gap:8px;transform:translateX(-50%);opacity:0;transition:opacity .4s}
+  .bn-puntos.on{opacity:1}
+  .bn-puntos i{width:6px;height:6px;border-radius:3px;background:currentColor;opacity:.3;transition:width .4s cubic-bezier(.16,.84,.24,1),opacity .4s}
+  .bn-puntos i.on{width:22px;opacity:1}
+  @media (max-width:900px){
+    .bn-pista{height:calc(680 * var(--vhf, 1vh))}
+    .bn-cab{top:84px}
+    .bn-cab .ojo{position:static;width:100%;margin-bottom:-10px}
+    .bn-sub{display:none}
+    .bn-titulo{font-size:clamp(40px,11vw,60px)}
+    .bn-rejilla{top:calc(84px + 98px);bottom:4vh;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1.25fr 1fr 1fr;gap:10px}
+    .bn-rejilla i:nth-child(1){grid-column:1 / 3;grid-row:1}
+    .bn-rejilla i:nth-child(2){grid-column:1;grid-row:2}
+    .bn-rejilla i:nth-child(3){grid-column:2;grid-row:2}
+    .bn-rejilla i:nth-child(4){grid-column:1;grid-row:3}
+    .bn-rejilla i:nth-child(5){grid-column:2;grid-row:3}
+    .bt{border-radius:18px}
+    .bt-c{display:none}
+    .bt-t{font-size:min(18px,4.2vw)}
+    .bt-mini{left:14px;right:12px;top:14px}
+    .bt-full{left:var(--gutter);right:var(--gutter);width:auto;top:86px;transform:none}
+    .bt-tg{font-size:min(11vw,58px,calc((100vw - var(--gutter) * 2) / (var(--lw) * .55)));margin-top:12px}
+    .bt-d{font-size:15px;margin-top:12px}
+    .bt-pts{gap:8px 14px;margin-top:16px}
+    .bt-pts li{font-size:13px;padding-left:20px}
+    .bt-mas{margin-top:18px;font-size:14px}
+  }
+
+  /* ===================== v9 · El pie sigue al contacto, en oscuro ===================== */
+  .contacto{padding-bottom:0}
+  footer{background:var(--tinta);color:#8E8E93;border-top:1px solid #2C2C2E}
+  footer strong{color:#fff}
+  footer a:hover,footer .legales a:hover{color:#fff}
+  footer .wordmark,footer .firma{color:#fff}
+  footer .base{border-top-color:#2C2C2E}
 </style>
 <script type="importmap">
 { "imports": {
@@ -1240,26 +1336,17 @@
       <figure class="mf-f f5" data-mov data-y="-70"><img src="trabajos/fotos/zelta-portada.jpg" alt="" loading="lazy" data-mov data-esc="1.2,1"></figure>
     </section>
 
-    <section class="fj" aria-label="Servicios: lo que forjamos">
-      <div class="fj-pista" id="fj-pista">
-        <div class="fj-fijo">
-          <div class="fj-via" id="fj-via">
-          <div class="fj-portada">
-            <p class="ojo">Servicios</p>
-            <h2 class="fj-titulo"><span class="fj-t1">Lo que</span><span class="fj-t2">forjamos.</span></h2>
-            <p class="fj-entra">Cinco formas de hacer crecer tu negocio. Desliza.</p>
-          </div>
-          <article class="fj-panel" data-i="0">
-            <span class="fj-num" aria-hidden="true">01</span>
-            <div class="fj-texto">
-              <p class="ojo">Servicio 01 / 05</p>
-              <h3 class="fj-nombre"><a href="/diseno-web-pamplona">Páginas web</a></h3>
-              <p class="fj-desc">Rápidas, bonitas y pensadas para que te encuentren y te escriban. Diseño a medida, nada de plantillas.</p>
-              <a class="fj-mas" href="/diseno-web-pamplona">Ver páginas web</a>
-            </div>
-            <div class="fj-escena" aria-hidden="true">
-              <div class="fj-equipo">
-                <div class="sv-barra"><i></i><i></i><i></i><span class="sv-url">tu-negocio.es</span></div>
+    <section class="bn" id="forjamos" aria-label="Servicios: lo que forjamos">
+      <div class="bn-pista" id="bn-pista">
+        <div class="bn-fijo" id="bn-fijo">
+          <div class="bn-cab" id="bn-cab"><p class="ojo">Servicios</p><h2 class="bn-titulo"><span>Lo que</span> <span>forjamos.</span></h2><p class="bn-sub">Cinco formas de hacer crecer tu negocio.</p></div>
+          <div class="bn-rejilla" id="bn-rejilla" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <article class="bt" data-i="0" style="--bg:#F2F2F4;--fg:#1D1D1F;--su:#6E6E73;--lw:7">
+            <div class="bt-mini"><p class="bt-n">01</p><h3 class="bt-t"><a href="/diseno-web-pamplona">Páginas web</a></h3><p class="bt-c">Webs que te encuentran clientes.</p></div>
+            <div class="bt-full" aria-hidden="true"><p class="bt-n">01 <i></i> 05</p><p class="bt-tg"><span>Páginas web</span></p><p class="bt-d">Rápidas, bonitas y pensadas para que te encuentren y te escriban. Diseño a medida, nada de plantillas.</p><ul class="bt-pts"><li>Diseño a medida</li><li>Pensada para el móvil</li><li>Preparada para Google</li><li>Reservas y formularios</li></ul><a class="bt-mas" href="/diseno-web-pamplona" tabindex="-1">Ver páginas web</a></div>
+            <span class="bt-num" aria-hidden="true">01</span>
+            <div class="bt-dev" aria-hidden="true">
+              <div class="sv-barra"><i></i><i></i><i></i><span class="sv-url">tu-negocio.es</span></div>
                 <div class="sv-pantallas">
                 <!-- 1 · Página web que se construye sola -->
                 <div class="sv-p on v-web on">
@@ -1269,21 +1356,14 @@
                   <svg class="w-cursor" viewBox="0 0 24 24"><path d="M5 3 L19 12 L12 13.5 L9 20 Z" fill="#1D1D1F" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
                 </div>
                 </div>
-              </div>
-              <div class="sv-suelo"></div>
             </div>
           </article>
-          <article class="fj-panel" data-i="1">
-            <span class="fj-num" aria-hidden="true">02</span>
-            <div class="fj-texto">
-              <p class="ojo">Servicio 02 / 05</p>
-              <h3 class="fj-nombre"><a href="/software-a-medida-pamplona">Software a medida</a></h3>
-              <p class="fj-desc">Reservas, clientes, paneles. Herramientas hechas para cómo trabajas tú, no al revés.</p>
-              <a class="fj-mas" href="/software-a-medida-pamplona">Ver software a medida</a>
-            </div>
-            <div class="fj-escena" aria-hidden="true">
-              <div class="fj-equipo">
-                <div class="sv-barra"><i></i><i></i><i></i><span class="sv-url">panel.tu-negocio.es</span></div>
+          <article class="bt" data-i="1" style="--bg:#1D1D1F;--fg:#FFFFFF;--su:#A1A1A6;--lw:8">
+            <div class="bt-mini"><p class="bt-n">02</p><h3 class="bt-t"><a href="/software-a-medida-pamplona">Software a medida</a></h3><p class="bt-c">Herramientas para cómo trabajas tú.</p></div>
+            <div class="bt-full" aria-hidden="true"><p class="bt-n">02 <i></i> 05</p><p class="bt-tg"><span>Software a medida</span></p><p class="bt-d">Reservas, clientes, paneles. Herramientas hechas para cómo trabajas tú, no al revés.</p><ul class="bt-pts"><li>Reservas y citas</li><li>Clientes y pedidos</li><li>Paneles con tus datos</li><li>Desde cualquier dispositivo</li></ul><a class="bt-mas" href="/software-a-medida-pamplona" tabindex="-1">Ver software a medida</a></div>
+            <span class="bt-num" aria-hidden="true">02</span>
+            <div class="bt-dev" aria-hidden="true">
+              <div class="sv-barra"><i></i><i></i><i></i><span class="sv-url">panel.tu-negocio.es</span></div>
                 <div class="sv-pantallas">
                 <!-- 2 · Panel de reservas -->
                 <div class="sv-p on v-soft">
@@ -1298,21 +1378,14 @@
                   </div>
                 </div>
                 </div>
-              </div>
-              <div class="sv-suelo"></div>
             </div>
           </article>
-          <article class="fj-panel" data-i="2">
-            <span class="fj-num" aria-hidden="true">03</span>
-            <div class="fj-texto">
-              <p class="ojo">Servicio 03 / 05</p>
-              <h3 class="fj-nombre"><a href="/automatizaciones-pamplona">Automatizaciones</a></h3>
-              <p class="fj-desc">Correos, facturas y citas que funcionan solos, para que dediques tu tiempo a lo que importa.</p>
-              <a class="fj-mas" href="/automatizaciones-pamplona">Ver automatizaciones</a>
-            </div>
-            <div class="fj-escena" aria-hidden="true">
-              <div class="fj-equipo">
-                <div class="sv-barra"><i></i><i></i><i></i><span class="sv-url">flujos · automático</span></div>
+          <article class="bt" data-i="2" style="--bg:#E4E4E9;--fg:#1D1D1F;--su:#6E6E73;--lw:16">
+            <div class="bt-mini"><p class="bt-n">03</p><h3 class="bt-t"><a href="/automatizaciones-pamplona">Automatizaciones</a></h3><p class="bt-c">Lo repetitivo, que se haga solo.</p></div>
+            <div class="bt-full" aria-hidden="true"><p class="bt-n">03 <i></i> 05</p><p class="bt-tg"><span>Automatizaciones</span></p><p class="bt-d">Correos, facturas y citas que funcionan solos, para que dediques tu tiempo a lo que importa.</p><ul class="bt-pts"><li>Facturas y presupuestos</li><li>Correos y avisos</li><li>Tus apps conectadas</li><li>Menos tareas a mano</li></ul><a class="bt-mas" href="/automatizaciones-pamplona" tabindex="-1">Ver automatizaciones</a></div>
+            <span class="bt-num" aria-hidden="true">03</span>
+            <div class="bt-dev" aria-hidden="true">
+              <div class="sv-barra"><i></i><i></i><i></i><span class="sv-url">flujos · automático</span></div>
                 <div class="sv-pantallas">
                 <!-- 3 · Flujo automático -->
                 <div class="sv-p on v-auto">
@@ -1322,21 +1395,14 @@
                   <div class="a-nodo" style="--x:79%;--y:28%;--d:1.8s"><b>Factura</b><em>Creada y enviada</em></div>
                 </div>
                 </div>
-              </div>
-              <div class="sv-suelo"></div>
             </div>
           </article>
-          <article class="fj-panel" data-i="3">
-            <span class="fj-num" aria-hidden="true">04</span>
-            <div class="fj-texto">
-              <p class="ojo">Servicio 04 / 05</p>
-              <h3 class="fj-nombre"><a href="/gestion-redes-sociales-pamplona">Redes sociales</a></h3>
-              <p class="fj-desc">Contenido con criterio, cada semana, sin que tengas que pensarlo.</p>
-              <a class="fj-mas" href="/gestion-redes-sociales-pamplona">Ver redes sociales</a>
-            </div>
-            <div class="fj-escena" aria-hidden="true">
-              <div class="fj-equipo">
-                <div class="sv-barra"><i></i><i></i><i></i><span class="sv-url">@tunegocio</span></div>
+          <article class="bt" data-i="3" style="--bg:#F7F7F9;--fg:#1D1D1F;--su:#6E6E73;--lw:8">
+            <div class="bt-mini"><p class="bt-n">04</p><h3 class="bt-t"><a href="/gestion-redes-sociales-pamplona">Redes sociales</a></h3><p class="bt-c">Contenido con criterio, cada semana.</p></div>
+            <div class="bt-full" aria-hidden="true"><p class="bt-n">04 <i></i> 05</p><p class="bt-tg"><span>Redes sociales</span></p><p class="bt-d">Contenido con criterio, cada semana, sin que tengas que pensarlo.</p><ul class="bt-pts"><li>Contenido cada semana</li><li>Diseño de publicaciones</li><li>Calendario y publicación</li><li>Informe cada mes</li></ul><a class="bt-mas" href="/gestion-redes-sociales-pamplona" tabindex="-1">Ver redes sociales</a></div>
+            <span class="bt-num" aria-hidden="true">04</span>
+            <div class="bt-dev" aria-hidden="true">
+              <div class="sv-barra"><i></i><i></i><i></i><span class="sv-url">@tunegocio</span></div>
                 <div class="sv-pantallas">
                 <!-- 4 · Redes -->
                 <div class="sv-p on v-redes">
@@ -1348,21 +1414,14 @@
                   <div class="r-avisos"><p style="--d:.6s">Publicado · Lunes 10:00</p><p style="--d:1.4s">Programado · Miércoles 18:30</p><p style="--d:2.2s">Programado · Viernes 13:00</p></div>
                 </div>
                 </div>
-              </div>
-              <div class="sv-suelo"></div>
             </div>
           </article>
-          <article class="fj-panel" data-i="4">
-            <span class="fj-num" aria-hidden="true">05</span>
-            <div class="fj-texto">
-              <p class="ojo">Servicio 05 / 05</p>
-              <h3 class="fj-nombre"><a href="/mantenimiento-web-pamplona">Mantenimiento web</a></h3>
-              <p class="fj-desc">Tu web siempre al día, segura y funcionando. Si algo falla, lo arreglamos.</p>
-              <a class="fj-mas" href="/mantenimiento-web-pamplona">Ver mantenimiento web</a>
-            </div>
-            <div class="fj-escena" aria-hidden="true">
-              <div class="fj-equipo">
-                <div class="sv-barra"><i></i><i></i><i></i><span class="sv-url">estado.tu-negocio.es</span></div>
+          <article class="bt" data-i="4" style="--bg:#2C2C2E;--fg:#FFFFFF;--su:#A1A1A6;--lw:13">
+            <div class="bt-mini"><p class="bt-n">05</p><h3 class="bt-t"><a href="/mantenimiento-web-pamplona">Mantenimiento web</a></h3><p class="bt-c">Tu web, siempre a punto.</p></div>
+            <div class="bt-full" aria-hidden="true"><p class="bt-n">05 <i></i> 05</p><p class="bt-tg"><span>Mantenimiento web</span></p><p class="bt-d">Tu web siempre al día, segura y funcionando. Si algo falla, lo arreglamos.</p><ul class="bt-pts"><li>Actualizaciones y seguridad</li><li>Copias de seguridad</li><li>Cambios cuando los pidas</li><li>Soporte cercano</li></ul><a class="bt-mas" href="/mantenimiento-web-pamplona" tabindex="-1">Ver mantenimiento web</a></div>
+            <span class="bt-num" aria-hidden="true">05</span>
+            <div class="bt-dev" aria-hidden="true">
+              <div class="sv-barra"><i></i><i></i><i></i><span class="sv-url">estado.tu-negocio.es</span></div>
                 <div class="sv-pantallas">
                 <!-- 5 · Mantenimiento -->
                 <div class="sv-p on v-mant">
@@ -1371,12 +1430,9 @@
                   <svg class="m-anillo" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/><circle class="on" cx="50" cy="50" r="40" pathLength="1"/></svg>
                 </div>
                 </div>
-              </div>
-              <div class="sv-suelo"></div>
             </div>
           </article>
-          </div>
-          <div class="fj-progreso" aria-hidden="true"><div class="fj-linea"><i id="fj-barra"></i></div><ol id="fj-marcas"><li>Webs</li><li>Software</li><li>Automatización</li><li>Redes</li><li>Mantenimiento</li></ol></div>
+          <div class="bn-puntos" id="bn-puntos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         </div>
       </div>
     </section>
@@ -2494,54 +2550,6 @@ if (renderer) {
 })();
 </script>
 <script>
-/* ===================== Lo que forjamos: el scroll vertical mueve un viaje horizontal ===================== */
-(() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { document.querySelectorAll('.fj-panel').forEach(p => p.classList.add('vivo')); return; }
-  const c = (v, a, b) => Math.min(b, Math.max(a, v)), suave = t => t * t * (3 - 2 * t);
-  const pista = document.getElementById('fj-pista'), via = document.getElementById('fj-via'), barra = document.getElementById('fj-barra');
-  const prog = document.querySelector('.fj-progreso'), marcas = [...document.querySelectorAll('#fj-marcas li')];
-  const t1 = document.querySelector('.fj-t1'), t2 = document.querySelector('.fj-t2'), portada = document.querySelector('.fj-portada');
-  const paneles = [...document.querySelectorAll('.fj-panel')].map(el => ({el, num: el.querySelector('.fj-num'), txt: el.querySelector('.fj-texto'), eq: el.querySelector('.fj-equipo')}));
-  const N = paneles.length;
-  let q = 0, prev = performance.now(), t = 0, mx = 0, my = 0, tx = 0, ty = 0;
-  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
-  function frame(ahora){
-    requestAnimationFrame(frame);
-    const dt = Math.min(.05, (ahora - prev) / 1000); prev = ahora; t += dt;
-    const r = pista.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-    const total = pista.offsetHeight - innerHeight, p = c(-r.top / total, 0, 1);
-    // el viaje: con una pequeña pausa en cada servicio para que se pueda leer
-    const seg = c(p * 1.04 - .01, 0, 1) * N, f = Math.floor(seg), fr = seg - f;
-    const obj = f >= N ? N : f + suave(c((fr - .18) / .64, 0, 1));
-    q += (obj - q) * (1 - Math.pow(.003, dt));
-    const W = innerWidth;
-    via.style.transform = `translate3d(${-q * W}px,0,0)`;
-    tx += (mx - tx) * (1 - Math.pow(.02, dt)); ty += (my - ty) * (1 - Math.pow(.02, dt));
-    // portada: las dos palabras se separan en sentidos contrarios al salir
-    const sale = c(q, 0, 1);
-    t1.style.transform = `translate3d(${-sale * 18}vw,0,0)`; t2.style.transform = `translate3d(${sale * 10}vw,0,0)`;
-    portada.style.opacity = 1 - sale * .6;
-    // cada panel: la pantalla gira en 3D al entrar y al salir; el número corre más rápido que el texto
-    paneles.forEach((o, i) => {
-      const d = q - (i + 1);                      // 0 = centrado, -1 = entrando por la derecha, 1 = saliendo por la izquierda
-      if (d < -1.3 || d > 1.3) { o.el.classList.remove('vivo'); return; }
-      const ad = Math.abs(d);
-      o.el.classList.toggle('vivo', ad < .7);
-      o.eq.style.transform = `translate3d(${d * -10}vw,${Math.sin(t * .8 + i) * 6}px,${-ad * 260}px) rotateY(${d * 34 + tx * 8}deg) rotateX(${6 - ty * 6 - ad * 4}deg) rotateZ(${d * -3}deg)`;
-      o.eq.style.opacity = 1 - c(ad - .55, 0, 1) * 1.4;
-      o.num.style.transform = `translate3d(${d * 45}vw,0,0)`;
-      o.txt.style.transform = `translate3d(${d * 14}vw,0,0)`;
-      o.txt.style.opacity = 1 - c(ad * 1.6 - .2, 0, 1);
-    });
-    const avance = c((q - 1) / (N - 1), 0, 1);
-    barra.style.width = avance * 100 + '%';
-    prog.classList.toggle('on', q > .6 && q < N + .4);
-    const act = Math.round(q) - 1; marcas.forEach((m, j) => m.classList.toggle('on', j === act));
-  }
-  requestAnimationFrame(frame);
-})();
-</script>
-<script>
 /* ===================== v7 · Proceso (una pieza que se transforma) y Nosotros (Avalon → Avylon) ===================== */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2579,7 +2587,8 @@ if (renderer) {
       formas = [{w: Math.min(SW * .5, SH * .6), h: SH * .9, r: 34}, {w: Math.min(SW * .62, SH * .7), h: SH * .92, r: 14},
                 {w: ww, h: ww * .64, r: 18}, {w: wd, h: wd * .76, r: 24}];
     }
-    capas.forEach((cp, i) => { cp.style.width = formas[i].w + 'px'; cp.style.height = formas[i].h + 'px'; });
+    const sc = movil() ? Math.min(1, SH / 600) : 1;  // en móviles bajos, el contenido se encoge para caber entero
+    capas.forEach((cp, i) => { cp.style.width = formas[i].w / sc + 'px'; cp.style.height = formas[i].h / sc + 'px'; cp.style.transform = `translate(-50%,-50%) scale(${sc})`; });
     elems[0].forEach(o => { if (o.tipo === 'crece') { const s = o.el.style, mh = s.maxHeight, pv = s.getPropertyValue('--e');
       s.maxHeight = 'none'; s.setProperty('--e', 1); o.alto = o.el.scrollHeight; s.maxHeight = mh; s.setProperty('--e', pv); o.e = -1; } });
     sats.forEach(s => s.w = s.el.offsetWidth);
@@ -2775,7 +2784,7 @@ if (renderer) {
   const panel = document.getElementById('ct-panel'), mesa = document.getElementById('ct-mesa'), correo = document.getElementById('ct-correo'), carta = document.getElementById('ct-carta');
   const partes = {fondo: correo.querySelector('.sb-fondo'), frente: correo.querySelector('.sb-frente'), solapa: correo.querySelector('.sb-solapa')};
   const hecho = document.getElementById('ct-hecho'), chT = document.getElementById('ch-t'), chS = document.getElementById('ch-s'), chOtro = document.getElementById('ch-otro');
-  const titulo = document.getElementById('ct-titulo'), cab = document.getElementById('cabecera');
+  const titulo = document.getElementById('ct-titulo'), cab = document.getElementById('cabecera'), pie = document.querySelector('footer');
 
   /* ---- El título se parte en letras que suben ---- */
   const letras = [...titulo.textContent].map(ch => { const s = document.createElement('span'); s.className = 'l'; s.setAttribute('aria-hidden', 'true'); s.textContent = ch; return s; });
@@ -2807,6 +2816,7 @@ if (renderer) {
     const dt = Math.min(.05, (ahora - prev) / 1000); prev = ahora; t += dt;
     const r = panel.getBoundingClientRect();
     (window.avOscura = window.avOscura || {}).ct = r.top < 36 && r.bottom > 36;
+    const rp = pie.getBoundingClientRect(); window.avOscura.pie = rp.top < 36 && rp.bottom > 36;
     cab.classList.toggle('oscura', Object.values(window.avOscura).some(Boolean));
     if (r.bottom < -50 || r.top > innerHeight + 50) return;
     const q = reduce ? 1 : suave(c((innerHeight - r.top) / (innerHeight * .95), 0, 1));
@@ -3025,6 +3035,107 @@ if (renderer) {
     const kb = c(Math.round(s), 0, N - 1);
     if (kb !== kAct) { kAct = kb; botones.forEach((b, i) => b.classList.toggle('on', i === kb)); }
     gestionarVideos(kb, s > -.35);
+  }
+  requestAnimationFrame(marco);
+})();
+</script>
+<script>
+/* ===================== v8 · Lo que forjamos: mosaico de servicios que se abren a pantalla completa ===================== */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const c = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
+  // curva suave de entrada y salida (como cubic-bezier)
+  const curva = (p1x, p1y, p2x, p2y) => { const cx = 3 * p1x, bx = 3 * (p2x - p1x) - cx, ax = 1 - cx - bx, cy = 3 * p1y, by = 3 * (p2y - p1y) - cy, ay = 1 - cy - by;
+    const X = s => ((ax * s + bx) * s + cx) * s, Y = s => ((ay * s + by) * s + cy) * s, dX = s => (3 * ax * s + 2 * bx) * s + cx;
+    return x => { if (x <= 0) return 0; if (x >= 1) return 1; let s = x; for (let i = 0; i < 8; i++) { const e = X(s) - x; if (Math.abs(e) < 1e-5) break; const d = dX(s); if (Math.abs(d) < 1e-6) break; s -= e / d; } return Y(s); }; };
+  const suaveIO = curva(.76, 0, .24, 1), llega = curva(.16, .84, .24, 1);
+  const pista = document.getElementById('bn-pista'), fijo = document.getElementById('bn-fijo'), cab = document.getElementById('bn-cab');
+  const slots = [...document.getElementById('bn-rejilla').children], puntos = document.getElementById('bn-puntos'), dots = [...puntos.children];
+  const titSp = [...cab.querySelectorAll('.bn-titulo span')], cabeza = document.getElementById('cabecera');
+  const DW = 760, DH = 504;
+  const tiles = [...fijo.querySelectorAll('.bt')].map(el => ({el, full: el.querySelector('.bt-full'), dev: el.querySelector('.bt-dev'), mas: el.querySelector('.bt-mas'),
+    oscura: el.style.getPropertyValue('--fg').trim().toUpperCase() === '#FFFFFF', k: 0, desde: 0, hacia: 0, t0: 0, dur: 1, pintado: -1}));
+  let W = 0, H = 0, R = [], movil = false, MARGEN = 10;
+  function medir(){
+    const rf = fijo.getBoundingClientRect(); W = fijo.clientWidth; H = fijo.clientHeight; movil = innerWidth <= 900; MARGEN = movil ? 8 : 12;
+    R = slots.map(s => { const r = s.getBoundingClientRect(); return {x: r.left - rf.left, y: r.top - rf.top, w: r.width, h: r.height}; });
+    tiles.forEach(t => t.pintado = -1);
+  }
+  new ResizeObserver(medir).observe(fijo); medir();
+  document.fonts && document.fonts.ready.then(medir);
+
+  // dónde va la pantalla dentro de la pieza pequeña y dentro de la pieza abierta
+  function enPieza(tw, th){
+    const s = Math.max(Math.min(tw * .84 / DW, th * .66 / DH), th * .46 / DH);
+    let x = tw - DW * s - tw * .06; if (x < tw * .08) x = tw * .1;
+    return {x, y: Math.max(th - DH * s * .82, th * .3), s};
+  }
+  function enAbierta(t, fw, fh){
+    if (!movil) {
+      const derTxt = t.full.offsetLeft + t.full.offsetWidth + 48, ancho = fw - derTxt - fw * .05;
+      const s = Math.min(ancho / DW, fh * .66 / DH);
+      return {x: derTxt + (ancho - DW * s) / 2, y: (fh - DH * s) / 2 + 8, s};
+    }
+    const fondoTxt = t.full.offsetTop + t.full.offsetHeight + 20, alto = fh - 54 - fondoTxt;
+    const s = Math.max(.2, Math.min(fw * .9 / DW, alto / DH));
+    return {x: (fw - DW * s) / 2, y: fondoTxt + Math.max(0, (alto - DH * s) / 2), s};
+  }
+
+  window.avOscura = window.avOscura || {};
+  let visible = true, entrada = -1, activa = -2;
+  function marco(ahora){
+    requestAnimationFrame(marco);
+    const now = ahora / 1000;
+    const r = pista.getBoundingClientRect(), ve = r.bottom > 0 && r.top < innerHeight;
+    if (!ve) { if (visible) { visible = false; tiles.forEach(t => t.el.classList.add('quieta')); window.avOscura.bn = false; } return; }
+    visible = true;
+    const total = pista.offsetHeight - innerHeight, p = total > 0 ? c(-r.top / total, 0, 1) : 0;
+
+    // la entrada se dispara una vez, cuando la sección llega arriba
+    if (entrada < 0 && r.top < innerHeight * .45) entrada = now;
+    const te = entrada < 0 ? -1 : now - entrada;
+    titSp.forEach((sp, j) => { const a = reduce ? 1 : llega(c((te - j * .1) / .9, 0, 1)); sp.style.opacity = a.toFixed(3); sp.style.transform = `translateY(${((1 - a) * 40).toFixed(1)}px)`; });
+
+    // el scroll solo decide qué servicio toca; la pieza se abre sola, con su propio ritmo
+    const u = p * 5.6 - .45, nueva = u >= 0 && u < 5 ? Math.floor(u) : -1;
+    if (nueva !== activa) {
+      const habia = activa >= 0; activa = nueva;
+      tiles.forEach((t, i) => { const h = i === activa ? 1 : 0; if (h !== t.hacia) { t.desde = t.k; t.hacia = h; t.t0 = now + (h && habia && !reduce ? .38 : 0); t.dur = reduce ? .001 : (h ? 1.05 : .75); } });
+    }
+    tiles.forEach(t => { const q = c((now - t.t0) / t.dur, 0, 1); t.k = lerp(t.desde, t.hacia, suaveIO(q)); });
+    const kAct = activa >= 0 ? tiles[activa].k : 0;
+
+    const fw = W - MARGEN * 2, fh = H - MARGEN * 2;
+    tiles.forEach((t, i) => {
+      const S = R[i]; if (!S) return;
+      const k = t.k, el = t.el.style;
+      const x = lerp(S.x, MARGEN, k), y = lerp(S.y, MARGEN, k), w = lerp(S.w, fw, k), h = lerp(S.h, fh, k);
+      el.left = x.toFixed(1) + 'px'; el.top = y.toFixed(1) + 'px'; el.width = w.toFixed(1) + 'px'; el.height = h.toFixed(1) + 'px';
+      el.borderRadius = lerp(movil ? 18 : 22, movil ? 22 : 30, k).toFixed(1) + 'px';
+      el.zIndex = k > .001 ? (i === activa ? 20 : 15) : 1;
+      // llegada de cada pieza y, cuando otra se abre, se alejan un poco
+      const a = reduce ? 1 : llega(c((te - .15 - i * .08) / 1.1, 0, 1));
+      const fondo = i === activa ? 0 : kAct * (1 - k);
+      el.opacity = (a * (1 - fondo * .35)).toFixed(3);
+      el.transform = (a >= 1 && fondo < .001) ? '' : `translate3d(0,${((1 - a) * 90).toFixed(1)}px,${(-(1 - a) * 200).toFixed(1)}px) rotateX(${((1 - a) * 14).toFixed(2)}deg) scale(${(1 - fondo * .04).toFixed(4)})`;
+      if (Math.abs(k - t.pintado) > .0004) {
+        t.pintado = k;
+        const A = enPieza(S.w, S.h), B = enAbierta(t, fw, fh);
+        t.dev.style.transform = `translate3d(${lerp(A.x, B.x, k).toFixed(1)}px,${lerp(A.y, B.y, k).toFixed(1)}px,0) scale(${lerp(A.s, B.s, k).toFixed(4)})`;
+      }
+      const abierta = t.hacia === 1 && k > .62;
+      if (t.el.classList.contains('abierta') !== abierta) {
+        t.el.classList.toggle('abierta', abierta); t.full.setAttribute('aria-hidden', abierta ? 'false' : 'true'); t.mas.tabIndex = abierta ? 0 : -1;
+      }
+      t.el.classList.toggle('sin-mini', k > .02);
+    });
+    // solo se animan las pantallas que se ven
+    tiles.forEach((t, i) => t.el.classList.toggle('quieta', kAct > .95 && i !== activa));
+    cab.style.opacity = (1 - kAct * .6).toFixed(3);
+    puntos.classList.toggle('on', activa >= 0 && kAct > .5);
+    if (activa >= 0) { puntos.style.color = tiles[activa].oscura ? '#fff' : '#1D1D1F'; dots.forEach((d, j) => d.classList.toggle('on', j === activa)); }
+    window.avOscura.bn = activa >= 0 && kAct > .6 && tiles[activa].oscura && r.top < 36;
+    cabeza.classList.toggle('oscura', Object.values(window.avOscura).some(Boolean));
   }
   requestAnimationFrame(marco);
 })();
