@@ -29,7 +29,7 @@
 <script>{let w=innerWidth;const s=()=>document.documentElement.style.setProperty('--vh',innerHeight/100+'px');s();addEventListener('resize',()=>{if(innerWidth!==w||!matchMedia('(pointer:coarse)').matches){w=innerWidth;s();}});}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="https://clinicamontes.es/wp-content/uploads/2024/07/DSC_9399-copia.jpg">
+<link rel="preload" as="image" href="https://clinicamontes.es/wp-content/uploads/2026/11/equipo-implantologia-cirugia-maxilofacial-clinica-montes.webp">
 <style>
 :root{color-scheme:light;--teal:#486C6C;--teal-d:#2C4544;--oro:#C9A66B;--crema:#F6F4EF;--blanco:#FFFFFF;--tinta:#1E2828;--gris:#5E6766;--linea:rgba(30,40,40,.13);--g:max(6vw,20px);--disp:"Jost","Futura","Century Gothic",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
@@ -100,7 +100,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:300;letter-spacing:-.025em;line-hei
 .hero{position:relative;height:calc(var(--vh,1vh)*270)}
 .pega{position:sticky;top:0;height:calc(var(--vh,1vh)*100);overflow:hidden;background:var(--crema)}
 .lente{position:absolute;inset:0;clip-path:circle(0px at 50% 50%);will-change:clip-path}
-.lente img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;object-position:50% 40%;will-change:transform}
+.lente img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;object-position:50% 25%;will-change:transform}
 .lente::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,32,32,.1) 30%,rgba(20,32,32,.72));opacity:var(--velo,0)}
 .marca{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
 .mk{display:flex;align-items:center;justify-content:center;gap:var(--gap,4vw);font-family:var(--disp);font-weight:300;font-size:clamp(26px,5.4vw,92px);letter-spacing:.34em;color:var(--oro);line-height:1}
@@ -111,7 +111,8 @@ h1,h2,h3{font-family:var(--disp);font-weight:300;letter-spacing:-.025em;line-hei
 .aro svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .aro path{fill:none;stroke-width:3.2;stroke-linecap:butt;stroke-dasharray:140;stroke-dashoffset:140;animation:trazo 1.4s cubic-bezier(.7,0,.2,1) both}
 .aro .t{stroke:var(--oro)}.aro .b{stroke:var(--teal);animation-delay:.2s}
-.sub{position:absolute;left:0;right:0;top:calc(50% + 2.2em);text-align:center;font-family:"Figtree",sans-serif;font-weight:600;font-size:clamp(9px,1.05vw,15px);letter-spacing:.32em;color:var(--teal);animation:fundir 1s ease 1.5s both}
+.sub{position:absolute;left:0;right:0;top:calc(50% + 1.62 * clamp(26px,5.4vw,92px));text-align:center;font-family:"Figtree",sans-serif;font-weight:600;font-size:clamp(9px,1.05vw,15px);letter-spacing:.32em;color:var(--teal)}
+.sub span{display:inline-block;animation:fundir 1s ease 1.5s both}
 @keyframes letra{from{opacity:0;transform:translateY(40%)}to{opacity:1;transform:none}}
 @keyframes trazo{to{stroke-dashoffset:0}}
 @keyframes fundir{from{opacity:0}to{opacity:1}}
@@ -129,10 +130,10 @@ h1,h2,h3{font-family:var(--disp);font-weight:300;letter-spacing:-.025em;line-hei
 </style>
 <section class="hero" id="hero" aria-label="Presentación">
   <div class="pega" id="pega">
-    <div class="lente" id="lente"><img id="lente-img" src="https://clinicamontes.es/wp-content/uploads/2024/07/DSC_9399-copia.jpg" alt="Equipo de Clínica Montes durante un tratamiento en Pamplona" width="1920" height="1280" fetchpriority="high"></div>
+    <div class="lente" id="lente"><img id="lente-img" src="https://clinicamontes.es/wp-content/uploads/2026/11/equipo-implantologia-cirugia-maxilofacial-clinica-montes.webp" alt="El equipo médico de Clínica Montes" width="1536" height="1024" fetchpriority="high"></div>
     <div class="marca" aria-hidden="true">
       <div class="mk" id="mk"><span class="pal" id="p1">CLÍNICA</span><span class="aro" id="aro"><svg viewBox="0 0 100 100"><path class="t" d="M6.77 34.27 A46 46 0 0 1 93.23 34.27"/><path class="b" d="M93.23 65.73 A46 46 0 0 1 6.77 65.73"/></svg></span><span class="pal" id="p2">MONTES</span></div>
-      <p class="sub" id="sub">ODONTOLOGÍA Y CIRUGÍA MAXILOFACIAL</p>
+      <p class="sub" id="sub"><span>ODONTOLOGÍA Y CIRUGÍA MAXILOFACIAL</span></p>
     </div>
     <div class="rotulo" id="rotulo"><p>Cuidamos de tu salud bucodental con un trato cercano, profesional y personalizado.</p>
       <div class="acc"><a class="btn lleno" href="#contacto">Solicita tu valoración<span class="o"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h14M9 2l6 6-6 6"/></svg></span></a><a class="btn claro wa" href="https://wa.me/34620233162?text=Hola%2C%20me%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n." target="_blank" rel="noopener">Consultar por WhatsApp<span class="o"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h14M9 2l6 6-6 6"/></svg></span></a></div></div>
@@ -198,7 +199,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:300;letter-spacing:-.025em;line-hei
   .tr-pega{position:relative;height:auto;padding:clamp(90px,14vw,130px) 0}
   .pista{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;transform:none!important;scrollbar-width:none}
   .pista::-webkit-scrollbar{display:none}
-  .tc{scroll-snap-align:start;width:76vw}.tc .ci{opacity:1;transform:none}
+  .tc{scroll-snap-align:start;width:min(76vw,330px)}.tc .ci{opacity:1;transform:none}
   .tr-barra{display:none}
 }
 </style>
@@ -275,12 +276,12 @@ h1,h2,h3{font-family:var(--disp);font-weight:300;letter-spacing:-.025em;line-hei
 .grupo p{position:absolute;left:clamp(20px,3vw,40px);bottom:clamp(20px,3vw,36px);right:20px;color:#fff;font-family:var(--disp);font-weight:300;font-size:clamp(24px,2.8vw,42px);line-height:1.15;max-width:16em;text-shadow:0 2px 24px rgba(0,0,0,.25)}
 .grupo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(20,32,32,.55))}
 .grupo p{z-index:1}
-@media (max-width:900px){.docs{grid-template-columns:1fr}.doc .ft{aspect-ratio:4/4}}
+@media (max-width:640px){.docs{grid-template-columns:1fr}.doc{max-width:440px}}
 </style>
 <section class="band equipo" id="equipo" aria-labelledby="t-eq">
   <div class="eq-cab"><div><p class="et">Nuestro equipo</p><h2 id="t-eq">Conoce a quien te atiende.</h2></div><p>Detrás de cada tratamiento hay profesionales que valoran tu caso, resuelven tus dudas y te acompañan durante todo el proceso.</p></div>
   <div class="docs" id="docs"></div>
-  <div class="grupo" id="grupo"><img id="grupo-img" src="https://clinicamontes.es/wp-content/uploads/2026/11/equipo-implantologia-cirugia-maxilofacial-clinica-montes.webp" alt="El equipo médico de Clínica Montes" loading="lazy"><p>Experiencia, formación continua y distintas especialidades para una atención coordinada.</p></div>
+  <div class="grupo" id="grupo"><img id="grupo-img" src="https://clinicamontes.es/wp-content/uploads/2024/07/DSC_9185-copia.jpg" alt="Sala de espera de Clínica Montes" loading="lazy"><p>Experiencia, formación continua y distintas especialidades para una atención coordinada.</p></div>
 </section>
 
 <style>
@@ -315,7 +316,8 @@ h1,h2,h3{font-family:var(--disp);font-weight:300;letter-spacing:-.025em;line-hei
 .pd-foto{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;max-width:520px;width:100%;justify-self:center}
 .pd-foto img{width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1.2))}
 .pd-foto::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 10px rgba(201,166,107,.0)}
-.pd-aro{position:absolute;inset:-14px;pointer-events:none}
+.pd-w{position:relative;justify-self:center;width:100%;max-width:520px}
+.pd-aro{position:absolute;inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);pointer-events:none}
 .padi .et{color:var(--oro)}
 .padi h2{font-size:clamp(34px,4vw,62px);margin-bottom:24px}
 .padi p{color:rgba(255,255,255,.82);max-width:32em}
@@ -323,11 +325,11 @@ h1,h2,h3{font-family:var(--disp);font-weight:300;letter-spacing:-.025em;line-hei
 .padi .acc{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
 .padi .btn.lleno{background:var(--crema);color:var(--teal-d);border-color:var(--crema);--bf:var(--oro)}
 .padi .btn.lleno .o{background:var(--teal-d)}.padi .btn.lleno .o svg{color:var(--crema)}
-@media (max-width:860px){.pd-grid{grid-template-columns:1fr}.pd-foto{max-width:340px}}
+@media (max-width:860px){.pd-grid{grid-template-columns:1fr}.pd-w{max-width:320px}}
 </style>
 <section class="band padi" id="padi" aria-labelledby="t-padi">
   <div class="pd-grid">
-    <div style="position:relative;justify-self:center;width:100%;max-width:520px"><div class="pd-foto" id="pd-foto"><img src="https://clinicamontes.es/wp-content/uploads/2024/07/kid-happy-surprised-expression-dentist-clinic.jpg" alt="Niño sonriente en la consulta dental" loading="lazy"></div>
+    <div class="pd-w"><div class="pd-foto" id="pd-foto"><img src="https://clinicamontes.es/wp-content/uploads/2024/07/kid-happy-surprised-expression-dentist-clinic.jpg" alt="Niño sonriente en la consulta dental" loading="lazy"></div>
       <svg class="pd-aro" viewBox="0 0 100 100" aria-hidden="true"><path d="M6.77 34.27 A46 46 0 0 1 93.23 34.27" fill="none" stroke="#C9A66B" stroke-width="1.2"/><path d="M93.23 65.73 A46 46 0 0 1 6.77 65.73" fill="none" stroke="#F6F4EF" stroke-width="1.2" opacity=".5"/></svg></div>
     <div><p class="et">PADI · Atención dental infantil</p><h2 id="t-padi">Revisiones gratuitas para niños de 6 a 15 años.</h2>
       <p>El Programa de Atención Dental Infantil (PADI) es una iniciativa del Servicio Navarro de Salud para mantener la salud bucal de los niños mediante tratamientos preventivos y atención dental básica gratuita.</p>
@@ -502,7 +504,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:300;letter-spacing:-.025em;line-hei
 .telon.sube svg path{stroke-dashoffset:0;transition:stroke-dashoffset .7s cubic-bezier(.7,0,.2,1) .2s}
 .telon p{font-family:var(--disp);font-weight:300;font-size:clamp(32px,4.6vw,72px);letter-spacing:-.03em;text-align:center;padding:0 20px;opacity:0;transform:translateY(24px);transition:opacity .5s .3s,transform .8s cubic-bezier(.2,.8,.2,1) .3s}
 .telon.sube p{opacity:1;transform:none}.telon.sale p{opacity:0;transform:translateY(-24px);transition-delay:0s}
-@media (max-width:860px){.v-hero{grid-template-columns:1fr;min-height:0}.v-foto{order:-1;aspect-ratio:4/3.4;border-radius:200px 200px 22px 22px}.v-pasos{grid-template-columns:1fr 1fr}.v-pasos li::after{display:none}.v-indica{grid-template-columns:1fr}.v-otros nav{grid-template-columns:1fr}}
+@media (max-width:860px){.v-hero{grid-template-columns:1fr;min-height:0}.v-foto{order:-1;aspect-ratio:auto;height:min(50vh,90vw);border-radius:200px 200px 22px 22px}.v-pasos{grid-template-columns:1fr 1fr}.v-pasos li::after{display:none}.v-indica{grid-template-columns:1fr}.v-otros nav{grid-template-columns:1fr}}
 @media (max-width:480px){.v-pasos{grid-template-columns:1fr}}
 </style>
 <div class="telon" id="telon" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M6.77 34.27 A46 46 0 0 1 93.23 34.27" stroke="#C9A66B"/><path d="M93.23 65.73 A46 46 0 0 1 6.77 65.73" stroke="#F6F4EF"/></svg><p id="telon-t"></p></div>
@@ -586,7 +588,7 @@ $('#nav').addEventListener('click',e=>{if(e.target.closest('a'))cerrarMenu();});
 
 // portada: el aro del logo es la lente por la que entramos a la clínica
 const hero=$('#hero'), pega=$('#pega'), lente=$('#lente'), limg=$('#lente-img'), aro=$('#aro'), p1=$('#p1'), p2=$('#p2'), sub=$('#sub'), rot=$('#rotulo');
-let mx=0,my=0,sx=0,sy=0,pH=0;
+let mx=0,my=0,sx=0,sy=0,pH=0,kH=0; const OY=12;
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=(e.clientX/innerWidth-.5)*2;my=(e.clientY/innerHeight-.5)*2;}},{passive:true});
 const tr=$('#tratamientos'), pista=$('#pista'), trBar=$('#tr-barra'), pasos=[...document.querySelectorAll('.paso')], visImgs=[...document.querySelectorAll('#vis img')], chip=$('#chip');
 const chips=['Odontología y cirugía maxilofacial','Radiología CBCT y escáner intraoral','Valoración individual'];
@@ -597,9 +599,9 @@ function marco(){
   const W=innerWidth,H=pega.clientHeight,IH=innerHeight;
   const tot=hero.offsetHeight-H, p=red?0:c(-hero.getBoundingClientRect().top/tot); pH=p;
   const r0=AB.w*.43, ax=AB.x, ay=AB.y;
-  const z=ease(c((p-.04)/.7)), Rm=Math.hypot(W,H)*.6, k=ease(c(z*1.5));
+  const z=ease(c((p-.04)/.7)), Rm=Math.hypot(W,H)*.6, k=ease(c(z*1.5)); kH=ease(c(z*2.4));
   const r=r0*Math.pow(Rm/r0,z), cx=ax+(W/2-ax)*k, cy=ay+(H/2-ay)*k;
-  lente.style.clipPath=`circle(${r.toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`;
+  lente.style.clipPath=`circle(${r.toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`; lente.style.opacity=red?1:c((p-.005)/.05).toFixed(3);
   const sc=r/r0; aro.style.transform=`translate(${(cx-ax).toFixed(1)}px,${(cy-ay).toFixed(1)}px) scale(${sc.toFixed(4)})`; aro.style.opacity=(1-c((z-.12)/.2)).toFixed(3);
   const f=suave(c(p/.22)), dx=f*W*.08;
   p1.style.transform=`translateX(${-dx.toFixed(1)}px)`; p2.style.transform=`translateX(${dx.toFixed(1)}px)`;
@@ -625,7 +627,11 @@ function marco(){
   const rg=grupoImg.parentElement.getBoundingClientRect(); if(rg.bottom>0&&rg.top<IH&&!red){const q=(rg.top+rg.height/2-IH/2)/IH; grupoImg.style.transform=`translate3d(0,${(q*-8).toFixed(2)}%,0)`;}
   const rp=pdFoto.getBoundingClientRect(), kp=red?1:ease(c((IH-rp.top)/(IH*.8))); pdFoto.style.setProperty('--z',(1.25-.25*kp).toFixed(4));
 }
-function lupa(){ if(!red&&pH<.05){ sx+=(mx-sx)*.06; sy+=(my-sy)*.06; const t=performance.now()/1000; limg.style.transform=`translate3d(${(-sx*1.6+Math.sin(t*.4)*.5).toFixed(3)}%,${(-sy*1.6+Math.cos(t*.33)*.5).toFixed(3)}%,0) scale(${(1.04+Math.sin(t*.25)*.02).toFixed(4)})`; } else if(pH>=.05) limg.style.transform=''; requestAnimationFrame(lupa); }
+const mk=$('#mk');
+function lupa(){ const vivo=!red&&pH<.05; sx+=((vivo?mx:0)-sx)*.06; sy+=((vivo?my:0)-sy)*.06;
+  if(!red){ mk.style.transform=`translate3d(${(sx*-10).toFixed(2)}px,${(sy*-6).toFixed(2)}px,0)`; aro.firstElementChild.style.transform=`translate3d(${(sx*6).toFixed(2)}px,${(sy*4).toFixed(2)}px,0)`; }
+  limg.style.transform=`translate3d(0,${(OY*(1-kH)).toFixed(3)}%,0) scale(${(.5+.5*kH).toFixed(4)})`;
+  requestAnimationFrame(lupa); }
 let pend=false; const pedir=()=>{if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;marco();});}};
 addEventListener('scroll',pedir,{passive:true}); addEventListener('resize',()=>{medir();pedir();});
 medir(); marco(); requestAnimationFrame(lupa);
