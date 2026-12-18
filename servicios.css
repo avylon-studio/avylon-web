@@ -58,3 +58,50 @@ footer .base{border-top:1px solid var(--linea);margin-top:28px;padding-top:18px;
 @media (max-width:1000px){header nav{display:none}}
 .legales{display:flex;gap:18px;flex-wrap:wrap}
 .legales a:hover{color:var(--tinta)}
+/* ---- SEO: bloques nuevos ---- */
+.antetitulo{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);margin-bottom:14px;display:block}
+.sellos{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.sellos li{font-size:14px;border:1px solid var(--linea);border-radius:999px;padding:6px 14px;color:var(--suave)}
+.prosa{max-width:46em;font-size:18px;color:#3A3A3C}
+.prosa p+p,.prosa p+ul,.prosa ul+p,.prosa p+h3,.prosa ul+h3,.prosa table+p,.prosa p+table{margin-top:16px}
+.prosa h2{margin:48px 0 18px}.prosa h2:first-child{margin-top:0}
+.prosa h3{font-size:22px;font-weight:500;color:var(--tinta);margin:30px 0 8px}
+.prosa ul{padding-left:1.2em;display:grid;gap:8px}
+.prosa a{color:var(--tinta);text-underline-offset:3px}
+.prosa strong{font-weight:500;color:var(--tinta)}
+.prosa table{width:100%;border-collapse:collapse;font-size:16px;margin:22px 0}
+.prosa th,.prosa td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--linea);vertical-align:top}
+.prosa th{font-weight:500;color:var(--tinta);border-bottom:1px solid var(--tinta)}
+.h2s{font-size:24px!important;margin-bottom:16px!important}
+.proys{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.proy{display:block;text-decoration:none;background:var(--gris);border-radius:22px;overflow:hidden}
+.proy img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.proy span{display:block;padding:16px 20px 20px}.proy strong{display:block;font-weight:500;font-size:18px}.proy em{font-style:normal;color:var(--suave);font-size:15px}
+.caso{padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--linea)}
+.caso-g{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+.caso-g.inv .caso-img{order:2}
+.caso-img{display:grid;gap:12px}
+.caso-img img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;border-radius:20px;background:var(--gris)}
+.caso-img img+img{width:70%;justify-self:end;margin-top:-18%;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.caso-t h2{margin-bottom:6px}.caso-t .sub{color:var(--suave);margin-bottom:14px}.caso-t p{font-size:18px}
+.tags{list-style:none;display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tags li{font-size:13px;background:var(--gris);border-radius:999px;padding:5px 12px}
+.flecha{font-weight:500;text-decoration:none}
+.lista-blog{display:grid;gap:16px}
+.entrada{display:block;text-decoration:none;background:var(--gris);border-radius:24px;padding:clamp(24px,3vw,36px);transition:background .2s}
+.entrada:hover{background:var(--linea)}
+.entrada h2{font-size:clamp(24px,2.6vw,32px);margin:0 0 10px}.entrada p{color:var(--suave);max-width:44em;margin-bottom:16px}
+.art-hero h1{max-width:16em}.autor{margin-top:22px;font-size:15px;color:var(--suave)}.autor a{color:var(--tinta)}
+.art{padding-bottom:clamp(40px,6vw,72px)}
+.zonas{margin-top:24px;font-size:13px;max-width:60em}
+header .der{display:flex;align-items:center;gap:10px}
+.menu-movil{display:none;position:relative}
+.menu-movil summary{list-style:none;width:38px;height:38px;border-radius:50%;background:var(--gris);cursor:pointer;display:grid;place-content:center;gap:5px}
+.menu-movil summary::-webkit-details-marker{display:none}
+.menu-movil summary span{display:block;width:16px;height:1.5px;background:var(--tinta);transition:transform .25s}
+.menu-movil[open] summary span:first-child{transform:translateY(3.25px) rotate(45deg)}.menu-movil[open] summary span:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+.menu-movil nav{position:absolute;right:0;top:48px;background:var(--blanco);border:1px solid var(--linea);border-radius:20px;padding:10px;display:grid;min-width:220px;box-shadow:0 20px 40px -20px rgba(0,0,0,.25)}
+.menu-movil nav a{padding:10px 12px;border-radius:12px;text-decoration:none;font-size:16px}.menu-movil nav a:hover{background:var(--gris)}
+@media (max-width:1000px){.menu-movil{display:block}}
+@media (max-width:900px){.proys{grid-template-columns:1fr 1fr}.caso-g{grid-template-columns:1fr}.caso-g.inv .caso-img{order:0}}
+@media (max-width:640px){.proys{grid-template-columns:1fr}.prosa{font-size:17px}.prosa table{font-size:14px}}
