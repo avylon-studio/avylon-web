@@ -201,3 +201,9 @@ html.arrastrando,html.arrastrando *{user-select:none!important;-webkit-user-sele
 @media (max-width:900px){.leg{padding:5vh var(--m)}.leg .prosa{margin:0}}
 .faq.solo{display:block}
 #gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:5;pointer-events:none}
+
+.retrato{max-width:420px;margin:0 0 40px}
+.retrato img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.04);transition:filter 1s}
+.retrato:hover img{filter:none}
+.retrato figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--tinta);margin-top:12px}
+.retrato figcaption b{font-weight:500}
