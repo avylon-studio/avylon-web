@@ -72,40 +72,29 @@ section{position:relative}
  <symbol id="fl" viewBox="0 0 12 12"><path d="M2 10 L10 2 M3.5 2 H10 V8.5" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
 </svg>
 
-<!-- CARGA: LA FORJA SE ENCIENDE -->
+<!-- CARGA: el logo se dibuja con un trazo fino -->
 <style>
 #carga{position:fixed;inset:0;z-index:100;pointer-events:all}
 #carga .hoja{position:absolute;left:0;right:0;background:var(--fondo);transition:transform 1.25s var(--e)}
 #carga .h1{top:0;height:50.2%}#carga .h2{bottom:0;height:50.2%}
 #carga.abre .h1{transform:translateY(-100%)}#carga.abre .h2{transform:translateY(100%)}
-#carga .cont{position:absolute;inset:0;padding:22px var(--m);display:grid;grid-template-rows:auto 1fr auto;transition:opacity .5s}
-#carga.abre .cont{opacity:0}
-#carga .arr,#carga .aba{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
-#carga .centro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4.2vh}
-#carga .marca{width:min(76vw,820px);height:auto;overflow:visible}
-#carga .marca path,#carga .marca rect{fill:none;stroke:var(--tinta);stroke-width:2.2;stroke-linejoin:round;stroke-dasharray:var(--l);stroke-dashoffset:calc(var(--l) * (1 - var(--k,0)));transition:stroke-width .7s var(--e)}
-#carga.lleno .marca path,#carga.lleno .marca rect{stroke-width:4.4}
-#carga .piezas{display:flex;gap:clamp(10px,2.4vw,34px);flex-wrap:wrap;justify-content:center}
-#carga .piezas span{display:flex;align-items:center;gap:8px;color:var(--plata);transition:color .4s}
-#carga .piezas span i{width:7px;height:7px;border:1px solid currentColor;border-radius:50%;transition:background .4s}
-#carga .piezas span.ok{color:var(--tinta)}#carga .piezas span.ok i{background:var(--tinta)}
-#carga .num{font-size:clamp(64px,11vw,190px);font-weight:300;letter-spacing:-.07em;line-height:.8;font-variant-numeric:tabular-nums}
-#carga .linea{position:absolute;left:var(--m);right:var(--m);bottom:16px;height:1px;background:var(--ceniza)}
-#carga .linea i{position:absolute;inset:0;background:var(--tinta);transform-origin:left;transform:scaleX(var(--k,0))}
-#carga .est{max-width:220px;text-align:right}
-@media (max-width:700px){#carga .piezas span:nth-child(n+4){display:none}#carga .est{display:none}}
+#carga .cont{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .6s,transform 1s var(--e)}
+#carga.abre .cont{opacity:0;transform:scale(.985)}
+#carga .bloque{width:min(64vw,620px);display:flex;flex-direction:column;gap:26px}
+#carga .marca{width:100%;height:auto;overflow:visible;display:block}
+#carga .marca path,#carga .marca rect{fill:none;stroke:var(--tinta);stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:var(--l);stroke-dashoffset:calc(var(--l) * (1 - var(--k,0)))}
+#carga .barra{position:relative;height:1px;background:var(--linea);overflow:hidden}
+#carga .barra i{position:absolute;inset:0;background:var(--tinta);transform-origin:left;transform:scaleX(0)}
+#carga .pie-c{display:flex;justify-content:space-between;color:var(--plata);font-variant-numeric:tabular-nums}
+@media (max-width:700px){#carga .bloque{width:74vw;gap:20px}}
 </style>
 <div id="carga" aria-hidden="true">
  <div class="hoja h1"></div><div class="hoja h2"></div>
- <div class="cont">
-  <div class="arr lb"><span>Avylon® — Estudio digital</span><span>Pamplona · Navarra</span></div>
-  <div class="centro">
-   <svg class="marca" viewBox="-2 -2 398 44"><path d="M0 40 L24 0 L48 40"/><path d="M68 0 L92 40 L116 0"/><path d="M136 0 L160 21 L184 0 M160 21 V40"/><path d="M206 0 V40 H246"/><rect x="266" y="0" width="58" height="40" rx="9"/><path d="M346 40 V0 L394 40 V0"/></svg>
-   <div class="piezas lb" id="c-piezas"><span><i></i>01 Placa</span><span><i></i>02 Cubo</span><span><i></i>03 Anillo</span><span><i></i>04 Asterisco</span><span><i></i>05 Cápsula</span></div>
-  </div>
-  <div class="aba"><div><span class="lb" id="c-est">Encendiendo la forja</span><div class="num" id="pct">000</div></div><span class="lb est">Las piezas se pueden coger y lanzar con el ratón</span></div>
- </div>
- <div class="linea"><i id="c-lin"></i></div>
+ <div class="cont"><div class="bloque">
+  <svg class="marca" viewBox="-2 -2 398 44"><path d="M0 40 L24 0 L48 40"/><path d="M68 0 L92 40 L116 0"/><path d="M136 0 L160 21 L184 0 M160 21 V40"/><path d="M206 0 V40 H246"/><rect x="266" y="0" width="58" height="40" rx="9"/><path d="M346 40 V0 L394 40 V0"/></svg>
+  <div class="barra"><i id="c-lin"></i></div>
+  <div class="pie-c lb"><span>Pamplona</span><span id="pct">000</span></div>
+ </div></div>
 </div>
 
 <!-- GRANO -->
@@ -648,15 +637,15 @@ let lenis=null;if(window.Lenis&&!matchMedia('(prefers-reduced-motion:reduce)').m
  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const d=$(a.getAttribute('href'));if(d){e.preventDefault();lenis.scrollTo(d,{duration:1.8})}}))}
 
 // Carga: progreso real (piezas 3D) + mínimo de 1,8 s
-{const C=$('#carga'),marca=C.querySelector('.marca'),ps=$$('#c-piezas span'),pct=$('#pct'),est=$('#c-est'),lin=$('#c-lin'),tc=performance.now();
+{const C=$('#carga'),marca=C.querySelector('.marca'),pct=$('#pct'),lin=$('#c-lin'),tc=performance.now();
  marca.querySelectorAll('path,rect').forEach(e=>{const l=e.getTotalLength?e.getTotalLength():200;e.style.setProperty('--l',l)});
  let real=0;addEventListener('forja-progreso',e=>real=Math.max(real,e.detail));addEventListener('forja-lista',()=>real=1);setTimeout(()=>real=1,7000);
- const ESTS=['Encendiendo la forja','Fundiendo el metal','Moldeando las piezas','Puliendo el cromo','Listo'];let v=0;
+ let v=0;
  let vista=false;try{vista=sessionStorage.getItem('avy-carga')==='1'}catch(_){}
  const MIN=vista||matchMedia('(prefers-reduced-motion:reduce)').matches?350:1800;if(vista){real=1}
  const tic=()=>{const tiempo=Math.min(1,(performance.now()-tc)/MIN),obj=Math.min(real,tiempo);v+=(obj-v)*.08;if(obj>=1&&v>.995)v=1;
-  marca.style.setProperty('--k',v);lin.parentNode.style.setProperty('--k',v);lin.style.transform=`scaleX(${v})`;marca.querySelectorAll('path,rect').forEach(e=>e.style.setProperty('--k',v));
-  pct.textContent=String(Math.round(v*100)).padStart(3,'0');ps.forEach((s,i)=>s.classList.toggle('ok',v>=(i+1)/5-.001));est.textContent=ESTS[Math.min(4,Math.floor(v*4.0001))];
+  marca.style.setProperty('--k',v);lin.style.transform=`scaleX(${v})`;marca.querySelectorAll('path,rect').forEach(e=>e.style.setProperty('--k',v));
+  pct.textContent=String(Math.round(v*100)).padStart(3,'0');
   if(v<1)requestAnimationFrame(tic);else fin()};tic();
  let fuera=false;function fin(){if(fuera)return;fuera=true;C.classList.add('lleno');try{sessionStorage.setItem('avy-carga','1')}catch(_){}
   setTimeout(()=>{C.classList.add('abre');document.body.classList.add('listo');window.__entrada=performance.now();window.dispatchEvent(new Event('carga-fuera'));
