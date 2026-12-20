@@ -636,10 +636,12 @@ $('#frm').addEventListener('submit',async e=>{e.preventDefault();const f=e.targe
  // 1) Panel de gestión (Solicitudes), 2) correo a avylon.solutions@gmail.com, 3) respuesta automática al cliente
  const txt=[d.negocio&&('Negocio: '+d.negocio),d.servicio&&('Servicio: '+d.servicio),d.mensaje].filter(Boolean).join('\n\n');
  const panel=fetch('https://panel-avylon.webapp-project.com/api/solicitudes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:d.nombre,name:d.nombre,email:d.email,mensaje:txt,message:txt,negocio:d.negocio,servicio:d.servicio,origen:'avylon.es'})}).then(r=>r.ok);
- const correo=fetch('https://formsubmit.co/ajax/avylon.solutions@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,_subject:'Nuevo contacto web Avylon'})}).then(r=>r.ok);
+ const ac=new AbortController();setTimeout(()=>ac.abort(),12000);
+ const correo=fetch('https://formsubmit.co/ajax/avylon.solutions@gmail.com',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,_subject:'Nuevo contacto web Avylon'})}).then(r=>r.ok);
  fetch('https://script.google.com/macros/s/AKfycbxOy1J5ssW-N7mKr7qV9tbFfwoOZ6H-GXorvWRYplr8Hb3pRTpIyuqEgBxNt9i_1Mc/exec',{method:'POST',mode:'no-cors',body:JSON.stringify(d)}).catch(()=>{});
- const r=await Promise.allSettled([panel,correo]);
- if(r.some(x=>x.status==='fulfilled'&&x.value)){est.textContent='Recibido. Te respondemos en menos de 24 horas.';f.reset()}else est.textContent='No se ha podido enviar. Escríbenos a avylon.solutions@gmail.com.'});
+ // Confirmamos en cuanto un canal responde bien; no esperamos a los lentos
+ const ok=await new Promise(res=>{let n=0;const fin=v=>{if(v)res(true);else if(++n===2)res(false)};[panel,correo].forEach(p=>p.then(fin,()=>fin(false)))});
+ if(ok){est.textContent='Recibido. Te respondemos en menos de 24 horas.';f.reset()}else est.textContent='No se ha podido enviar. Escríbenos a avylon.solutions@gmail.com.'});
 
 // Scroll suave
 let lenis=null;if(window.Lenis&&!matchMedia('(prefers-reduced-motion:reduce)').matches){lenis=new Lenis({lerp:.08});const r=t=>{lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r);
