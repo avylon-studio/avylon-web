@@ -214,6 +214,9 @@ function monton(dt, mr) {
     p.mr = base * [.105, .09, .1, .095, .085][i];
     if (!p.mini) { p.mx = w * (.2 + .15 * i); p.my = -p.mr * 2 - i * H * .22 - H * .2; p.mvx = (rnd() - .5) * 120; p.mvy = 0; p.mini = true; }
     if (arrastre && arrastre.p === p && arrastre.modo === 'monton') { const tx = ptr.x - mr.left, ty = ptr.y - mr.top; p.mvx = (tx - p.mx) / Math.max(dt, .001) * .6; p.mvy = (ty - p.my) / Math.max(dt, .001) * .6; p.mx += (tx - p.mx) * .35; p.my += (ty - p.my) * .35; return; }
+    // el cursor las empuja y las hace girar en 3D, como en la portada
+    { const dx = p.mx - (ptr.x - mr.left), dy = p.my - (ptr.y - mr.top), d = Math.hypot(dx, dy), lim = p.mr + 95;
+      if (d < lim && d > 1) { const f = (1 - d / lim) * 2400 * dt; p.mvx += dx / d * f; p.mvy += dy / d * f * .6 - f * .35; p.ang.y += dx / d * f * .0016 + ptr.vx * .0005; p.ang.x += ptr.vy * .0005 - dy / d * f * .0008; } }
     p.mvy += 3000 * dt; p.mvx *= Math.pow(.6, dt);
     p.mx += p.mvx * dt; p.my += p.mvy * dt;
     if (p.my > h - p.mr) { p.my = h - p.mr; p.mvy = -Math.abs(p.mvy) * .38; p.mvx *= .9; p.ang.z -= p.mvx * .0004; }
