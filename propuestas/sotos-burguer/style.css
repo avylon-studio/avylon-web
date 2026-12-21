@@ -404,3 +404,41 @@ footer{border-top:1px solid #fcf3df30}
 @media(max-width:700px){.pint{max-width:45svh}}
 @media(max-width:700px) and (max-height:680px) and (orientation:portrait){.pint{max-width:41.25svh}}
 @media(max-height:550px) and (orientation:landscape){.pint{max-width:65svh}}
+/* Keep the navigation transparent over both backgrounds. */
+header{position:fixed;inset:0 0 auto;z-index:20;background:none;height:96px;transition:height .25s;pointer-events:none}
+header>*{pointer-events:auto}
+header.compact{height:68px}
+header .logo{transition:width .25s}
+header.compact .logo{width:125px}
+header .reserve,header .logo,header nav,header #toggle{color:var(--forest);--edge:#fcf3dfaa;filter:drop-shadow(0 1px 2px var(--edge))}
+header .on-green,header #toggle.on-green{color:var(--paper);--edge:#183629cc}
+header #toggle{border-color:currentColor}
+header .reserve:hover{background:var(--forest);color:var(--paper)}
+header .reserve.on-green:hover{color:var(--forest);background:var(--paper)}
+#carta{padding-top:max(82px,6vw)}
+#visita{padding-top:max(94px,9vw)}
+#localShots{top:max(76px,3vw)}
+#beer .pint{mask-image:none;-webkit-mask-image:none;transform:translate(-50%,-50%);width:min(60vw,81svh);height:auto;max-width:none;aspect-ratio:9/10;left:71%;top:54%}
+.pint .still{width:43.33%;height:67.6%;left:18.33%;top:23.5%}
+#fizz{display:none}
+@media(min-width:701px){#soto .stage,#beer .stage{padding-top:48px}#visita .info{margin-top:max(11vw,120px)}}
+@media(max-width:700px) and (orientation:portrait){
+ header{height:78px}header.compact{height:60px}header.compact .logo{width:99px}
+ #soto .stage,#beer .stage{padding-top:70px}
+ #visita{padding-top:calc(58vw + 60px)}#localShots{top:calc(6vw + 60px)}
+ #beer .pint{top:68%;left:55%;width:min(103vw,56svh)}
+ #beer .copy p{margin:8px 0}
+ #soto .tags,#soto .orbit,#layers{top:63%;width:min(98vw,52svh)}
+}
+@media(max-width:700px) and (max-height:690px) and (orientation:portrait){
+ #soto .copy h2,#beer .copy h2{font-size:10vw;margin-top:3px}
+ #soto .copy p,#beer .copy p{margin:5px 0;font-size:13px}
+ #soto .tags,#soto .orbit,#layers{top:65%;width:min(98vw,46svh)}
+ #beer .pint{top:71%;width:48svh}
+}
+@media(max-height:550px) and (orientation:landscape){
+ header,header.compact{height:54px}header.compact .logo{width:94px}
+ #soto .stage,#beer .stage{padding-top:50px;align-items:center}
+ #beer .pint{width:74svh;top:56%;left:73%}
+ #layers,#soto .tags,#soto .orbit{top:51%;width:64svh}
+}
