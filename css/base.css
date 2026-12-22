@@ -41,6 +41,7 @@ section{position:relative}
 #cur.link .o{width:64px;height:64px;margin:-32px 0 0 -32px;background:#fff}
 #cur.eti .o{width:96px;height:96px;margin:-48px 0 0 -48px}
 #cur.eti em{opacity:1}#cur.eti .p{opacity:0}
+#cur.ver{mix-blend-mode:normal}#cur.ver .o{background:var(--tinta);border-color:var(--tinta)}#cur.ver em{font-weight:500}
 html.arrastrando,html.arrastrando *{user-select:none!important;-webkit-user-select:none!important}
 
 
