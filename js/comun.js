@@ -42,7 +42,7 @@ const reloj = () => { const r = $('#reloj'); if (r) r.textContent = 'Pamplona ·
   (function f() { cx += (x - cx) * .22; cy += (y - cy) * .22; c.style.transform = `translate(${cx}px,${cy}px)`;
     const so = document.documentElement.dataset.sobre, arr = document.documentElement.classList.contains('arrastrando'); let t = '';
     if (arr) t = 'Lánzala'; else if (so === 'pieza') t = 'Arrastra'; else if (so === 'gira') t = 'Gírala'; else if (ob && ob.closest) { const z = ob.closest('[data-cur]'); if (z) t = z.dataset.cur; }
-    const l = !t && ob && ob.closest && ob.closest('a,button,summary'); c.classList.toggle('eti', !!t); c.classList.toggle('link', !!l); if (t) em.textContent = t; requestAnimationFrame(f); })(); } }
+    const l = !t && ob && ob.closest && ob.closest('a,button,summary'); c.classList.toggle('eti', !!t); c.classList.toggle('ver', /^Ver/.test(t)); c.classList.toggle('link', !!l); if (t) em.textContent = t; requestAnimationFrame(f); })(); } }
 
 // AVYLON del pie, letra a letra
 { const g = $('#gran'); if (g) { const ls = [...g.querySelectorAll('path,rect')]; ls.forEach(e => e.style.setProperty('--l', e.getTotalLength ? e.getTotalLength() : 200));
