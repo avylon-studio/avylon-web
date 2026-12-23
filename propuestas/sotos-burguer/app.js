@@ -371,7 +371,7 @@ function createPint(){
   }
   g.restore();
   const exit=1-Math.max(smooth(jet*1.35),1-smooth((level-.90)*10));
-  const bx=tip+exit*420;
+  const bx=tip+exit*8;
   const by=-52-37*(1-jet);
   if(active&&exit<.25){
    const showingFlow=1-exit,finish=top+7;
@@ -393,7 +393,7 @@ function createPint(){
   if(bottle.naturalWidth&&!reduced&&exit<1){
    const showing=1-exit;
    g.save();g.translate(bx,by);g.globalAlpha=showing;
-   g.rotate(-1.34-.55*jet+.018*sin(t*3));g.scale(.865,.865);
+   g.rotate(-1.34-.41*jet+.012*sin(t*3));g.scale(1.15,1.15);
    g.drawImage(bottle,-42,-6,84,290);
    g.fillStyle='#15372a';g.textAlign='center';g.font='bold 17px Georgia';g.fillText("SOTO’S",0,186);
    g.font='bold 8px Georgia';g.fillText('Burger & Beer',0,198);g.restore()
