@@ -41,7 +41,7 @@ function initBooking(){
   clearTime();times.replaceChildren();shifts.replaceChildren();
   if(!day.value||!day.validity.valid){times.textContent='Elige una fecha a partir de hoy.';return}
   const weekday=asDate(day.value).getUTCDay();
-  if(weekday===1){times.textContent='Los lunes, consulta el horario por teléfono.';return}
+  if(weekday===1){times.textContent='Los lunes estamos cerrados. Elige otro día.';return}
   const periods=weekday===6||weekday===0?[[720,weekday===6?1350:1260]]:[[720,870],[1110,weekday===5?1380:weekday===4?1290:1260]];
   const groups=new Map();
   for(const [start,end] of periods)for(let i=start;i<=end;i+=30){
