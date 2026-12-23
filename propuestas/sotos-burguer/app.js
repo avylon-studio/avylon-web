@@ -202,7 +202,20 @@ layers.onpointerdown=e=>{grab=e.clientX;layers.setPointerCapture(e.pointerId)};l
 $('#rotate').onclick=()=>turn=turn>=0?-.56:.56;
 $('#split').onclick=()=>{override=spread>.5?0:1;lastScroll=scrollY};
 layers.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();turn=e.key==='ArrowRight'?.56:-.56}if(e.key==='Enter')$('#split').click()};
-let drawHero,drawBurger;
+let drawBurger;
+// Foto rigida: flota y sigue al raton entera, sin doblarse. Las migas van a distinta profundidad.
+const main=hero.querySelector('.main'),crumbs=[...hero.querySelectorAll('.miga')].map((el,i)=>[el,[.5,1.5,.8,2.1,1.2,1.8,.6,1.4,2.4][i]]);
+let ready=0;(main.decode?main.decode():Promise.resolve()).catch(()=>{}).then(()=>ready=clock||.001);
+function drawHero(p,t){
+ const w=hero.clientWidth,k=reduced?1:ready?1-(1-clamp((clock-ready)/1.1))**4:0;
+ main.style.opacity=clamp(k*1.6);
+ main.style.transform='translate3d('+(mx*w*.016)+'px,'+(w*(.007*Math.sin(t*1.25)+my*.01+.07*(1-k)-.03*p))+'px,0) rotate('+(.7*Math.sin(t*.9)-5*(1-k)+p*7)+'deg) scale('+(.9+.1*k-.1*p)+')';
+ crumbs.forEach(([el,z],i)=>{
+  const x=mx*w*.03*z,y=w*(.011*z*Math.sin(t*(.8+.11*i)+i*2)+my*.018*z-.11*z*p);
+  el.style.opacity=clamp(k*2-.8);
+  el.style.transform='translate3d('+x+'px,'+y+'px,0) rotate('+(9*Math.sin(t*.5+i*1.7)+p*50*(i%2?1:-1)+i*47)+'deg) scale('+(.5+.5*k)+')'
+ })
+}
 const foods=['bun-bottom','bacon','patty','cheese','greens','bun-top'];
 function setup(host){
  const r=new THREE.WebGLRenderer({antialias:false,alpha:true,powerPreference:'high-performance'}),scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(27,1,.1,30);
@@ -217,22 +230,6 @@ function mesh(url,w,h,n){
  return m
 }
 try{
- const [scene,render]=setup(hero),piece=mesh('sotoHero',2.52,1.68,120),pos=piece.geometry.attributes.position,base=pos.array.slice();scene.add(piece);
- const chips=[];
- for(let i=0;i<19;i++){
- let chip=new THREE.Mesh(new THREE.DodecahedronGeometry(.012+(i%6)*.004,0),new THREE.MeshStandardMaterial({color:[0xb5470c,0x651e04,0xea8b1f][i%3],roughness:.7,flatShading:true}));
- chip.scale.set(1.25,.68,.78);scene.add(chip);chips.push(chip)}
- scene.add(new THREE.HemisphereLight(0xffefd7,0x783117,1.95));const sun=new THREE.DirectionalLight(0xffe6bc,2.4);sun.position.set(-2,3,3);scene.add(sun);
- drawHero=(p,t)=>{
-  let reveal=reduced?1:smooth(t/.8),open=(reduced?0:Math.sin(t*1.65)*.068)+p*.32-.21*(1-reveal);
-  for(let i=0;i<pos.count;i++){
-   let x=base[3*i],y=base[3*i+1],side=Math.tanh((x+.05*y)*5.1),radius=((x-.69*side)/.63)**2+((y-.20*side)/.64)**2,depth=.31*Math.sqrt(Math.max(0,1-radius));
-   let sag=(1-side*side)*(.08-.14*open);
-   pos.setXYZ(i,x+open*side,y+side*open*.39-sag+.035*side*Math.sin(t*1.65),depth+.07*side*Math.sin(t*1.65))
-  }
-  pos.needsUpdate=true;piece.rotation.set(my*.25+.16*p,mx*.39+.06*Math.sin(t),-.19*(1-reveal)+p*.16+.027*Math.sin(t*1.4));piece.position.y=.044*Math.sin(t*1.95)-.42*(1-reveal);piece.scale.setScalar(.68+.32*reveal-.17*p);piece.material.opacity=reveal;
-  chips.forEach((m,i)=>{let a=i*2.4+.12*Math.sin(t+i);m.position.set((.94+(i%4)*.12)*Math.cos(a)+mx*.18,.73*Math.sin(a)+.11*Math.sin(t*1.4+i)+p*(i%2?.42:-.42),.34+.48*Math.sin(i+2*t));m.rotation.set(t+i,t*.7,i+t*.42);m.scale.y=.74*reveal;m.visible=reveal>.2});render()
- };
  const [second,display]=setup(layers),group=new THREE.Group();second.add(group);
  const pieces=foods.map((s,i)=>{
   let m=mesh(s,1.39,[.414,.359,.418,.345,.388,.53][i],88),a=m.geometry.attributes.position;
@@ -249,10 +246,9 @@ try{
   pieces.forEach((m,i)=>{let b=[-.56,-.39,-.18,.005,.14,.437][i];m.position.y=b+(i-2.5)*f*.238+.029*f*Math.sin(2*t+i);m.rotation.z=.057*f*Math.sin(t+i*3);m.rotation.y=.095*f*Math.cos(t+i);m.position.x=.061*f*Math.cos(t+i)});display()
  }
 }catch(e){
- hero.replaceChildren();layers.replaceChildren();
+ layers.replaceChildren();
  function photo(parent,s){let img=document.createElement('img');img.src='/propuestas/sotos-burguer/assets/'+s+'.webp';img.style='position:absolute;width:74%;left:13%;top:50%';parent.append(img);return img}
- let img=photo(hero,'sotoHero'),stack=foods.map(s=>photo(layers,s));
- drawHero=(p,t)=>img.style.transform='translateY(-50%) rotate('+(3*Math.sin(t)+p*16)+'deg) scale('+(1-.2*p)+')';
+ let stack=foods.map(s=>photo(layers,s));
  drawBurger=(f,t)=>stack.forEach((m,i)=>m.style.transform='perspective(750px) translateY(-50%) translateY('+((2.5-i)*layers.clientWidth*(.094+f*.062))+'px) rotateY('+angle+'rad) scale('+(1-.28*f)+')')
 }
 function progress(el){const rect=el.getBoundingClientRect();return clamp(-rect.top/Math.max(1,rect.height-el.firstElementChild.offsetHeight))}

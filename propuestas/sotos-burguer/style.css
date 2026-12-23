@@ -442,3 +442,6 @@ header .reserve.on-green:hover{color:var(--forest);background:var(--paper)}
  #beer .pint{width:74svh;top:56%;left:73%}
  #layers,#soto .tags,#soto .orbit{top:51%;width:64svh}
 }
+
+/* Hero: foto real, sin malla 3D */
+#hero{filter:none}#hero .main{position:absolute;left:13%;top:50%;width:74%;height:auto;aspect-ratio:2048/1360;margin-top:-24.57%;opacity:0;will-change:transform;filter:drop-shadow(0 16px 18px #2b140738)}#hero .miga{position:absolute;height:auto;opacity:0;will-change:transform}
