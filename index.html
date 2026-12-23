@@ -65,6 +65,7 @@ a{color:inherit;text-decoration:none}
 section{position:relative}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ln>span,.fade,.rule{transform:none;opacity:1}}
 </style>
+<link rel="stylesheet" href="/css/menu.css?v=1">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -506,6 +507,30 @@ html.arrastrando,html.arrastrando *{user-select:none!important;-webkit-user-sele
  </form>
 </section>
 
+<!-- AJUSTES DE MÓVIL -->
+<style>
+@media (max-width:900px){
+.mf .cols,.mf .grande{text-align:left}
+.sv-pin,.ps-pin,.pj,.sp,.nm,.ag,.ct,footer.pie-w{padding-left:var(--m)}
+.dt .t1{left:var(--m);top:15vh}.dt .t2{bottom:14vh}
+.dt .lt1{left:var(--m);right:auto;top:calc(15vh + 56px);text-align:left}
+.dt .lt2{left:auto;right:var(--m);bottom:calc(14vh + 60px);text-align:right}
+}
+@media (hover:none) and (pointer:coarse){
+.hero{min-height:100svh;gap:16px;padding-bottom:22px}.hero .bloque{margin:12px 0 10px}.hero .baja{display:none}
+.sv-pin,.ps-pin,.dt .pin{height:100svh}
+.sv-pin{grid-template-rows:auto auto 1fr auto;padding-bottom:14px}
+.sv-pieza{min-height:27svh}
+.sv-num{font-size:clamp(44px,8svh,70px);margin-bottom:4px}.sv-tit{font-size:clamp(28px,5svh,40px);margin-bottom:10px}
+.sv-info{padding-top:10px}.sv-info p{font-size:16px;line-height:1.35;margin-bottom:14px}
+.sv-est a{height:clamp(60px,11svh,96px)}
+.ps-pin{grid-template-rows:auto 30svh 1fr auto;padding-bottom:14px}
+.ps-3d .estado b{font-size:clamp(34px,6svh,46px)}
+.paso{padding:clamp(4px,1svh,8px) 0;gap:2px 12px}.paso .num{font-size:26px}.paso h3{font-size:21px}.paso p{font-size:14px;margin:4px 0 6px}
+.dt .t2{bottom:12svh}.dt .lt2{bottom:calc(12svh + 60px)}.dt .t1{top:14svh}.dt .lt1{top:calc(14svh + 54px)}
+.hero,.sv-pieza,.monton{touch-action:pan-y}
+}
+</style>
 </main>
 
 <!-- PIE -->
@@ -555,7 +580,7 @@ function pintaSV(i){if(i===svI)return;const prim=svI<0;svI=i;window.FORJA.i=i;co
  const pon=()=>{$('#sv-num').textContent='0'+(i+1);$('#sv-tit').textContent=s[0];$('#sv-desc').textContent=s[2];$('#sv-ul').innerHTML=s[3].map(x=>`<li class="cr">${x}</li>`).join('');const a=$('#sv-a');a.href=s[4];a.innerHTML=s[5]+' '+fl;};
  if(prim){pon();return}sw.forEach(e=>e.classList.add('fuera'));setTimeout(()=>{pon();sw.forEach((e,k)=>setTimeout(()=>e.classList.remove('fuera'),k*60))},380)}
 svI=0;window.FORJA.i=0;
-$$('#sv-est a').forEach(b=>b.addEventListener('click',ev=>{ev.preventDefault();const i=+b.dataset.i,top=sv.getBoundingClientRect().top+scrollY,tot=sv.offsetHeight-innerHeight,y=top+tot*(i+.5)/5;lenis?lenis.scrollTo(y,{duration:1.4}):scrollTo({top:y,behavior:'smooth'})}));
+$$('#sv-est a').forEach(b=>b.addEventListener('click',ev=>{ev.preventDefault();const i=+b.dataset.i,top=sv.getBoundingClientRect().top+scrollY,tot=sv.offsetHeight-$('.sv-pin').offsetHeight,y=top+tot*(i+.5)/5;lenis?lenis.scrollTo(y,{duration:1.4}):scrollTo({top:y,behavior:'smooth'})}));
 
 const PJ=[['brumaya-web','Brumaya','Web de producto para una crema facial: un tarro en 3D que se gira y se abre, y una compra directa conectada con Shopify.',['E-commerce','3D','Shopify'],'brumaya'],
  ['urdaneta-portada','Jesús Urdaneta','Tienda de moda con una portada que pone la ropa por delante y un catálogo sencillo de recorrer.',['E-commerce','Moda','Diseño'],'jesus-urdaneta'],
@@ -597,15 +622,17 @@ function giro(cv,ruta,n){const ims=[];let listo=0;for(let i=1;i<=n;i++){const im
  const ctx=cv.getContext('2d');let k=-1;function tam(){const d=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect();cv.width=r.width*d;cv.height=r.height*d;k=-1}
  function dib(f){const i=((Math.round(f)%n)+n)%n;if(i===k)return;const im=ims[i];if(!im||!im.complete||!im.naturalWidth)return;k=i;ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(im,0,0,cv.width,cv.height)}
  addEventListener('resize',tam);tam();return dib}
+// Alto de las secciones ancladas: en móvil no cambia aunque aparezca o se esconda la barra del navegador
+const pinS=$('.sv-pin'),pinP=$('.ps-pin'),pinD=$('.dt .pin'),TACTIL=matchMedia('(hover:none) and (pointer:coarse)').matches;
 const ai=$('#ast-img'),li=$('#lam-img');
 const nm=$('#nm');const t0=performance.now();
-function sc(){const h=innerHeight,y=scrollY;
- {const r=ps.getBoundingClientRect(),q=Math.min(1,Math.max(0,-r.top/(r.height-h)));window.FORJA.pq=q;const k=Math.min(3,Math.floor(q*4));pasos.forEach((e,i)=>e.classList.toggle('on',i===k));$('#ps-k').style.setProperty('--k',q);$('#ps-pct').textContent=String(Math.round(q*100)).padStart(2,'0')+'%';$('#ps-est').textContent=EST[k]}
+function sc(){const h=TACTIL?pinS.offsetHeight:innerHeight,y=scrollY;
+ {const r=ps.getBoundingClientRect(),q=Math.min(1,Math.max(0,-r.top/(r.height-pinP.offsetHeight)));window.FORJA.pq=q;const k=Math.min(3,Math.floor(q*4));pasos.forEach((e,i)=>e.classList.toggle('on',i===k));$('#ps-k').style.setProperty('--k',q);$('#ps-pct').textContent=String(Math.round(q*100)).padStart(2,'0')+'%';$('#ps-est').textContent=EST[k]}
  {const f=$$('.hero .fila .gig');if(y<h*1.3)f.forEach((e,i)=>e.style.transform=`translateX(${(i%2?1:-1)*y*.35}px)`)}
  {const r=$('.sp').getBoundingClientRect(),q=Math.min(1,Math.max(0,(h*.85-r.top)/(r.height*.9)));$$('.sp .tach').forEach((e,i)=>e.style.backgroundSize=`${Math.min(100,Math.max(0,(q*3-i)*100))}% .07em`)}
- {const r=sv.getBoundingClientRect(),q=Math.min(1,Math.max(0,-r.top/(r.height-h)));window.FORJA.q=q;window.FORJA.vis=r.top<h&&r.bottom>0;pintaSV(Math.min(4,Math.floor(q*5)))}
+ {const r=sv.getBoundingClientRect(),q=Math.min(1,Math.max(0,-r.top/(r.height-pinS.offsetHeight)));window.FORJA.q=q;window.FORJA.vis=r.top<h&&r.bottom>0;pintaSV(Math.min(4,Math.floor(q*5)))}
  const r=mf.getBoundingClientRect(),k=Math.min(1,Math.max(0,(h*.85-r.top)/(h*.75)));ws.forEach((w,i)=>w.classList.toggle('on',i<k*ws.length+.3));
- const rd=dt.getBoundingClientRect(),p=Math.min(1,Math.max(0,-rd.top/(rd.height-h)));hls.forEach(l=>l.style.setProperty('--k',Math.min(1,p*2.2)));
+ const rd=dt.getBoundingClientRect(),p=Math.min(1,Math.max(0,-rd.top/(rd.height-pinD.offsetHeight)));hls.forEach(l=>l.style.setProperty('--k',Math.min(1,p*2.2)));
  if(rd.top<h&&rd.bottom>0){const t=(performance.now()-t0)/1000;ai.style.transform=`translate(${Math.sin(t*.5)*10}px,${Math.cos(t*.4)*14+(p-.5)*-80}px) scale(${.85+p*.3})`;dt.querySelectorAll('.ln,.fade').forEach(e=>e.classList.toggle('in',p>.08))}
  const rn=nm.getBoundingClientRect();if(rn.top<h&&rn.bottom>0){const t=(performance.now()-t0)/1000,q=(h-rn.top)/(h+rn.height);li.style.transform=`translate(${Math.sin(t*.45)*8}px,${Math.cos(t*.38)*12+(q-.5)*-60}px)`}
 }
@@ -676,6 +703,7 @@ let lenis=null;if(window.Lenis&&!matchMedia('(prefers-reduced-motion:reduce)').m
 // Enlaces a otras páginas: navegamos por script (el visor de vista previa bloquea los clics normales)
 addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a');if(!a||a.closest('.sv-est')||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank')return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/^https?:$/.test(u.protocol)||u.pathname===location.pathname)return;e.preventDefault();e.stopImmediatePropagation();document.body.style.transition='opacity .45s';document.body.style.opacity='0';setTimeout(()=>location.assign(u.href),450)},true);
 </script>
-<script type="module" src="js/forja.js"></script>
+<script type="module" src="js/forja.js?v=movil1"></script>
+<script src="/js/menu.js?v=1" defer></script>
 </body>
 </html>

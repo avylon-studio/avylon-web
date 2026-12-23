@@ -4,15 +4,17 @@ import { RoundedBoxGeometry } from './RoundedBoxGeometry.js';
 
 const $ = s => document.querySelector(s);
 const cv = $('#gl');
+// En pantallas táctiles el lienzo viaja con la página (ver colocaLienzo) para que las piezas no se despeguen del contenido
+const TACTIL = matchMedia('(hover:none) and (pointer:coarse)').matches;
 const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' });
-const DPRMAX = Math.min(devicePixelRatio || 1, 2); let DPR = DPRMAX; R.setPixelRatio(DPR);
+const DPRMAX = Math.min(devicePixelRatio || 1, TACTIL ? 1.75 : 2), DPRMIN = TACTIL ? Math.min(1.25, DPRMAX) : 1; let DPR = DPRMAX; R.setPixelRatio(DPR);
 R.toneMapping = THREE.AgXToneMapping; R.toneMappingExposure = 1.0; R.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
 const cam = new THREE.PerspectiveCamera(26, 1, .1, 100); cam.position.z = 14;
 
 // ---------- Estudio de luz HDR (calculado píxel a píxel, 2048×1024 → reflejos nítidos) ----------
 function estudio() {
-  const W2 = 2048, H2 = 1024, d = new Uint16Array(W2 * H2 * 4), F16 = THREE.DataUtils.toHalfFloat, UNO = F16(1);
+  const W2 = TACTIL ? 1024 : 2048, H2 = W2 / 2, d = new Uint16Array(W2 * H2 * 4), F16 = THREE.DataUtils.toHalfFloat, UNO = F16(1);
   // luces: [azimut°, elevación°, ancho°, alto°, intensidad, suavidad°]  (intensidad 0 = bandera negra)
   const L = [
     [0, 52, 80, 26, 7, 8], [-72, 8, 13, 85, 12, 4], [74, 4, 6, 85, 8, 2.5], [180, 18, 110, 22, 2.6, 10],
@@ -145,35 +147,65 @@ async function crear() {
 const HUECOS = [];
 
 // ---------- Entrada (ratón / dedo) ----------
-let W = 1, H = 1, wpp = 1;
-function tam() { W = innerWidth; H = innerHeight; R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); wpp = 2 * cam.position.z * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) / H; }
-addEventListener('resize', tam); tam();
+// H es el alto de la ventana. En táctil se mide una vez con lvh: así la barra del navegador, al salir y entrar, no cambia nada.
+// PAD: margen extra de lienzo por arriba y por abajo; OY: dónde cae el borde superior del lienzo respecto a la ventana.
+let W = 1, H = 1, wpp = 1, PAD = 0, CH = 1, OY = 0, anchoPrev = 0, medir = true;
+const TAN = Math.tan(THREE.MathUtils.degToRad(13));
+function altoGrande() { const d = document.createElement('div'); d.style.cssText = 'position:fixed;top:0;height:100vh;height:100lvh;width:0;visibility:hidden'; document.body.append(d); const h = d.offsetHeight; d.remove(); return h || innerHeight; }
+function tam() {
+  medir = false; W = document.documentElement.clientWidth || innerWidth;
+  if (!TACTIL) H = innerHeight; else if (W !== anchoPrev) { anchoPrev = W; H = altoGrande(); }
+  PAD = TACTIL ? Math.round(H * .16) : 0; CH = H + PAD * 2; OY = -PAD;
+  R.setSize(W, CH, false); if (TACTIL) { cv.style.width = W + 'px'; cv.style.height = CH + 'px'; }
+  cam.aspect = W / CH; cam.fov = THREE.MathUtils.radToDeg(2 * Math.atan(TAN * CH / H)); cam.updateProjectionMatrix(); wpp = 2 * cam.position.z * TAN / H;
+}
+// El tamaño se aplica dentro del fotograma, justo antes de pintar, para que no parpadee
+addEventListener('resize', () => { if (!TACTIL || document.documentElement.clientWidth !== anchoPrev) medir = true; }); tam();
+const FIJAS = TACTIL ? [['#servicios', '.sv-pin'], ['#dt', '.pin'], ['#proceso', '.ps-pin']].map(([a, b]) => [document.querySelector(a), document.querySelector(a + ' ' + b)]).filter(x => x[0] && x[1]) : [];
+let modoL = '';
+function colocaLienzo(y) {
+  if (!TACTIL) return;
+  // Sección anclada: su contenido no se mueve, el lienzo tampoco. Resto: el lienzo va pegado a la página.
+  const fija = FIJAS.some(([sec, pin]) => { const q = sec.getBoundingClientRect(); return q.top <= 0 && q.bottom >= pin.offsetHeight; });
+  const m = fija ? 'fixed' : 'absolute', top = fija ? -PAD : Math.min(y - PAD, document.body.offsetHeight - CH);
+  if (m !== modoL) { modoL = m; cv.style.position = m; cv.style.inset = '0 auto auto 0'; }
+  cv.style.transform = `translate3d(0,${top}px,0)`; OY = fija ? -PAD : top - y;
+}
 const ptr = { x: -9999, y: -9999, px: 0, py: 0, vx: 0, vy: 0, down: false, sx: .5, sy: .5 };
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 let arrastre = null; // {p, modo:'fisica'|'giro'}
 function tocadaHueco(x, y) {
-  ndc.set(x / W * 2 - 1, -(y / H) * 2 + 1); ray.setFromCamera(ndc, cam);
+  ndc.set(x / W * 2 - 1, -((y - OY) / CH) * 2 + 1); ray.setFromCamera(ndc, cam);
   const ms = HUECOS.filter(h => h.modo === 'vitrina' && h.grp.visible).map(h => h.mesh);
   const hit = ms.length ? ray.intersectObjects(ms, false)[0] : null; return hit ? HUECOS[hit.object.userData.hueco] : null;
 }
 function tocada(x, y) {
-  ndc.set(x / W * 2 - 1, -(y / H) * 2 + 1); ray.setFromCamera(ndc, cam);
+  ndc.set(x / W * 2 - 1, -((y - OY) / CH) * 2 + 1); ray.setFromCamera(ndc, cam);
   const ms = PIEZAS.filter(p => p.grp.visible && p.grp.scale.x > .05).map(p => p.mesh);
   const hit = ray.intersectObjects(ms, false)[0]; return hit ? PIEZAS[hit.object.userData.i] : null;
 }
+let dedo = null; // en táctil, una pieza solo se coge si el gesto es horizontal: el vertical es para bajar por la página
+function cogeTactil(e) {
+  const d = dedo; if (!d || arrastre) return; const dx = Math.abs(e.clientX - d.x), dy = Math.abs(e.clientY - d.y);
+  if (dy > 10 && dy > dx) { dedo = null; return; } if (dx < 8 || dx < dy * 1.3) return; dedo = null;
+  if (d.h) arrastre = { h: d.h }; else if (d.p.w.vitrina > .5) { if (d.p.i !== act()) return; arrastre = { p: d.p, modo: 'giro' }; } else arrastre = { p: d.p, modo: d.p.w.monton > .5 ? 'monton' : 'fisica' };
+  document.documentElement.classList.add('arrastrando');
+}
 addEventListener('pointermove', e => {
-  ptr.vx = e.clientX - ptr.x; ptr.vy = e.clientY - ptr.y; ptr.x = e.clientX; ptr.y = e.clientY; ptr.sx = e.clientX / W; ptr.sy = e.clientY / H;
+  if (TACTIL && !arrastre) { ptr.x = e.clientX; ptr.y = e.clientY; cogeTactil(e); return; }
+  ptr.vx = e.clientX - ptr.x; ptr.vy = e.clientY - ptr.y; ptr.x = e.clientX; ptr.y = e.clientY; if (!TACTIL) { ptr.sx = e.clientX / W; ptr.sy = e.clientY / H; }
   if (arrastre && arrastre.h) { arrastre.h.dv = ptr.vx * .012; arrastre.h.dx = ptr.vy * .008; }
   if (!arrastre) { const hh = tocadaHueco(e.clientX, e.clientY); if (hh) { document.documentElement.dataset.sobre = 'gira'; return; } const p = tocada(e.clientX, e.clientY); document.documentElement.dataset.sobre = p ? (p.w.vitrina > .5 && p.i !== act() ? 'elige' : p.w.vitrina > .5 ? 'gira' : 'pieza') : ''; }
 }, { passive: true });
 addEventListener('pointerdown', e => {
+  if (TACTIL) { ptr.x = e.clientX; ptr.y = e.clientY; ptr.vx = ptr.vy = 0; const h = tocadaHueco(e.clientX, e.clientY), p = h ? null : tocada(e.clientX, e.clientY); dedo = h || p ? { x: e.clientX, y: e.clientY, h, p } : null; return; }
   const hh = tocadaHueco(e.clientX, e.clientY); if (hh) { arrastre = { h: hh }; document.documentElement.classList.add('arrastrando'); e.preventDefault(); return; }
   const p = tocada(e.clientX, e.clientY); if (!p) return;
   if (p.w.vitrina > .5 && p.i !== act()) { document.querySelector(`#sv-est a[data-i="${p.i}"]`)?.click(); return; }
   arrastre = { p, modo: p.w.monton > .5 ? 'monton' : p.w.vitrina > .5 ? 'giro' : 'fisica', x0: e.clientX };
   document.documentElement.classList.add('arrastrando'); e.preventDefault();
 });
-const suelta = () => { if (!arrastre) return; if (arrastre.h) { arrastre = null; document.documentElement.classList.remove('arrastrando'); return; } const p = arrastre.p; if (arrastre.modo === 'fisica') { p.vx = ptr.vx * 55; p.vy = ptr.vy * 55; p.ang.y += ptr.vx * .02; p.ang.x += ptr.vy * .02; } else if (arrastre.modo === 'monton') { p.mvx = ptr.vx * 60; p.mvy = ptr.vy * 60; p.ang.y += ptr.vx * .02; } else p.giroV = ptr.vx * .012; arrastre = null; document.documentElement.classList.remove('arrastrando'); };
+const suelta = () => { dedo = null; if (TACTIL && !arrastre) { ptr.x = ptr.y = -9999; return; } if (TACTIL) requestAnimationFrame(() => { ptr.x = ptr.y = -9999; }); if (!arrastre) return; if (arrastre.h) { arrastre = null; document.documentElement.classList.remove('arrastrando'); return; } const p = arrastre.p; if (arrastre.modo === 'fisica') { p.vx = ptr.vx * 55; p.vy = ptr.vy * 55; p.ang.y += ptr.vx * .02; p.ang.x += ptr.vy * .02; } else if (arrastre.modo === 'monton') { p.mvx = ptr.vx * 60; p.mvy = ptr.vy * 60; p.ang.y += ptr.vx * .02; } else p.giroV = ptr.vx * .012; arrastre = null; document.documentElement.classList.remove('arrastrando'); };
 addEventListener('pointerup', suelta); addEventListener('pointercancel', suelta);
 const act = () => (window.FORJA || { i: 0 }).i;
 
@@ -182,11 +214,13 @@ const presencia = el => { if (!el) return 0; const r = el.getBoundingClientRect(
 const rectDe = s => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; };
 const ease = t => t * t * (3 - 2 * t);
 function fisica(dt, hr) {
+  // en móvil las piezas se quedan en el hueco de encima del título, sin tapar texto ni botones
+  const tx1 = TACTIL && document.querySelector('.hero .fila'), suelo = tx1 ? Math.max(120, tx1.getBoundingClientRect().top - hr.top - 26) : hr.height, techo = TACTIL ? 66 : 0;
   const ti = window.__entrada ? (performance.now() - window.__entrada) / 1000 : -1;
   const w = hr.width, h = hr.height, base = Math.min(w, h);
-  const casas = innerWidth < 800 ? [[.22, .14], [.76, .13], [.5, .21], [.17, .26], [.82, .27]] : [[.24, .3], [.76, .26], [.62, .66], [.18, .72], [.86, .74]];
+  const casas = TACTIL ? [[.24, .3], [.76, .24], [.5, .62], [.17, .8], [.84, .78]].map(([a, b]) => [a, (techo + (suelo - techo) * b) / h]) : innerWidth < 800 ? [[.22, .14], [.76, .13], [.5, .21], [.17, .26], [.82, .27]] : [[.24, .3], [.76, .26], [.62, .66], [.18, .72], [.86, .74]];
   PIEZAS.forEach((p, i) => {
-    p.r = base * p.k;
+    p.r = TACTIL ? Math.min(base * p.k, (suelo - techo) * p.k * 1.75) : base * p.k;
     if (ti < 0) { p.ini = false; return; }
     if (!p.ini) { p.x = casas[i][0] * w; p.y = -p.r * 2 - i * h * .18; p.vx = (rnd() - .5) * 60; p.vy = 0; p.ini = true; }
     if (arrastre && arrastre.p === p && arrastre.modo === 'fisica') { const tx = ptr.x - hr.left, ty = ptr.y - hr.top; p.vx = (tx - p.x) / Math.max(dt, .001) * .6; p.vy = (ty - p.y) / Math.max(dt, .001) * .6; p.x += (tx - p.x) * .35; p.y += (ty - p.y) * .35; return; }
@@ -194,12 +228,12 @@ function fisica(dt, hr) {
     p.vx += ((casas[i][0] * w - p.x) * .35 + Math.sin(T * .5 + i * 2) * 14) * dt; p.vy += ((casas[i][1] * h - p.y) * .35 + Math.cos(T * .4 + i) * 14) * dt;
     // el cursor las aparta
     const dx = p.x - (ptr.x - hr.left), dy = p.y - (ptr.y - hr.top), d = Math.hypot(dx, dy), lim = p.r + 110;
-    if (d < lim && d > 1) { const f = (1 - d / lim) * 2600 * dt; p.vx += dx / d * f; p.vy += dy / d * f; p.ang.y += dx / d * f * .0008; }
+    if (!TACTIL && d < lim && d > 1) { const f = (1 - d / lim) * 2600 * dt; p.vx += dx / d * f; p.vy += dy / d * f; p.ang.y += dx / d * f * .0008; }
     if (ti < 3.2) p.vy += 2600 * dt * (1 - ti / 3.2);
     p.vx *= Math.pow(.25, dt); p.vy *= Math.pow(ti < 3.2 ? .6 : .25, dt);
     p.x += p.vx * dt; p.y += p.vy * dt;
     if (p.x < p.r) { p.x = p.r; p.vx = Math.abs(p.vx) * .7; } if (p.x > w - p.r) { p.x = w - p.r; p.vx = -Math.abs(p.vx) * .7; }
-    if (ti > 3.2 && p.y < p.r) { p.y = p.r; p.vy = Math.abs(p.vy) * .7; } if (p.y > h - p.r) { p.y = h - p.r; p.vy = -Math.abs(p.vy) * (ti < 3.2 ? .45 : .7); }
+    if (ti > 3.2 && p.y < techo + p.r) { p.y = techo + p.r; p.vy = Math.abs(p.vy) * .7; } if (p.y > suelo - p.r) { p.y = suelo - p.r; p.vy = -Math.abs(p.vy) * (ti < 3.2 ? .45 : .7); }
   });
   for (let a = 0; a < PIEZAS.length; a++) for (let b = a + 1; b < PIEZAS.length; b++) {
     const A = PIEZAS[a], B = PIEZAS[b], dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy), m = (A.r + B.r) * .86;
@@ -216,7 +250,7 @@ function monton(dt, mr) {
     if (arrastre && arrastre.p === p && arrastre.modo === 'monton') { const tx = ptr.x - mr.left, ty = ptr.y - mr.top; p.mvx = (tx - p.mx) / Math.max(dt, .001) * .6; p.mvy = (ty - p.my) / Math.max(dt, .001) * .6; p.mx += (tx - p.mx) * .35; p.my += (ty - p.my) * .35; return; }
     // el cursor las empuja y las hace girar en 3D, como en la portada
     { const dx = p.mx - (ptr.x - mr.left), dy = p.my - (ptr.y - mr.top), d = Math.hypot(dx, dy), lim = p.mr + 95;
-      if (d < lim && d > 1) { const f = (1 - d / lim) * 2400 * dt; p.mvx += dx / d * f; p.mvy += dy / d * f * .6 - f * .35; p.ang.y += dx / d * f * .0016 + ptr.vx * .0005; p.ang.x += ptr.vy * .0005 - dy / d * f * .0008; } }
+      if (!TACTIL && d < lim && d > 1) { const f = (1 - d / lim) * 2400 * dt; p.mvx += dx / d * f; p.mvy += dy / d * f * .6 - f * .35; p.ang.y += dx / d * f * .0016 + ptr.vx * .0005; p.ang.x += ptr.vy * .0005 - dy / d * f * .0008; } }
     p.mvy += 3000 * dt; p.mvx *= Math.pow(.6, dt);
     p.mx += p.mvx * dt; p.my += p.mvy * dt;
     if (p.my > h - p.mr) { p.my = h - p.mr; p.mvy = -Math.abs(p.mvy) * .38; p.mvx *= .9; p.ang.z -= p.mvx * .0004; }
@@ -259,7 +293,7 @@ const C0 = new THREE.Color(0x3a3a3c), C1 = new THREE.Color(0xf2f2f4), Ctmp = new
 const tramo = (q, a, b) => THREE.MathUtils.clamp((q - a) / (b - a), 0, 1);
 function pintaForja(dt, v) {
   const F = window.FORJA || {}, el = document.querySelector('[data-ancla="forja"]'); if (!FORJA) return; if (!el) { FORJA.grp.visible = false; FORJA.sm.visible = false; FORJA.gt.visible = false; return; }
-  const r = el.getBoundingClientRect(), vis = r.bottom > 0 && r.top < H && document.querySelector('#proceso').getBoundingClientRect().top < H;
+  const r = el.getBoundingClientRect(), vis = r.bottom > -PAD && r.top < H + PAD && document.querySelector('#proceso').getBoundingClientRect().top < H + PAD;
   FORJA.grp.visible = vis; FORJA.sm.visible = false; if (!vis) return;
   const q = F.pq || 0;
   const roca = 1 - ease(tramo(q, .3, .62)), forma = ease(tramo(q, .45, .72)), malla = Math.sin(Math.PI * tramo(q, .2, .62)) * .7, pul = ease(tramo(q, .62, .9));
@@ -280,16 +314,20 @@ function pintaForja(dt, v) {
 // ---------- Bucle ----------
 let T = 0, last = performance.now(), ly = scrollY, vel = 0, lento = 0, rapido = 0;
 const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const tmpV = new THREE.Vector3();
-function aMundo(x, y) { return tmpV.set((x - W / 2) * wpp, -(y - H / 2) * wpp, 0); }
+const tmpV = new THREE.Vector3(); let grupo = '', anclaY = 0, habia = true;
+function aMundo(x, y) { return tmpV.set((x - W / 2) * wpp, -(y - OY - CH / 2) * wpp, 0); }
 function frame(now) {
   const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now; T += reduce ? 0 : dt;
   if (raw > .024) { lento++; rapido = 0; } else if (raw < .0175) { rapido++; lento = 0; }
-  if (lento > 20 && DPR > 1) { DPR -= .25; R.setPixelRatio(DPR); tam(); lento = 0; } else if (rapido > 300 && DPR < DPRMAX) { DPR += .25; R.setPixelRatio(DPR); tam(); rapido = 0; }
-  const y = scrollY; vel += ((y - ly) / Math.max(dt, .001) - vel) * .12; ly = y; const v = THREE.MathUtils.clamp(vel * .00012, -.3, .3);
+  if (medir) tam();
+  if (lento > 20 && DPR > DPRMIN) { DPR = Math.max(DPRMIN, DPR - .25); R.setPixelRatio(DPR); tam(); lento = 0; } else if (!TACTIL && rapido > 300 && DPR < DPRMAX) { DPR += .25; R.setPixelRatio(DPR); tam(); rapido = 0; }
+  const y = scrollY; colocaLienzo(y); vel += ((y - ly) / Math.max(dt, .001) - vel) * .12; ly = y; const v = THREE.MathUtils.clamp(vel * .00012, -.3, .3);
   const hr = rectDe('.hero'), mr = rectDe('.mf'), F = window.FORJA || { i: 0, q: 0 };
-  const wH = presencia($('.hero')), wO = presencia($('.mf')), wV = presencia($('#servicios'));
-  const mo = rectDe('[data-ancla="monton"]'), wM = mo ? THREE.MathUtils.clamp((H * .95 - mo.top) / (H * .35), 0, 1) : 0;
+  let wH = presencia($('.hero')), wO = presencia($('.mf')), wV = presencia($('#servicios'));
+  const mo = rectDe('[data-ancla="monton"]'), wM0 = mo ? THREE.MathUtils.clamp((H * .95 - mo.top) / (H * .35), 0, 1) : 0; let wM = wM0;
+  // En móvil cada grupo de piezas pertenece a su sección y entra y sale con ella: nada cruza por encima de los textos
+  let salto = false, anclaDy = 0;
+  if (TACTIL) { const sr = rectDe('.sv-pin'), g = hr && hr.bottom > -40 ? 'h' : sr && sr.top < H + PAD && sr.bottom > -PAD ? 'v' : wM0 > 0 ? 'm' : ''; wH = +(g === 'h'); wO = 0; wV = +(g === 'v'); wM = +(g === 'm'); salto = g !== grupo; grupo = g; if (sr) { anclaDy = sr.top - anclaY; anclaY = sr.top; } }
   if (PIEZAS.length && hr) fisica(dt, hr);
   if (PIEZAS.length && mo) { if (wM > 0) monton(dt, mo); else PIEZAS.forEach(p => p.mini = false); }
   const cRect = rectDe('[data-ancla="centro"]');
@@ -311,6 +349,7 @@ function frame(now) {
     if (wM > 0) { x += (mo.left + p.mx) * wM; yy += (mo.top + p.my) * wM; s += p.mr * wM; }
     x /= tot; yy /= tot; s /= tot; const k = Math.min(1, tot);
     // suavizado propio de cada pieza (para que los cambios de sitio se sientan físicos)
+    if (TACTIL) { if (salto || wV < 1) { p.sx = x; p.sy = yy; p.ss = s; } else p.sy += anclaDy; }
     const rig = (wH > .9 || p.w.monton > .9) ? 30 : 7; p.sx = p.sx === undefined ? x : p.sx + (x - p.sx) * Math.min(1, dt * rig); p.sy = p.sy === undefined ? yy : p.sy + (yy - p.sy) * Math.min(1, dt * rig);
     p.ss = p.ss === undefined ? s : p.ss + (s * k - p.ss) * Math.min(1, dt * 6);
     p.grp.position.copy(aMundo(p.sx, p.sy)); p.grp.scale.setScalar(Math.max(.0001, p.ss * wpp));
@@ -327,7 +366,7 @@ function frame(now) {
   pintaForja(dt, v);
   // huecos fijos
   HUECOS.forEach(s => {
-    const r = s.el.getBoundingClientRect(); const vis = r.bottom > -r.height * .3 && r.top < H + r.height * .3 && r.width > 0; s.grp.visible = vis; s.sm.visible = false; if (!vis) return;
+    const r = s.el.getBoundingClientRect(); const vis = r.bottom > -r.height * .3 - PAD && r.top < H + r.height * .3 + PAD && r.width > 0; s.grp.visible = vis; s.sm.visible = false; if (!vis) return;
     s.grp.position.copy(aMundo(r.left + r.width / 2, r.top + r.height / 2)); s.grp.scale.setScalar(Math.min(r.width, r.height) * .46 * wpp);
     const rel = (r.top + r.height / 2 - H / 2) / H; let tx, ty;
     if (s.modo === 'vitrina') { s.gy = (s.gy || 0) + (s.dv || 0); s.gx = THREE.MathUtils.clamp((s.gx || 0) + (s.dx || 0), -.9, .9); s.dv = (s.dv || 0) * Math.pow(.06, dt); s.dx = (s.dx || 0) * Math.pow(.06, dt); s.gx *= Math.pow(.5, dt);
@@ -340,7 +379,8 @@ function frame(now) {
     s.rx += (tx - s.rx) * .08; s.ry += (ty - s.ry) * .08; s.mesh.rotation.set(s.rx, s.ry, Math.sin(T * .27) * .06);
     moverGotas(s.gt, T + s.i, v); ponSombra(s.sm, s.grp, s.grp.scale.x, true);
   });
-  R.render(scene, cam);
+  // si no hay ninguna pieza a la vista no se pinta (ahorra batería)
+  const hay = scene.children.some(o => o.visible && (o.isGroup || o.isMesh)); if (hay || habia) R.render(scene, cam); habia = hay;
   requestAnimationFrame(frame);
 }
 crear().catch(e => console.error('Avylon forja', e)).finally(() => requestAnimationFrame(frame));
