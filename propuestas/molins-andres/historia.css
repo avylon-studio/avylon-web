@@ -1,0 +1,48 @@
+#trayectoria{margin:0;position:relative;background:var(--ink);color:white;--offset:74px;--progress:0;scroll-margin-top:0}
+.story-stage{position:relative;isolation:isolate;overflow:hidden;padding:clamp(34px,6svh,78px) var(--x);min-height:clamp(655px,calc(100svh - var(--offset)),1000px);display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+#trayectoria.scrolling{padding:0}
+.scrolling .story-stage{position:sticky;top:var(--offset)}
+.story-images,.story-images:after,.story-images img{position:absolute;inset:0;width:100%;height:100%}
+.story-images{z-index:-1}
+.story-images img{object-fit:cover;opacity:0;transition:opacity 1.15s ease,scale 1.65s ease;scale:1.07;object-position:55% 40%}
+.story-images img:first-child{width:63%;left:auto;object-position:48% 39%;filter:sepia(.26) saturate(.58) brightness(.78)}
+.story-images img.current{opacity:1;scale:1;translate:0 0}
+.story-images:after{content:'';background:linear-gradient(90deg,#1d1816 0%,rgba(29,24,22,.95) 24%,rgba(29,24,22,.87) 37%,transparent 73%),linear-gradient(0deg,#1d1816e8,transparent 46%,#1d181630)}
+#trayectoria #story-title{font:12px Man;letter-spacing:.17em;margin:0;color:var(--arena)}
+#story-title:before{background:var(--barra);height:26px}
+.story-copy{position:relative;display:grid;border-left:1px solid #d1cebb44;padding-left:clamp(24px,3vw,54px);max-width:49%}
+.story-copy:before{content:'';position:absolute;inset:0 auto 0 -2px;width:3px;background:var(--barra);transform-origin:top;transform:scaleY(calc(.14 + .86 * var(--progress)));transition:transform .28s}
+.story-page{grid-area:1/1;align-self:center;opacity:0;transform:translateY(14px);transition:opacity .32s,transform .52s;pointer-events:none;visibility:hidden}
+.story-page.current{pointer-events:auto;visibility:visible;opacity:1;transform:none;transition-delay:.12s}
+.story-page>span{display:block;color:var(--arena);font:clamp(104px,min(13vw,20svh),218px)/.93 IS,serif;letter-spacing:-.055em;font-variant-numeric:lining-nums;margin:-.1em 0 .18em -.025em}
+#trayectoria .story-page h3{color:white;font-size:clamp(37px,3.8vw,66px);line-height:1.07;letter-spacing:-.045em;margin:0;text-wrap:balance}
+#trayectoria .story-page h3 em{color:var(--arena)}
+#trayectoria .story-page p{color:white;font-size:clamp(16px,1.19vw,20px);line-height:1.65;max-width:44ch;margin:22px 0 0;text-wrap:pretty}
+.story-controls{display:flex;width:min(760px,68%);gap:24px}
+.story-controls button{display:flex;align-items:baseline;gap:12px;flex:1;position:relative;padding:16px 0 4px;min-height:48px;color:var(--piedra);font-size:17px}
+.story-controls small{margin:0;color:inherit;font-size:13px}
+.story-controls button:before,.story-controls button:after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:#ffffff55}
+.story-controls button:after{background:var(--arena);transform:scaleX(0);transform-origin:left;transition:transform .6s;height:2px}
+.story-controls button[aria-pressed=true]:after,.story-controls button:hover:after{transform:none}
+.story-controls button[aria-pressed=true]{color:white;font-weight:bold}
+.story-skip{position:absolute;right:var(--x);top:clamp(34px,6svh,78px);font-size:14px;border-bottom:1px solid var(--arena);text-shadow:0 1px 5px var(--ink)}
+#trayectoria :focus-visible{outline:2px solid white;outline-offset:4px}
+.more-profile{margin:36px 0 70px}.more-profile p{max-width:65ch}
+@media(max-width:940px){
+.story-copy{max-width:58%}.story-controls{width:90%}.story-controls button{gap:7px}
+}
+@media(max-width:740px){
+#trayectoria{--offset:72px}
+.story-stage{padding:24px var(--x) 28px;gap:24px;min-height:max(635px,calc(100svh - var(--offset)))}
+.story-images img,.story-images img:first-child{width:100%;height:55%;object-position:70% 41%}
+.story-images:after{background:linear-gradient(180deg,#1d1816c9,transparent 18%,#1d181650 30%,var(--ink) 54%)}
+#trayectoria #story-title,.story-skip{font-size:11px}.story-skip{top:29px;font-size:12px}
+.story-copy{margin-top:auto;max-width:none;padding-left:18px;margin-block-start:max(140px,18svh)}
+.story-page{align-self:start}
+.story-page>span{font-size:clamp(82px,22vw,115px);color:white;text-shadow:0 1px 20px #1d181655}
+#trayectoria .story-page h3{font-size:clamp(30px,8.2vw,40px)}
+#trayectoria .story-page p{font-size:16px;margin-top:16px;line-height:1.5}
+.story-controls{width:100%;gap:12px}.story-controls button{display:grid;justify-items:start;gap:4px;padding-top:12px}.story-controls small{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.story-images img,.story-page{transition:none}}
+#trayectoria.scrolling:after{content:"";display:block;height:115svh;position:static}

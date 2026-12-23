@@ -1,0 +1,34 @@
+@font-face{font-family:Lora;src:url(Lora.ttf);font-display:swap}
+@font-face{font-family:Lora;src:url(LoraItalic.ttf);font-style:italic;font-display:swap}
+@font-face{font-family:DM;src:url(DMSans.ttf);font-weight:500;font-display:swap}
+html[data-tipo=lora]{--display:Lora,Georgia,serif;--peso:400;--ritmo:-.045em}
+html[data-tipo=dm]{--display:DM,Man,Arial,sans-serif;--peso:500;--ritmo:-.055em}
+html[data-tipo=dm] em{font-style:normal}
+html:not([data-tipo=original]) :is(h1,h2,h3,.contacts a,#consulta h3,#list a,.event time){
+ font-family:var(--display);font-weight:var(--peso);letter-spacing:var(--ritmo);line-height:1.13
+}
+html:not([data-tipo=original]) .copy h1{font-size:clamp(54px,min(6.52vw,10.6vh),102px);line-height:1.065}
+html:not([data-tipo=original]) h2{font-size:clamp(38px,4.4vw,65px)}
+html:not([data-tipo=original]) h3{font-size:clamp(28px,2.52vw,42px)}
+html:not([data-tipo=original]) #consulta h3{font-size:clamp(28px,2.6vw,41px)}
+html:not([data-tipo=original]) .reach h2{font-size:clamp(52px,5.75vw,94px)}
+html:not([data-tipo=original]) .contacts a{font-size:clamp(21px,2.1vw,36px);font-variant-numeric:lining-nums}
+html:not([data-tipo=original]) .contacts div:last-child a{font-size:clamp(19px,1.72vw,30px);overflow-wrap:anywhere}
+html:not([data-tipo=original]) #detail h1{font-size:clamp(36px,4.15vw,64px)}
+html:not([data-tipo=original]) #list a{font-size:clamp(26px,2.5vw,47px)}
+html:not([data-tipo=original]) .event time{font-size:clamp(24px,2.35vw,38px)}
+#comparador{position:fixed;z-index:80;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--paper);box-shadow:0 6px 24px #1d181622;border:1px solid var(--arena);border-radius:40px;padding:4px;display:flex;align-items:center}
+#comparador button{font:14px Man;padding:0 15px;height:40px;white-space:nowrap;border-radius:26px}
+#comparador button[aria-pressed=true]{background:var(--titular);color:white}
+#comparador button:last-child{font-size:22px;padding:0 11px}
+@media(max-width:940px){
+ html:not([data-tipo=original]) header nav{font:var(--peso) clamp(30px,7vw,46px)/1.18 var(--display);letter-spacing:var(--ritmo)}
+ html:not([data-tipo=original]) .copy h1{font-size:6.25vw}
+}
+@media(max-width:740px){
+ html:not([data-tipo=original]) .copy h1{font-size:clamp(39px,11.8vw,68px)}
+ html:not([data-tipo=original]) h2{font-size:clamp(34px,8.7vw,54px)}
+ html:not([data-tipo=original]) .reach h2{font-size:clamp(44px,11.4vw,62px)}
+ html:not([data-tipo=original]) #consulta h3{font-size:clamp(25px,6.6vw,36px)}
+ #comparador button{padding:0 11px;font-size:13px}
+}
