@@ -87,7 +87,9 @@ html.en-examen{overflow:hidden}
 .res .tu{margin-top:20px;font-size:15px;color:var(--pizarra)}
 .res .b2{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.6fr);gap:4vw;border-top:1px solid var(--tinta);padding:clamp(30px,6vh,64px) 0}
 .res .b2>h3{font-size:clamp(24px,2.4vw,40px);font-weight:500;letter-spacing:-.04em;line-height:1;text-wrap:balance}
+.res .prov{margin-top:24px;padding-top:18px;border-top:1px solid var(--tinta);display:grid;gap:14px;justify-items:start;font-size:16px;line-height:1.45}.res .prov b{font-weight:500}
 .res .ar{display:grid;gap:0}
+.res .ar .sin{color:var(--pizarra)}.res .ar em{grid-column:2/4;font-style:normal;text-align:right}
 .res .ar div{display:grid;grid-template-columns:minmax(120px,.8fr) 2fr 44px;gap:18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ceniza);font-size:17px}
 .res .ar i{height:2px;background:var(--ceniza);position:relative}
 .res .ar i::after{content:"";position:absolute;left:0;top:-1px;height:4px;width:calc(var(--v)*10%);background:var(--tinta);transform-origin:left;transform:scaleX(0);transition:transform 1.3s var(--e) .3s}.res .rv.in .ar i::after{transform:none}
