@@ -167,6 +167,8 @@ export async function examina(url, resp) {
   const ia = await inteligencia(w, v, resp, mas), { nota, areas } = puntua(w, v, ia, mas), base = corrige(w, v);
   if (nota == null) throw new Fallo('noabre', 'He podido entrar, pero no he visto lo suficiente para ponerte una nota justa.');
   const t = nota >= 8.5 ? 'Sobresaliente. Queda pulir detalles.' : nota >= 7 ? 'Buena base, con margen para mejorar.' : nota >= 5 ? 'Aprueba, pero se le escapan clientes.' : 'Necesita un buen repaso.';
+  // Sin IA solo se ha comprobado lo técnico: se dice, y la nota no pasa de notable
+  if (!ia) return { ok: true, web: new URL(w?.url || u.href).hostname.replace(/^www\./, ''), nota: Math.min(nota, 7.5), areas, ia: false, titular: nota >= 7 ? 'Lo básico está. Falta mirar lo que convence.' : nota >= 5 ? 'Aprueba en lo básico, con cosas por arreglar.' : 'Hay que arreglar lo básico primero.', resumen: 'Hemos repasado lo técnico: el móvil, el contacto, lo que lee Google y la confianza. El diseño y los textos no entran en esta nota. Si quieres, los miramos nosotros a mano.', bien: base.bien, contraste: [], cambios: base.cambios, captura: v?.captura || null };
   return { ok: true, web: new URL(w?.url || u.href).hostname.replace(/^www\./, ''), nota, areas, ia: !!ia, titular: ia?.titular || t, resumen: ia?.resumen || 'Esto es lo que he comprobado en tu portada: lo que ya funciona y lo que más se notaría cambiar.', bien: ia?.bien?.length ? ia.bien : base.bien, contraste: ia?.contraste || [], cambios: ia?.cambios || base.cambios, captura: v?.captura || null };
 }
 
