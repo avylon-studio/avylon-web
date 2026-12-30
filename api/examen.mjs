@@ -3,7 +3,7 @@
 import { lookup } from 'node:dns/promises';
 import { isIP } from 'node:net';
 
-export const config = { maxDuration: 60 };
+export const config = { maxDuration: 120 };
 const MODELO = process.env.CF_MODELO || '@cf/google/gemma-4-26b-a4b-it';
 const UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Mobile Safari/537.36 AvylonExamen/1.0 (+https://www.avylon.es/examen)';
 
@@ -90,14 +90,14 @@ export function resumePsi(j) {
 }
 // Si Google falla se le vuelve a pedir; si a los 12 s no ha contestado, sale otra petición más ligera (solo velocidad y captura) y vale la primera que llegue
 async function psi(url) {
-  const ctl = new AbortController(), reloj = setTimeout(() => ctl.abort(), 28000), t0 = Date.now(), espera = ms => new Promise(f => setTimeout(f, ms));
+  const ctl = new AbortController(), reloj = setTimeout(() => ctl.abort(), 62000), t0 = Date.now(), espera = ms => new Promise(f => setTimeout(f, ms));
   const pide = async cats => {
     const q = new URLSearchParams({ url, strategy: 'mobile', locale: 'es' }); cats.forEach(c => q.append('category', c)); if (process.env.PSI_API_KEY) q.set('key', process.env.PSI_API_KEY);
     try { const r = await fetch('https://www.googleapis.com/pagespeedonline/v5/runPagespeed?' + q, { signal: ctl.signal }); if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 200)); const v = resumePsi(await r.json()); if (!v || (!v.captura && v.velocidad == null)) throw new Error('respuesta vacía'); return v; }
     catch (e) { console.error('PSI', cats.length, Date.now() - t0 + ' ms', e.message); throw e; }
   };
   const una = pide(['performance', 'seo', 'accessibility']);
-  const dos = Promise.race([una.then(() => espera(3e4), () => espera(600)), espera(12000)]).then(() => { if (ctl.signal.aborted) throw new Error('tarde'); return pide(['performance']); });
+  const dos = Promise.race([una.then(() => espera(7e4), () => espera(600)), espera(12000)]).then(() => { if (ctl.signal.aborted) throw new Error('tarde'); return pide(['performance']); });
   try { return await Promise.any([una, dos]); } catch { return null; } finally { clearTimeout(reloj); ctl.abort(); }
 }
 
@@ -193,7 +193,7 @@ async function inteligencia(w, v, r, mas = [], tope = Date.now() + 29000) {
 /* ---------- Examen completo ---------- */
 const AREAS = ['velocidad', 'movil', 'claridad', 'diseno', 'contacto', 'google', 'confianza'];
 export async function examina(url, resp) {
-  const tope = Date.now() + 56000, u = limpiaUrl(url); await comprueba(u);
+  const tope = Date.now() + 98000, u = limpiaUrl(url); await comprueba(u);
   const [[a, mas], v] = await Promise.all([ (abre(u).catch(async e => { if (e instanceof Fallo) throw e; if (u.protocol === 'https:' && !/^https:/i.test(String(url).trim())) { try { return await abre(new URL(u.href.replace(/^https/, 'http'))); } catch { /* nada */ } } return null; })).then(async x => [x, x && x.estado < 400 ? await otras(x) : []]), psi(u.href)]);
   const w = a && a.estado < 400 ? lee(a) : null; if (!w && !v) throw new Fallo('noabre', 'No he podido abrir tu web. Puede que esté caída o que no deje entrar a programas como este.');
   const ia = await inteligencia(w, v, resp, mas, tope), { nota, areas } = puntua(w, v, ia, mas), base = corrige(w, v);
