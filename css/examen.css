@@ -136,3 +136,15 @@ body.p-examen .ph h1{line-height:.98}body.p-examen .ph h1 .w{padding-bottom:.2em
  .dej{gap:30px}
 }
 @media (prefers-reduced-motion:reduce){.tz{stroke-dashoffset:0!important}.rv>*{opacity:1;transform:none}.res .ar i::after{transform:none}}
+
+/* Compartir la nota */
+.cmp{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:28px 0 40px}
+.cmp-i{aspect-ratio:4/5;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 24px 60px -30px rgba(0,0,0,.35);color:var(--pizarra);font-size:15px}
+.cmp-i img{display:block;width:100%;height:auto;animation:cmp .8s var(--e) both}
+.cmp-i:not(.ya) p{animation:late 1.4s ease-in-out infinite alternate}
+.cmp h3{font-size:clamp(26px,2.6vw,42px);font-weight:500;letter-spacing:-.04em;line-height:1.02;outline:none}
+.cmp-t p{margin:14px 0 22px;color:var(--pizarra);font-size:16px;line-height:1.4;max-width:26em}
+.cmp-b{display:flex;gap:10px;flex-wrap:wrap}
+@keyframes cmp{from{opacity:0;transform:scale(1.04)}}@keyframes late{from{opacity:.35}}
+@media (max-width:700px){.cmp{grid-template-columns:1fr}.cmp-i{max-width:320px}}
+@media (prefers-reduced-motion:reduce){.cmp-i img,.cmp-i:not(.ya) p{animation:none}}
