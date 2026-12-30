@@ -489,34 +489,63 @@ html.arrastrando,html.arrastrando *{user-select:none!important;-webkit-user-sele
 
 <!-- CONTACTO -->
 <style>
-.ct{padding:18vh var(--m) 14vh calc(var(--m)*2.3);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:5vw;align-items:start}
-.ct h2{font-size:clamp(56px,8.4vw,150px);font-weight:500;letter-spacing:-.06em;line-height:.84;text-transform:uppercase}
-.ct .sub{font-size:16px;margin:30px 0 8px;color:var(--pizarra)}
-.ct .mail{font-size:clamp(20px,2vw,30px);letter-spacing:-.02em;border-bottom:1px solid var(--tinta);display:inline-block}
-.frm{font-size:clamp(22px,2.3vw,34px);line-height:1.9;letter-spacing:-.02em;font-weight:300}
-.frm input,.frm select,.frm textarea{font:inherit;color:inherit;background:transparent;border:0;border-bottom:1px solid var(--tinta);border-radius:0;padding:0 4px;outline:none;min-width:0}
-.frm input:focus,.frm select:focus,.frm textarea:focus{border-bottom-width:2px}
-.frm input::placeholder,.frm textarea::placeholder{color:var(--plata)}
-.frm .w1{width:9em}.frm .w2{width:12em}.frm .w3{width:11em}
-.frm textarea{display:block;width:100%;font-size:16px;line-height:1.5;margin-top:26px;border:1px solid var(--ceniza);padding:14px;resize:vertical;min-height:90px}
-.frm .env{margin-top:26px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.frm .estado{font-size:14px;color:var(--pizarra)}
+.ct{padding:18vh var(--m) 14vh calc(var(--m)*2.3);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:6vw;align-items:start}
+.ct-i{position:sticky;top:16vh}
+.ct h2{font-size:clamp(60px,6.7vw,150px);font-weight:500;letter-spacing:-.06em;line-height:.84;text-transform:uppercase;white-space:nowrap}
+.ct h2 .ln{padding:.04em .06em .04em 0}
+.ct .sub{font-size:clamp(17px,1.3vw,21px);line-height:1.4;margin:30px 0 34px;color:var(--pizarra);max-width:24em}
+.ct .mail{font-size:clamp(19px,1.7vw,28px);letter-spacing:-.02em;padding-bottom:3px;background:linear-gradient(var(--tinta),var(--tinta)) 0 100%/100% 1px no-repeat;transition:background-size .6s var(--e)}
+@media (hover:hover){.ct .mail:hover{background-size:0 1px;background-position:100% 100%}}
+.frm fieldset{border:0}
+.frm .et{display:block;font-size:14px;line-height:1.3;color:var(--pizarra);transition:color .3s}
+.frm legend{padding:0;margin-bottom:14px}
+.op{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--tinta);column-gap:clamp(14px,2vw,32px)}
+.op label{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;overflow:hidden;padding:clamp(15px,2.1vh,22px) 0;border-bottom:1px solid var(--ceniza);font-size:clamp(18px,1.55vw,25px);letter-spacing:-.02em;line-height:1.1;transition:padding .55s var(--e),color .3s .05s}
+.op label:nth-child(2){border-top:0}
+.op label::before{content:"";position:absolute;inset:0;background:var(--tinta);transform:translateY(101%);transition:transform .5s var(--e)}
+.op label>*{position:relative}
+.op input{position:absolute;opacity:0;width:1px;height:1px}
+.op i{flex:none;width:18px;height:18px;border:1px solid var(--plata);border-radius:50%;transition:border-color .3s,background .3s,box-shadow .3s}
+@media (hover:hover){.op label:hover{padding-left:16px;padding-right:16px}}
+.op label:has(:checked){color:#fff;padding-left:16px;padding-right:16px}
+.op label:has(:checked)::before{transform:none}
+.op i::after{content:"";display:block;width:4px;height:8px;margin:2px 0 0 5.5px;border:solid var(--tinta);border-width:0 1.6px 1.6px 0;transform:rotate(45deg) scale(0);transition:transform .35s .12s var(--e)}
+.op label:has(:checked) i{border-color:#fff;background:#fff}.op label:has(:checked) i::after{transform:rotate(45deg)}
+.op label:has(:focus-visible){outline:2px solid var(--tinta);outline-offset:3px}
+.cps{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vh,40px) clamp(14px,2vw,32px);margin-top:clamp(34px,5vh,54px)}
+.cp{display:block;position:relative}.cp.an{grid-column:1/-1}
+.cp input,.cp textarea{display:block;width:100%;font:inherit;font-size:clamp(19px,1.55vw,25px);letter-spacing:-.02em;line-height:1.35;color:var(--tinta);background:none;border:0;border-bottom:1px solid var(--plata);border-radius:0;padding:8px 0 12px;outline:none;transition:border-color .3s}
+.cp textarea{resize:none;overflow:hidden;min-height:calc(1.35em + 21px);field-sizing:content}
+.cp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--tinta);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--e)}
+.cp:focus-within::after,.cp.mal::after{transform:none}.cp:focus-within .et,.cp.mal .et{color:var(--tinta)}
+.cp.mal .et::after{content:" · " attr(data-mal);font-weight:500}
+.cp ::placeholder{color:var(--plata);opacity:1}
+.frm .env{margin-top:clamp(30px,5vh,48px);display:flex;align-items:center;gap:16px 26px;flex-wrap:wrap}
+.frm .env .pill{height:58px;padding:0 30px;font:500 14px Outfit,system-ui,sans-serif;letter-spacing:.02em}
+.frm .env .pill svg{transition:transform .5s var(--e)}.frm .env .pill:hover svg{transform:translate(3px,-3px)}
+.frm .legal{flex:1 1 15em;font-size:13px;line-height:1.4;color:var(--pizarra)}.frm .legal a{text-decoration:underline;text-underline-offset:3px}
+.frm .estado{flex-basis:100%;font-size:16px;min-height:1.5em;color:var(--tinta)}
 .frm .hp{position:absolute;left:-9999px}
-@media (max-width:900px){.ct{grid-template-columns:1fr}.frm .w1,.frm .w2,.frm .w3{width:100%}}
+@media (max-width:900px){.ct{grid-template-columns:1fr;gap:54px}.ct-i{position:static}.ct h2{font-size:clamp(56px,16.4vw,130px)}}
+@media (max-width:560px){.cps{grid-template-columns:1fr}.op label{font-size:17px;padding:17px 0;gap:8px}.op{column-gap:14px}.op label:has(:checked){padding-left:10px;padding-right:10px}.frm .env .pill{width:100%;justify-content:center}}
 </style>
 <section class="ct" id="contacto" data-cromo="contacto" data-sec="CONTACTO">
- <div>
+ <div class="ct-i">
   <p class="lb cr fade" style="margin-bottom:18px">Contacto</p>
   <h2><span class="ln"><span>Hablemos.</span></span></h2>
-  <p class="sub fade">Rellena los huecos. Te respondemos en menos de 24 horas.</p>
-  <p class="fade">O escríbenos a <a class="mail" href="mailto:avylon.solutions@gmail.com">avylon.solutions@gmail.com</a></p>
+  <p class="sub fade">Cuéntanos qué tienes en mente y te respondemos en menos de 24 horas.</p>
+  <p class="fade"><a class="mail" href="mailto:avylon.solutions@gmail.com">avylon.solutions@gmail.com</a></p>
  </div>
  <form class="frm fade" id="frm" novalidate>
-  Hola, soy <input class="w1" id="f-nombre" name="nombre" placeholder="Tu nombre" aria-label="Tu nombre" required>. Mi negocio se dedica a <input class="w2" id="f-negocio" name="negocio" placeholder="A qué se dedica tu negocio" aria-label="A qué se dedica tu negocio"> y necesito
-  <select id="f-servicio" name="servicio" aria-label="Qué necesitas"><option>una página web</option><option>software a medida</option><option>automatizar tareas</option><option>llevar mis redes sociales</option><option>mantener mi web</option><option>ayuda, no lo tengo claro</option></select>. Podéis escribirme a <input class="w3" id="f-email" name="email" type="email" placeholder="Correo electrónico" aria-label="Correo electrónico" required>.
-  <textarea id="f-msg" name="mensaje" placeholder="¿Algo más que debamos saber? Opcional" aria-label="¿Algo más que debamos saber? Opcional"></textarea>
+  <fieldset><legend class="et">¿Qué necesitas? Puedes marcar varias.</legend><div class="op"><label><input type="checkbox" name="servicio" value="una página web"><span>Una página web</span><i aria-hidden="true"></i></label><label><input type="checkbox" name="servicio" value="software a medida"><span>Software a medida</span><i aria-hidden="true"></i></label><label><input type="checkbox" name="servicio" value="automatizar tareas"><span>Automatizar tareas</span><i aria-hidden="true"></i></label><label><input type="checkbox" name="servicio" value="llevar mis redes sociales"><span>Redes sociales</span><i aria-hidden="true"></i></label><label><input type="checkbox" name="servicio" value="mantener mi web"><span>Mantener mi web</span><i aria-hidden="true"></i></label><label><input type="checkbox" name="servicio" value="ayuda, no lo tengo claro"><span>No lo tengo claro</span><i aria-hidden="true"></i></label></div></fieldset>
+  <div class="cps">
+   <label class="cp"><span class="et" data-mal="nos falta">Tu nombre</span><input id="f-nombre" name="nombre" autocomplete="name" maxlength="80" required></label>
+   <label class="cp"><span class="et" data-mal="revísalo">Tu correo</span><input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" required></label>
+   <label class="cp an"><span class="et">Tu negocio</span><input id="f-negocio" name="negocio" autocomplete="organization" maxlength="160" placeholder="Peluquería en Burlada"></label>
+   <label class="cp an"><span class="et">¿Algo más? Opcional</span><textarea id="f-msg" name="mensaje" rows="1" maxlength="3000"></textarea></label>
+  </div>
   <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <div class="env"><button class="pill llena" type="submit">Enviar mensaje <svg><use href="#fl"/></svg></button><span class="estado" id="estado" role="status"></span></div>
+  <div class="env"><button class="pill llena" type="submit">Enviar mensaje <svg><use href="#fl"/></svg></button><p class="legal">Usamos tus datos solo para responderte. <a href="/politica-privacidad">Política de privacidad</a></p><span class="estado" id="estado" role="status"></span></div>
  </form>
 </section>
 
@@ -677,19 +706,23 @@ if(!/avylon\.es$/.test(location.hostname))$$('a[href^="/"]').forEach(a=>{const[r
 const cif=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cif.unobserve(e.target);e.target.querySelectorAll('b[data-n]').forEach(b=>{const n=+b.dataset.n,sm=b.querySelector('small'),t1=performance.now();const f=t=>{const k=Math.min(1,(t-t1)/1600),v=Math.round(n*(1-Math.pow(1-k,4)));b.firstChild.nodeValue=v;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}),{threshold:.4});cif.observe($('#cifras'));
 
 // Formulario (solo envía de verdad en avylon.es)
-$('#frm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,est=$('#estado');
- if(!f.nombre.value.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value)){est.textContent='Falta tu nombre o un correo válido.';return}
+{const m=$('#f-msg'),alto=()=>{m.style.height='auto';m.style.height=m.scrollHeight+1+'px'};if(!CSS.supports('field-sizing','content'))m.addEventListener('input',alto);
+ $$('#frm .cp input').forEach(i=>i.addEventListener('input',()=>{i.closest('.cp').classList.remove('mal');i.removeAttribute('aria-invalid')}))}
+$('#frm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,est=$('#estado');if(f.dataset.va)return;est.textContent='';
+ const mal=[[f.nombre,f.nombre.value.trim()],[f.email,/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())]].filter(x=>!x[1]).map(x=>x[0]);
+ if(mal.length){mal.forEach(i=>{i.closest('.cp').classList.add('mal');i.setAttribute('aria-invalid','true')});mal[0].focus();est.textContent=mal.length>1?'Nos faltan tu nombre y un correo válido.':mal[0]===f.nombre?'Nos falta tu nombre.':'Ese correo no parece completo.';return}
  if(!/avylon\.es$/.test(location.hostname)){est.textContent='Vista de prueba: el formulario se activa en avylon.es.';return}
- est.textContent='Enviando…';const d=Object.fromEntries(new FormData(f));if(d._honey){est.textContent='Recibido.';return}
+ est.textContent='Enviando…';const fd=new FormData(f),d=Object.fromEntries(fd);d.servicio=fd.getAll('servicio').join(', ');if(d._honey){est.textContent='Recibido.';return}
+ f.dataset.va=1;
  // 1) Panel de gestión (Solicitudes), 2) correo a avylon.solutions@gmail.com, 3) respuesta automática al cliente
  const txt=[d.negocio&&('Negocio: '+d.negocio),d.servicio&&('Servicio: '+d.servicio),d.mensaje].filter(Boolean).join('\n\n');
  const panel=fetch('https://panel-avylon.webapp-project.com/api/solicitudes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:d.nombre,name:d.nombre,email:d.email,mensaje:txt,message:txt,negocio:d.negocio,servicio:d.servicio,origen:'avylon.es'})}).then(r=>r.ok);
- const ac=new AbortController();setTimeout(()=>ac.abort(),12000);
- const correo=fetch('https://formsubmit.co/ajax/avylon.solutions@gmail.com',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,_subject:'Nuevo contacto web Avylon'})}).then(r=>r.ok);
- fetch('https://script.google.com/macros/s/AKfycbxOy1J5ssW-N7mKr7qV9tbFfwoOZ6H-GXorvWRYplr8Hb3pRTpIyuqEgBxNt9i_1Mc/exec',{method:'POST',mode:'no-cors',body:JSON.stringify(d)}).catch(()=>{});
+ const ac=new AbortController();setTimeout(()=>ac.abort(),90000);
+ const correo=fetch('https://formsubmit.co/ajax/avylon.solutions@gmail.com',{method:'POST',keepalive:true,signal:ac.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,_subject:'Nuevo contacto web Avylon'})}).then(r=>r.ok);
+ fetch('https://script.google.com/macros/s/AKfycbxOy1J5ssW-N7mKr7qV9tbFfwoOZ6H-GXorvWRYplr8Hb3pRTpIyuqEgBxNt9i_1Mc/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify(d)}).catch(()=>{});
  // Confirmamos en cuanto un canal responde bien; no esperamos a los lentos
  const ok=await new Promise(res=>{let n=0;const fin=v=>{if(v)res(true);else if(++n===2)res(false)};[panel,correo].forEach(p=>p.then(fin,()=>fin(false)))});
- if(ok){est.textContent='Recibido. Te respondemos en menos de 24 horas.';f.reset()}else est.textContent='No se ha podido enviar. Escríbenos a avylon.solutions@gmail.com.'});
+ delete f.dataset.va;if(ok){est.textContent='Recibido. Te respondemos en menos de 24 horas.';f.reset()}else est.textContent='No se ha podido enviar. Escríbenos a avylon.solutions@gmail.com.'});
 
 // Scroll suave
 let lenis=null;if(window.Lenis&&!matchMedia('(prefers-reduced-motion:reduce)').matches){lenis=new Lenis({lerp:.08});const r=t=>{lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r);
