@@ -99,13 +99,13 @@ function regla(n) {
 const PASOS = ['Abrir tu portada', 'Medirla en un móvil', 'Leer lo que cuenta', 'Buscar el teléfono, el candado y lo que ve Google', 'Poner la nota'];
 async function corrige() {
   const m = ++turno, web = R.url.replace(/^(https?:\/\/)?(www\.)?/i, '').replace(/\/.*$/, ''); N.textContent = 'Corrigiendo'; G.style.setProperty('--p', 1);
-  cambia(`<div class="corr" role="status"><p class="web">${esc(web)}</p><div class="dos"><ul>${PASOS.map(p => `<li>${p}<span>${V}</span></li>`).join('')}</ul>${hueco('', 'gde')}</div><p class="t">Suele tardar menos de un minuto.</p></div>`, () => { crEsp = 1; cr && cr.gotas(); });
+  cambia(`<div class="corr" role="status"><p class="web">${esc(web)}</p><div class="dos"><ul>${PASOS.map(p => `<li>${p}<span>${V}</span></li>`).join('')}</ul>${hueco('', 'gde')}</div><p class="t">Suele tardar menos de un minuto. Si la web pesa mucho, algo más.</p></div>`, () => { crEsp = 1; cr && cr.gotas(); });
   let k = 0; const li = () => [...C.querySelectorAll('.corr li')], av = n => li().forEach((e, j) => { e.className = j < n ? 'ya' : j === n ? 'va' : ''; }); setTimeout(() => av(0), 320);
   const reloj = setInterval(() => { if (k < PASOS.length - 1) av(++k); }, REAL || window.EXAMEN_DEMO ? 7000 : 900);
   let r; const mínimo = new Promise(f => setTimeout(f, REAL || window.EXAMEN_DEMO ? 2500 : 4600));
   try {
     if (!REAL) r = window.EXAMEN_DEMO ? await window.EXAMEN_DEMO({ ...R }, web) : EJEMPLO(web);
-    else { const x = await fetch('/api/examen', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(62000), body: JSON.stringify({ ...R }) }); r = await x.json(); }
+    else { const x = await fetch('/api/examen', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(110000), body: JSON.stringify({ ...R }) }); r = await x.json(); }
   } catch { r = { ok: false, mensaje: 'No hemos podido corregir tu web ahora mismo. Prueba otra vez en un momento.' }; }
   await mínimo; clearInterval(reloj); if (m !== turno) return;
   if (!r || !r.ok) return fallo(r || {});
