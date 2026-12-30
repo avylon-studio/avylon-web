@@ -749,6 +749,6 @@ let lenis=null;if(window.Lenis&&!matchMedia('(prefers-reduced-motion:reduce)').m
 addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a');if(!a||a.closest('.sv-est')||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank')return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/^https?:$/.test(u.protocol)||u.pathname===location.pathname)return;e.preventDefault();e.stopImmediatePropagation();document.body.style.transition='opacity .45s';document.body.style.opacity='0';setTimeout(()=>location.assign(u.href),450)},true);
 </script>
 <script src="/js/menu.js?v=2" defer></script>
-<script type="module" src="js/forja.js?v=movil1"></script>
+<script type="module" src="js/forja.js?v=movil2"></script>
 </body>
 </html>
