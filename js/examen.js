@@ -186,10 +186,10 @@ async function envia(f) {
   if (d._honey) { est.textContent = 'Recibido.'; return; }
   f.dataset.va = 1; est.textContent = 'Enviando…';
   const txt = ['Viene del examen web.', d.tel && 'Teléfono: ' + d.tel, R.negocio && 'Negocio: ' + R.negocio, R.url && 'Web: ' + R.url, listo && `Nota del examen: ${num(listo.nota)}${R.nota ? ` (él le ponía un ${R.nota})` : ''}`, listo && 'Cambios: ' + listo.cambios.map(c => c.titulo).join(' · '), !listo && R.consejos && 'Le hemos recomendado: ' + R.consejos, ...['objetivo', 'antiguedad', 'clientes', 'google', 'cambios', 'disgusto', 'donde', 'freno'].filter(k => R[k]).map(k => `${Q[k].t} ${R[k]}`)].filter(Boolean).join('\n');
-  const J = (u, b, o = {}) => fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(12000), body: JSON.stringify(b), ...o }).then(r => r.ok, () => false);
+  const J = (u, b, o = {}) => fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, keepalive: true, signal: AbortSignal.timeout(90000), body: JSON.stringify(b), ...o }).then(r => r.ok, () => false);
   const base = { nombre: d.nombre, email: d.email, negocio: R.negocio || '', servicio: 'Páginas web', mensaje: txt };
   const L = [J('https://panel-avylon.webapp-project.com/api/solicitudes', { ...base, name: d.nombre, message: txt, origen: 'avylon.es/examen' }), J('https://formsubmit.co/ajax/avylon.solutions@gmail.com', { ...base, _subject: 'Examen web: ' + (R.url || R.negocio || d.nombre) })];
-  fetch('https://script.google.com/macros/s/AKfycbxOy1J5ssW-N7mKr7qV9tbFfwoOZ6H-GXorvWRYplr8Hb3pRTpIyuqEgBxNt9i_1Mc/exec', { method: 'POST', mode: 'no-cors', body: JSON.stringify(base) }).catch(() => {}); // respuesta automática al cliente
+  fetch('https://script.google.com/macros/s/AKfycbxOy1J5ssW-N7mKr7qV9tbFfwoOZ6H-GXorvWRYplr8Hb3pRTpIyuqEgBxNt9i_1Mc/exec', { method: 'POST', mode: 'no-cors', keepalive: true, body: JSON.stringify(base) }).catch(() => {}); // respuesta automática al cliente
   const ok = await new Promise(res => { let n = 0; L.forEach(p => p.then(v => v ? res(true) : ++n === 2 && res(false))); });
   if (ok) { f.innerHTML = '<p style="font-size:clamp(22px,2vw,30px);letter-spacing:-.03em;line-height:1.15" role="status" tabindex="-1">Recibido. Te respondemos en menos de 24 horas.</p>'; f.firstChild.focus(); } else { delete f.dataset.va; est.textContent = 'No se ha podido enviar. Escríbenos a avylon.solutions@gmail.com.'; }
 }
