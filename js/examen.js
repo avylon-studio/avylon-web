@@ -203,9 +203,45 @@ async function envia(f) {
   const ok = await new Promise(res => { let n = 0; L.forEach(p => p.then(v => v ? res(true) : ++n === 2 && res(false))); });
   if (ok) { f.innerHTML = '<p style="font-size:clamp(22px,2vw,30px);letter-spacing:-.03em;line-height:1.15" role="status" tabindex="-1">Recibido. Te respondemos en menos de 24 horas.</p>'; f.firstChild.focus(); } else { delete f.dataset.va; est.textContent = 'No se ha podido enviar. Escríbenos a avylon.solutions@gmail.com.'; }
 }
+/* ---------- Compartir la nota: imagen de 1080 x 1350 con el número en cromo ---------- */
+const espera = ms => new Promise(r => setTimeout(r, ms));
+async function numeroCromo(txt) {
+  if (!cr || !window.Cromo) return null;
+  const l = document.createElement('canvas'); l.setAttribute('aria-hidden', 'true'); l.style.cssText = 'position:fixed;left:0;top:0;width:720px;height:420px;opacity:.001;pointer-events:none;z-index:-1'; document.body.append(l);
+  let c = null; try { cr.anda(false); c = window.Cromo(l); if (!c) return null; c.pon(txt); c.anda(true);
+    // El cromo avanza por fotogramas: en un móvil lento hay que esperar más, no solo un tiempo fijo
+    const t0 = performance.now(); let q = 0; while ((q < 75 || performance.now() - t0 < 1800) && performance.now() - t0 < 14000) { await new Promise(r => requestAnimationFrame(r)); q++; } if (q < 45) return null;
+    return await new Promise(res => { setTimeout(() => res(null), 4000); const foto = () => { const k = document.createElement('canvas'); k.width = l.width; k.height = l.height; k.getContext('2d').drawImage(l, 0, 0); res(k); }; requestAnimationFrame(() => requestAnimationFrame(foto)); });
+  } catch { return null; } finally { c && c.anda(false); l.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext(); l.remove(); cr && raiz.classList.contains('en-examen') && cr.anda(true); }
+}
+async function imagenNota() {
+  const W = 1080, H = 1350, n = listo.nota, c = document.createElement('canvas'), x = c.getContext('2d'); c.width = W; c.height = H;
+  await Promise.all(['400 40px Outfit', '500 128px Outfit', '700 300px Outfit'].map(f => document.fonts.load(f))).catch(() => {});
+  const num3d = await numeroCromo(num(n)), tx = (t, X, y, f, col, ls = '0px') => { x.font = f + ' Outfit, system-ui, sans-serif'; x.fillStyle = col; if ('letterSpacing' in x) x.letterSpacing = ls; x.fillText(t, X, y); };
+  x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+  const g = document.querySelector('#wm g'); if (g) { const im = new Image(); im.src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="796" height="88" viewBox="-2 -2 398 44">${g.outerHTML.replace('currentColor', '#1D1D1F')}</svg>`); await im.decode().then(() => x.drawImage(im, 84, 82, 199, 22)).catch(() => {}); }
+  const [a, b] = n >= 7 ? ['Mi web', 'saca un'] : n >= 5 ? ['Mi web', 'aprueba con un'] : ['Mi web', 'suspende. Por ahora.'];
+  let s = 128; x.font = `500 ${s}px Outfit, system-ui, sans-serif`; if ('letterSpacing' in x) x.letterSpacing = '-5px'; const w = x.measureText(b).width; if (w > 912) s *= 912 / w; const ls = -.04 * s + 'px';
+  tx(a, 78, 300, `500 ${s}px`, '#1D1D1F', ls); tx(b, 78, 300 + s, `500 ${s}px`, '#1D1D1F', ls);
+  if (num3d) { const an = 1080, al = an * num3d.height / num3d.width; x.drawImage(num3d, (W - an) / 2, 800 - al / 2 + 10, an, al); }
+  else { x.textAlign = 'center'; tx(num(n), W / 2, 930, '700 400px', '#1D1D1F', '-16px'); x.textAlign = 'left'; }
+  let d = quien(); x.font = '400 36px Outfit, system-ui, sans-serif'; if ('letterSpacing' in x) x.letterSpacing = '0px'; while (x.measureText(d).width > 440 && d.length > 4) d = d.replace(/….*$/, '').slice(0, -1) + '…';
+  tx('¿Y la tuya?', 84, 1206, '400 36px', '#6E6E73'); tx('avylon.es/examen', 84, 1262, '500 44px', '#1D1D1F', '-1px'); x.textAlign = 'right'; tx(d, W - 84, 1262, '400 36px', '#6E6E73'); x.textAlign = 'left';
+  return new Promise((res, rej) => c.toBlob(q => q ? res(new File([q], `nota-${num(n).replace(',', '-')}-avylon.jpg`, { type: 'image/jpeg' })) : rej(Error('imagen')), 'image/jpeg', .94));
+}
 async function comparte(b) {
-  const t = `Mi web ha sacado un ${num(listo.nota)} en el examen de Avylon. ¿Y la tuya?`, u = 'https://www.avylon.es/examen';
-  try { if (navigator.share && matchMedia('(pointer:coarse)').matches) return await navigator.share({ text: t, url: u }); await navigator.clipboard.writeText(`${t} ${u}`); b.textContent = 'Copiado, pégalo donde quieras'; } catch (e) { if (e.name !== 'AbortError') b.textContent = 'No se ha podido copiar'; }
+  const caja = b.closest('.ex-fin'); let z = caja.nextElementSibling; if (z && z.classList.contains('cmp')) { z.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+  const m = turno, t = `Mi web ha sacado un ${num(listo.nota)} en el examen de Avylon. ¿Y la tuya?`, u = 'https://www.avylon.es/examen';
+  z = document.createElement('div'); z.className = 'cmp'; z.innerHTML = '<div class="cmp-i" role="status"><p>Forjando tu imagen…</p></div><div class="cmp-t"><h3 tabindex="-1">Tu nota, lista para compartir.</h3><p>Para historias, publicaciones o un mensaje. No lleva tus respuestas.</p><div class="cmp-b"></div></div>'; caja.after(z);
+  z.scrollIntoView({ block: 'center', behavior: 'smooth' }); b.disabled = true;
+  const bs = z.querySelector('.cmp-b'), pone = (txt, fn, llena) => { const k = document.createElement('button'); k.type = 'button'; k.className = 'pill' + (llena ? ' llena' : ''); k.textContent = txt; k.addEventListener('click', () => fn(k)); bs.append(k); };
+  let f = null; try { f = await imagenNota(); } catch {} b.disabled = false; if (m !== turno || !z.isConnected) return;
+  const i = z.querySelector('.cmp-i');
+  if (f) { const url = URL.createObjectURL(f), im = new Image(); im.width = 1080; im.height = 1350; im.alt = `Imagen con la nota ${num(listo.nota)} de ${quien()}`; im.src = url; i.replaceChildren(im); i.classList.add('ya');
+    if (navigator.canShare && navigator.canShare({ files: [f] }) && matchMedia('(pointer:coarse)').matches) pone('Compartir', async () => { try { await navigator.share({ files: [f], text: `${t} ${u}` }); } catch {} }, true);
+    pone('Descargar', () => { const a = document.createElement('a'); a.href = url; a.download = f.name; a.click(); }, !bs.children.length);
+  } else { i.remove(); z.querySelector('h3').textContent = 'Comparte tu nota.'; z.querySelector('.cmp-t p').textContent = 'La imagen no se ha podido crear en este navegador, pero puedes copiar el texto.'; }
+  pone('Copiar texto y enlace', async k => { try { await navigator.clipboard.writeText(`${t} ${u}`); k.textContent = 'Copiado'; } catch { k.textContent = 'No se ha podido copiar'; } });
 }
 /* ---------- Abrir y cerrar ---------- */
 const resto = () => [...document.body.children].filter(e => e !== ex && !/^(SCRIPT|STYLE)$/.test(e.tagName));
