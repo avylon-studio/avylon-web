@@ -49,7 +49,7 @@ function pinta() {
   else if (q.nota) d = `<div class="nota" role="group" aria-labelledby="ex-h">${[...Array(10)].map((_, j) => `<button type="button" data-v="${j + 1}" aria-pressed="${R[k] === j + 1}" class="${R[k] === j + 1 ? 'on' : ''}" style="--b:${(j + 1) / 10}"><i></i><span>${j + 1}</span></button>`).join('')}</div>`;
   else if (q.url) d = `<form class="esc" novalidate><input name="v" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="url" maxlength="300" placeholder="tunegocio.com" aria-labelledby="ex-h" aria-describedby="ex-a" value="${esc(R.url)}"><p class="avisa" id="ex-a" role="status"></p><div class="fila"><button class="pill llena" type="submit">Corregir mi web</button></div><p class="sinweb">¿No tienes web? <button type="button" data-sin>Contáctanos y lo vemos</button></p></form>`;
   else d = `<form class="esc" novalidate><textarea name="v" rows="2" maxlength="${q.max}" placeholder="${esc(q.corta)}" aria-labelledby="ex-h" aria-describedby="ex-a">${esc(R[k])}</textarea><p class="avisa" id="ex-a" role="status"></p><div class="fila"><button class="pill llena" type="submit">Siguiente</button>${q.oblig ? '' : '<button type="button" class="salta" data-salta>Saltar</button>'}</div></form>`;
-  cambia(`<div class="ex-p"><div class="izq"><div class="cabp">${hueco(n)}<h2 id="ex-h" tabindex="-1">${pal(t)}</h2>${q.ay ? `<p class="ay">${esc(q.ay)}</p>` : ''}</div>${i ? '<button type="button" class="atras" data-atras>← Anterior</button>' : ''}</div><div class="der2">${d}</div></div>`, () => {
+  cambia(`<div class="ex-p"><div class="izq"><div class="cabp">${hueco(n)}<h2 id="ex-h" tabindex="-1">${pal(t)}</h2>${q.ay ? `<p class="ay">${esc(q.ay)}</p>` : ''}${i ? '' : '<p class="ay">Al terminar, nos llegan tus respuestas y tu nota. <a href="/politica-privacidad" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">Privacidad</a></p>'}</div>${i ? '<button type="button" class="atras" data-atras>← Anterior</button>' : ''}</div><div class="der2">${d}</div></div>`, () => {
     crEsp = null; pon(n); if (q.nota) regla(n);
     foco(q.o || q.nota || matchMedia('(pointer:coarse)').matches ? '#ex-h' : '[name=v]');
   });
@@ -108,7 +108,7 @@ async function corrige() {
   } catch { r = { ok: false, mensaje: 'No hemos podido corregir tu web ahora mismo. Prueba otra vez en un momento.' }; }
   await mínimo; clearInterval(reloj); if (m !== turno) return;
   if (!r || !r.ok) return fallo(r || {});
-  av(PASOS.length); setTimeout(() => m === turno && resultado(r), 700);
+  av(PASOS.length); setTimeout(() => { if (m === turno) { resultado(r); avisa(); } }, 700);
 }
 function fallo(r) {
   N.textContent = 'Examen'; 
@@ -174,10 +174,23 @@ function sinWeb() {
   <div class="b2 rv"><h3>La web que te encaja</h3><div class="enc"><p class="g">${K.tipo[0]}</p><p>${K.tipo[1]}</p><p class="ls"><a href="${K.tipo[2]}" target="_blank" rel="noopener">${K.tipo[3]}</a><a href="/blog/cuanto-cuesta-una-pagina-web-pamplona" target="_blank" rel="noopener">Cuánto cuesta una web</a></p></div></div>
   <div class="b2 rv"><h3>Tres cosas que no pueden faltar</h3><ol class="ca">${K.tres.map(c => `<li><h4>${c[0]}</h4><div><p>${c[1]}</p><p>${c[2]}</p></div></li>`).join('')}</ol></div>
   <div class="b2 rv"><h3>Lo que puedes hacer hoy, sin web</h3><ul class="bi">${K.hoy.map(b => `<li>${V}<span>${b}</span></li>`).join('')}</ul></div>
-  ${dejado('Hablemos.', 'Déjanos tus datos y te respondemos en menos de 24 horas con una idea para tu negocio.')}<div class="ex-fin"><button type="button" class="pill" data-otra>Empezar de nuevo</button></div></div>`, () => { crEsp = null; pon('NP'); foco('#ex-h'); });
+  ${dejado('Hablemos.', 'Déjanos tus datos y te respondemos en menos de 24 horas con una idea para tu negocio.')}<div class="ex-fin"><button type="button" class="pill" data-otra>Empezar de nuevo</button></div></div>`, () => { crEsp = null; pon('NP'); foco('#ex-h'); }); avisa();
 }
 /* ---------- Contacto: mismos canales que el formulario de la portada ---------- */
 const dejado = (h, p) => `<div class="dej rv"><div><h3>${h}</h3><p class="d">${p}</p></div><form class="fd" novalidate><label>Tu nombre<input name="nombre" autocomplete="name" maxlength="80" required></label><label>Tu correo<input name="email" type="email" autocomplete="email" maxlength="120" required></label><label>Teléfono, si prefieres que te llamemos<input name="tel" type="tel" autocomplete="tel" maxlength="30"></label><input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="ok"><input type="checkbox" name="acepto" required><span>He leído la <a href="/politica-privacidad" target="_blank" rel="noopener">política de privacidad</a> y quiero que me contestéis.</span></label><button class="pill llena" type="submit">Enviar</button><p class="est" role="status"></p></form></div>`;
+// Todo lo contestado, con su pregunta, y el resultado
+const quien = () => R.url ? R.url.replace(/^(https?:\/\/)?(www\.)?/i, '').replace(/\/.*$/, '') : R.negocio || 'sin web';
+const resumenEx = () => [R.negocio && 'Negocio: ' + R.negocio, R.url && 'Web: ' + R.url, listo && `Nota del examen: ${num(listo.nota)}${R.nota ? ` (él le ponía un ${R.nota})` : ''}${listo.ia ? '' : ' · sin IA, solo lo básico'}`, listo && 'Resumen: ' + listo.titular + '. ' + listo.resumen, listo && 'Cambios: ' + listo.cambios.map(c => c.titulo).join(' · '), !listo && R.consejos && 'Le hemos recomendado: ' + R.consejos, '', 'Lo que ha contestado:', ...(R.tiene === 'No' ? SIN : CON).filter(k => R[k] && !['negocio', 'url', 'nota'].includes(k)).map(k => `- ${Q[k].t} ${R[k]}`)].filter(x => x || x === '').join('\n');
+// Panel de Avylon y correo (script de Google, que además responde al cliente si ha dejado su correo)
+function manda(b) {
+  const J = (u, o, h) => fetch(u, { method: 'POST', headers: h, keepalive: true, signal: AbortSignal.timeout(60000), body: JSON.stringify(o) }).then(r => r.ok, () => false);
+  return [J('https://panel-avylon.webapp-project.com/api/solicitudes', { ...b, name: b.nombre, message: b.mensaje, origen: 'avylon.es/examen' }, { 'Content-Type': 'application/json' }), J('https://script.google.com/macros/s/AKfycbxOy1J5ssW-N7mKr7qV9tbFfwoOZ6H-GXorvWRYplr8Hb3pRTpIyuqEgBxNt9i_1Mc/exec', b)];
+}
+let avisado = '';
+function avisa() {
+  const k = JSON.stringify(R); if (!REAL || k === avisado) return; avisado = k; const t = `Examen web: ${quien()}${listo ? ' · ' + num(listo.nota) : ' · sin web'}`;
+  manda({ tipo: 'examen', nombre: t, email: '', negocio: R.negocio || '', servicio: 'Examen web', asunto: t, mensaje: resumenEx() + '\n\nNo ha dejado datos de contacto (si los deja, llegará otro aviso).' });
+}
 async function envia(f) {
   const est = f.querySelector('.est'), d = Object.fromEntries(new FormData(f)); if (f.dataset.va) return;
   if (!d.nombre.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) { est.textContent = 'Falta tu nombre o un correo válido.'; return; }
@@ -185,11 +198,8 @@ async function envia(f) {
   if (!REAL) { est.textContent = 'Vista previa: los envíos se activan en avylon.es.'; return; }
   if (d._honey) { est.textContent = 'Recibido.'; return; }
   f.dataset.va = 1; est.textContent = 'Enviando…';
-  const txt = ['Viene del examen web.', d.tel && 'Teléfono: ' + d.tel, R.negocio && 'Negocio: ' + R.negocio, R.url && 'Web: ' + R.url, listo && `Nota del examen: ${num(listo.nota)}${R.nota ? ` (él le ponía un ${R.nota})` : ''}`, listo && 'Cambios: ' + listo.cambios.map(c => c.titulo).join(' · '), !listo && R.consejos && 'Le hemos recomendado: ' + R.consejos, ...['objetivo', 'antiguedad', 'clientes', 'google', 'cambios', 'disgusto', 'donde', 'freno'].filter(k => R[k]).map(k => `${Q[k].t} ${R[k]}`)].filter(Boolean).join('\n');
-  const J = (u, b, o = {}) => fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, keepalive: true, signal: AbortSignal.timeout(90000), body: JSON.stringify(b), ...o }).then(r => r.ok, () => false);
-  const base = { nombre: d.nombre, email: d.email, negocio: R.negocio || '', servicio: 'Páginas web', mensaje: txt };
-  const L = [J('https://panel-avylon.webapp-project.com/api/solicitudes', { ...base, name: d.nombre, message: txt, origen: 'avylon.es/examen' }), J('https://formsubmit.co/ajax/avylon.solutions@gmail.com', { ...base, _subject: 'Examen web: ' + (R.url || R.negocio || d.nombre) })];
-  fetch('https://script.google.com/macros/s/AKfycbxOy1J5ssW-N7mKr7qV9tbFfwoOZ6H-GXorvWRYplr8Hb3pRTpIyuqEgBxNt9i_1Mc/exec', { method: 'POST', mode: 'no-cors', keepalive: true, body: JSON.stringify(base) }).catch(() => {}); // respuesta automática al cliente
+  const txt = [d.tel && 'Teléfono: ' + d.tel, resumenEx()].filter(Boolean).join('\n');
+  const L = manda({ nombre: d.nombre, email: d.email, negocio: R.negocio || '', servicio: 'Páginas web', mensaje: txt, asunto: `Contacto desde el examen: ${d.nombre} · ${quien()}${listo ? ' · ' + num(listo.nota) : ''}` });
   const ok = await new Promise(res => { let n = 0; L.forEach(p => p.then(v => v ? res(true) : ++n === 2 && res(false))); });
   if (ok) { f.innerHTML = '<p style="font-size:clamp(22px,2vw,30px);letter-spacing:-.03em;line-height:1.15" role="status" tabindex="-1">Recibido. Te respondemos en menos de 24 horas.</p>'; f.firstChild.focus(); } else { delete f.dataset.va; est.textContent = 'No se ha podido enviar. Escríbenos a avylon.solutions@gmail.com.'; }
 }
