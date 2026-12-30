@@ -2,7 +2,7 @@
 {
 const der = document.querySelector('.nav .der'), raiz = document.documentElement;
 if (der) {
-  const G = [['Servicios', '/#servicios'], ['Proyectos', '/proyectos'], ['Proceso', '/#proceso'], ['Blog', '/blog'], ['Nosotros', '/sobre-avylon'], ['Contacto', '/#contacto']];
+  const G = [['Servicios', '/#servicios'], ['Proyectos', '/proyectos'], ['Proceso', '/#proceso'], ['Examen', '/examen'], ['Blog', '/blog'], ['Nosotros', '/sobre-avylon'], ['Contacto', '/#contacto']];
   const S = [['Diseño web', '/diseno-web-pamplona'], ['Tiendas online', '/tiendas-online-pamplona'], ['Software a medida', '/software-a-medida-pamplona'], ['Automatizaciones', '/automatizaciones-pamplona'], ['Redes sociales', '/gestion-redes-sociales-pamplona'], ['Mantenimiento', '/mantenimiento-web-pamplona']];
   const b = document.createElement('button'); b.id = 'menu-b'; b.type = 'button'; b.setAttribute('aria-controls', 'menu');
   b.innerHTML = '<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M1 13H25"/><path d="M1 13H25"/></svg>'; der.append(b);
