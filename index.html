@@ -727,28 +727,28 @@ $('#frm').addEventListener('submit',async e=>{e.preventDefault();const f=e.targe
 let lenis=null;if(window.Lenis&&!matchMedia('(prefers-reduced-motion:reduce)').matches){lenis=new Lenis({lerp:.08});const r=t=>{lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r);
  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const d=$(a.getAttribute('href'));if(d){e.preventDefault();lenis.scrollTo(d,{duration:1.8})}}))}
 
-// Carga: progreso real (piezas 3D) + mínimo de 1,8 s
+// Carga: progreso real (piezas 3D), 1 s como poco y 2,4 s como mucho. Si el 3D aún no está, se entra igual y el cromo aparece al terminar
 {const C=$('#carga'),marca=C.querySelector('.marca'),pct=$('#pct'),lin=$('#c-lin'),tc=performance.now();
  marca.querySelectorAll('path,rect').forEach(e=>{const l=e.getTotalLength?e.getTotalLength():200;e.style.setProperty('--l',l)});
- let real=0;addEventListener('forja-progreso',e=>real=Math.max(real,e.detail));addEventListener('forja-lista',()=>real=1);setTimeout(()=>real=1,7000);
- let v=0;
+ let real=0;addEventListener('forja-progreso',e=>real=Math.max(real,e.detail));addEventListener('forja-lista',()=>real=1);setTimeout(()=>real=1,1900);
+ let v=0,ta=tc;
  let vista=false;try{vista=sessionStorage.getItem('avy-carga')==='1'}catch(_){}
- const MIN=vista||matchMedia('(prefers-reduced-motion:reduce)').matches?350:1800;if(vista){real=1}
- const tic=()=>{const tiempo=Math.min(1,(performance.now()-tc)/MIN),obj=Math.min(real,tiempo);v+=(obj-v)*.08;if(obj>=1&&v>.995)v=1;
+ const MIN=vista||matchMedia('(prefers-reduced-motion:reduce)').matches?350:1000;if(vista){real=1}
+ const tic=()=>{if(fuera)return;const ya=performance.now(),tiempo=Math.min(1,(ya-tc)/MIN),obj=Math.min(real,tiempo);v+=(obj-v)*(1-Math.exp(-(ya-ta)/90));ta=ya;if(obj>=1&&v>.985)v=1;
   marca.style.setProperty('--k',v);lin.style.transform=`scaleX(${v})`;marca.querySelectorAll('path,rect').forEach(e=>e.style.setProperty('--k',v));
   pct.textContent=String(Math.round(v*100)).padStart(3,'0');
-  if(v<1)requestAnimationFrame(tic);else fin()};tic();
- let fuera=false;function fin(){if(fuera)return;fuera=true;C.classList.add('lleno');try{sessionStorage.setItem('avy-carga','1')}catch(_){}
+  if(v<1)requestAnimationFrame(tic);else fin()};
+ let fuera=false;tic();setTimeout(fin,2400);function fin(){if(fuera)return;fuera=true;C.classList.add('lleno');try{sessionStorage.setItem('avy-carga','1')}catch(_){}
   setTimeout(()=>{C.classList.add('abre');document.body.classList.add('listo');window.__entrada=performance.now();window.dispatchEvent(new Event('carga-fuera'));
    $$('.hero .ln,.hero .rule,.hero .fade').forEach((e,i)=>setTimeout(()=>e.classList.add('in'),250+i*90));revela();sc();
-   setTimeout(()=>{C.style.display='none'},1400)},650)}}
+   setTimeout(()=>{C.style.display='none'},1400)},vista?150:300)}}
 }
 </script>
 <script>
 // Enlaces a otras páginas: navegamos por script (el visor de vista previa bloquea los clics normales)
 addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a');if(!a||a.closest('.sv-est')||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank')return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/^https?:$/.test(u.protocol)||u.pathname===location.pathname)return;e.preventDefault();e.stopImmediatePropagation();document.body.style.transition='opacity .45s';document.body.style.opacity='0';setTimeout(()=>location.assign(u.href),450)},true);
 </script>
-<script type="module" src="js/forja.js?v=movil1"></script>
 <script src="/js/menu.js?v=2" defer></script>
+<script type="module" src="js/forja.js?v=movil1"></script>
 </body>
 </html>
