@@ -222,7 +222,7 @@ function fisica(dt, hr) {
   PIEZAS.forEach((p, i) => {
     p.r = TACTIL ? Math.min(base * p.k, (suelo - techo) * p.k * 1.75) : base * p.k;
     if (ti < 0) { p.ini = false; return; }
-    if (!p.ini) { p.x = casas[i][0] * w; p.y = -p.r * 2 - i * h * .18; p.vx = (rnd() - .5) * 60; p.vy = 0; p.ini = true; }
+    if (!p.ini) { p.x = casas[i][0] * w; p.y = -p.r * 2 - i * h * .18; p.vx = (rnd() - .5) * 60; p.vy = 0; p.ini = true; if (quieto) { p.y = casas[i][1] * h; p.vx = 0; } }
     if (arrastre && arrastre.p === p && arrastre.modo === 'fisica') { const tx = ptr.x - hr.left, ty = ptr.y - hr.top; p.vx = (tx - p.x) / Math.max(dt, .001) * .6; p.vy = (ty - p.y) / Math.max(dt, .001) * .6; p.x += (tx - p.x) * .35; p.y += (ty - p.y) * .35; return; }
     // vuelta suave a casa + deriva
     p.vx += ((casas[i][0] * w - p.x) * .35 + Math.sin(T * .5 + i * 2) * 14) * dt; p.vy += ((casas[i][1] * h - p.y) * .35 + Math.cos(T * .4 + i) * 14) * dt;
@@ -315,11 +315,19 @@ function pintaForja(dt, v) {
 let T = 0, last = performance.now(), ly = scrollY, vel = 0, lento = 0, rapido = 0;
 const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const tmpV = new THREE.Vector3(); let grupo = '', anclaY = 0, habia = true;
+// Modo tranquilo: si el equipo no puede con el 3D (varios fotogramas seguidos de más de 120 ms), el cromo se queda quieto y solo se repinta al bajar o tocar
+let quieto = false, pesado = 0, restan = 0, pedido = false, asentado = false;
+const pide = n => { if (!quieto) return; restan = Math.max(restan, n); if (!pedido) { pedido = true; requestAnimationFrame(frame); } };
+function calma() { quieto = true; DPR = Math.min(1, DPRMAX); R.setPixelRatio(DPR); tam(); restan = 2;
+  let t = 0; const mueve = () => { pide(1); clearTimeout(t); t = setTimeout(() => pide(2), 250); };
+  ['scroll', 'resize', 'pointermove', 'pointerdown', 'pointerup'].forEach(e => addEventListener(e, mueve, { passive: true })); addEventListener('carga-fuera', () => pide(2)); }
 function aMundo(x, y) { return tmpV.set((x - W / 2) * wpp, -(y - OY - CH / 2) * wpp, 0); }
 function frame(now) {
   const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now; T += reduce ? 0 : dt;
+  if (!quieto) { pesado = raw > .12 ? pesado + 1 : 0; if (pesado >= 5) calma(); }
   if (raw > .024) { lento++; rapido = 0; } else if (raw < .0175) { rapido++; lento = 0; }
   if (medir) tam();
+  if (quieto) lento = rapido = 0;
   if (lento > 20 && DPR > DPRMIN) { DPR = Math.max(DPRMIN, DPR - .25); R.setPixelRatio(DPR); tam(); lento = 0; } else if (!TACTIL && rapido > 300 && DPR < DPRMAX) { DPR += .25; R.setPixelRatio(DPR); tam(); rapido = 0; }
   const y = scrollY; colocaLienzo(y); vel += ((y - ly) / Math.max(dt, .001) - vel) * .12; ly = y; const v = THREE.MathUtils.clamp(vel * .00012, -.3, .3);
   const hr = rectDe('.hero'), mr = rectDe('.mf'), F = window.FORJA || { i: 0, q: 0 };
@@ -328,7 +336,7 @@ function frame(now) {
   // En móvil cada grupo de piezas pertenece a su sección y entra y sale con ella: nada cruza por encima de los textos
   let salto = false, anclaDy = 0;
   if (TACTIL) { const sr = rectDe('.sv-pin'), g = hr && hr.bottom > -40 ? 'h' : sr && sr.top < H + PAD && sr.bottom > -PAD ? 'v' : wM0 > 0 ? 'm' : ''; wH = +(g === 'h'); wO = 0; wV = +(g === 'v'); wM = +(g === 'm'); salto = g !== grupo; grupo = g; if (sr) { anclaDy = sr.top - anclaY; anclaY = sr.top; } }
-  if (PIEZAS.length && hr) fisica(dt, hr);
+  if (PIEZAS.length && hr) { fisica(dt, hr); if (quieto && !asentado && window.__entrada) { asentado = true; PIEZAS.forEach(p => p.ini = false); fisica(0, hr); } }
   if (PIEZAS.length && mo) { if (wM > 0) monton(dt, mo); else PIEZAS.forEach(p => p.mini = false); }
   const cRect = rectDe('[data-ancla="centro"]');
   PIEZAS.forEach((p, i) => {
@@ -350,8 +358,8 @@ function frame(now) {
     x /= tot; yy /= tot; s /= tot; const k = Math.min(1, tot);
     // suavizado propio de cada pieza (para que los cambios de sitio se sientan físicos)
     if (TACTIL) { if (salto || wV < 1) { p.sx = x; p.sy = yy; p.ss = s; } else p.sy += anclaDy; }
-    const rig = (wH > .9 || p.w.monton > .9) ? 30 : 7; p.sx = p.sx === undefined ? x : p.sx + (x - p.sx) * Math.min(1, dt * rig); p.sy = p.sy === undefined ? yy : p.sy + (yy - p.sy) * Math.min(1, dt * rig);
-    p.ss = p.ss === undefined ? s : p.ss + (s * k - p.ss) * Math.min(1, dt * 6);
+    const rig = quieto ? 1e3 : (wH > .9 || p.w.monton > .9) ? 30 : 7; p.sx = p.sx === undefined ? x : p.sx + (x - p.sx) * Math.min(1, dt * rig); p.sy = p.sy === undefined ? yy : p.sy + (yy - p.sy) * Math.min(1, dt * rig);
+    p.ss = p.ss === undefined ? s : p.ss + (s * k - p.ss) * Math.min(1, quieto ? 1 : dt * 6);
     p.grp.position.copy(aMundo(p.sx, p.sy)); p.grp.scale.setScalar(Math.max(.0001, p.ss * wpp));
     // rotación
     if (arrastre && arrastre.p === p && arrastre.modo === 'giro') { p.giro += ptr.vx * .012; ptr.vx *= .5; }
@@ -381,6 +389,7 @@ function frame(now) {
   });
   // si no hay ninguna pieza a la vista no se pinta (ahorra batería)
   const hay = scene.children.some(o => o.visible && (o.isGroup || o.isMesh)); if (hay || habia) R.render(scene, cam); habia = hay;
-  requestAnimationFrame(frame);
+  if (!quieto) return requestAnimationFrame(frame);
+  pedido = false; if (--restan > 0) pide(restan);
 }
 crear().catch(e => console.error('Avylon forja', e)).finally(() => requestAnimationFrame(frame));
