@@ -64,6 +64,7 @@ C.addEventListener('click', e => {
   else if ('sin' in b.dataset) { R.tiene = 'No'; sinWeb(); }
   else if ('otra' in b.dataset) { R = {}; i = 0; pinta(); }
   else if ('rep' in b.dataset) { i = CON.length - 1; pinta(); }
+  else if ('mide' in b.dataset) corrige();
   else if ('com' in b.dataset) comparte(b);
 });
 C.addEventListener('submit', e => {
@@ -118,10 +119,12 @@ const num = n => String(n).replace('.', ','), AREAS = { velocidad: 'Velocidad', 
 function resultado(r) {
   listo = r; N.textContent = 'Tu nota'; const d = R.nota ? r.nota - R.nota : null;
   const tu = d === null ? '' : Math.abs(d) < .75 ? `Tú le ponías un ${R.nota}. Casi clavado.` : d < 0 ? `Tú le ponías un ${R.nota}. Somos algo más duros.` : `Tú le ponías un ${R.nota}. Vale más de lo que creías.`;
+  const F = r.faltan || [], fal = F.map(k => AREAS[k].toLowerCase()), juntas = fal.length > 1 ? fal.slice(0, -1).join(', ') + ' y ' + fal[fal.length - 1] : fal[0];
+  const prov = F.length ? `<div class="prov"><p><b>Nota provisional.</b> No hemos podido medir: ${juntas}. La nota sale solo de lo demás y puede cambiar.</p>${r.repetir ? '<button type="button" class="pill" data-mide>Medir otra vez</button>' : ''}</div>` : '';
   cambia(`<div class="res">
   <div class="cab"><div role="img" aria-label="${num(r.nota)} sobre 10">${hueco(num(r.nota), 'gr')}</div>
-  <div><p class="lb">${esc(r.web)}</p><h2 id="ex-h" tabindex="-1">${pal(r.titular)}</h2><p class="sum">${esc(r.resumen)}</p>${tu ? `<p class="tu">${tu}</p>` : ''}</div></div>
-  <div class="b2 rv"><h3>Nota por partes</h3><div class="ar">${Object.keys(AREAS).filter(k => r.areas[k] != null).map(k => `<div><span>${AREAS[k]}</span><i style="--v:${r.areas[k]}"></i><b>${num(r.areas[k])}</b></div>`).join('')}</div></div>
+  <div><p class="lb">${esc(r.web)}</p><h2 id="ex-h" tabindex="-1">${pal(r.titular)}</h2><p class="sum">${esc(r.resumen)}</p>${tu ? `<p class="tu">${tu}</p>` : ''}${prov}</div></div>
+  <div class="b2 rv"><h3>Nota por partes</h3><div class="ar">${Object.keys(AREAS).filter(k => r.areas[k] != null || F.includes(k)).map(k => r.areas[k] == null ? `<div class="sin"><span>${AREAS[k]}</span><em>No se ha podido medir</em></div>` : `<div><span>${AREAS[k]}</span><i style="--v:${r.areas[k]}"></i><b>${num(r.areas[k])}</b></div>`).join('')}</div></div>
   ${r.contraste && r.contraste.length ? `<div class="b2 rv"><h3>Lo que dices y lo que vemos</h3><dl class="con">${r.contraste.map(c => `<div><dt>${esc(c.dices)}</dt><dd>${esc(c.vemos)}</dd></div>`).join('')}</dl></div>` : ''}
   ${r.cambios.length ? `<div class="b2 rv"><h3>Lo que más se notaría cambiar</h3><ol class="ca">${r.cambios.map(c => `<li><h4>${esc(c.titulo)}</h4><div><p>${esc(c.porque)}</p>${c.como ? `<p>${esc(c.como)}</p>` : ''}</div></li>`).join('')}</ol></div>` : ''}
   ${r.bien.length ? `<div class="b2 rv"><h3>Lo que ya funciona</h3><ul class="bi">${r.bien.map(b => `<li>${V}<span>${esc(b)}</span></li>`).join('')}</ul></div>` : ''}
@@ -180,7 +183,7 @@ function sinWeb() {
 const dejado = (h, p) => `<div class="dej rv"><div><h3>${h}</h3><p class="d">${p}</p></div><form class="fd" novalidate><label>Tu nombre<input name="nombre" autocomplete="name" maxlength="80" required></label><label>Tu correo<input name="email" type="email" autocomplete="email" maxlength="120" required></label><label>Teléfono, si prefieres que te llamemos<input name="tel" type="tel" autocomplete="tel" maxlength="30"></label><input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="ok"><input type="checkbox" name="acepto" required><span>He leído la <a href="/politica-privacidad" target="_blank" rel="noopener">política de privacidad</a> y quiero que me contestéis.</span></label><button class="pill llena" type="submit">Enviar</button><p class="est" role="status"></p></form></div>`;
 // Todo lo contestado, con su pregunta, y el resultado
 const quien = () => R.url ? R.url.replace(/^(https?:\/\/)?(www\.)?/i, '').replace(/\/.*$/, '') : R.negocio || 'sin web';
-const resumenEx = () => [R.negocio && 'Negocio: ' + R.negocio, R.url && 'Web: ' + R.url, listo && `Nota del examen: ${num(listo.nota)}${R.nota ? ` (él le ponía un ${R.nota})` : ''}${listo.ia ? '' : ' · sin IA, solo lo básico'}`, listo && 'Resumen: ' + listo.titular + '. ' + listo.resumen, listo && 'Cambios: ' + listo.cambios.map(c => c.titulo).join(' · '), !listo && R.consejos && 'Le hemos recomendado: ' + R.consejos, '', 'Lo que ha contestado:', ...(R.tiene === 'No' ? SIN : CON).filter(k => R[k] && !['negocio', 'url', 'nota'].includes(k)).map(k => `- ${Q[k].t} ${R[k]}`)].filter(x => x || x === '').join('\n');
+const resumenEx = () => [R.negocio && 'Negocio: ' + R.negocio, R.url && 'Web: ' + R.url, listo && `Nota del examen: ${num(listo.nota)}${R.nota ? ` (él le ponía un ${R.nota})` : ''}${listo.ia ? '' : ' · sin IA, solo lo básico'}`, listo && listo.faltan?.length && 'NOTA PROVISIONAL, sin medir: ' + listo.faltan.map(k => AREAS[k]).join(', '), listo && 'Resumen: ' + listo.titular + '. ' + listo.resumen, listo && 'Cambios: ' + listo.cambios.map(c => c.titulo).join(' · '), !listo && R.consejos && 'Le hemos recomendado: ' + R.consejos, '', 'Lo que ha contestado:', ...(R.tiene === 'No' ? SIN : CON).filter(k => R[k] && !['negocio', 'url', 'nota'].includes(k)).map(k => `- ${Q[k].t} ${R[k]}`)].filter(x => x || x === '').join('\n');
 // Panel de Avylon y correo (script de Google, que además responde al cliente si ha dejado su correo)
 function manda(b) {
   const J = (u, o, h) => fetch(u, { method: 'POST', headers: h, keepalive: true, signal: AbortSignal.timeout(60000), body: JSON.stringify(o) }).then(r => r.ok, () => false);
@@ -188,7 +191,7 @@ function manda(b) {
 }
 let avisado = '';
 function avisa() {
-  const k = JSON.stringify(R); if (!REAL || k === avisado) return; avisado = k; const t = `Examen web: ${quien()}${listo ? ' · ' + num(listo.nota) : ' · sin web'}`;
+  const k = JSON.stringify(R) + (listo ? listo.nota : ''); if (!REAL || k === avisado) return; avisado = k; const t = `Examen web: ${quien()}${listo ? ' · ' + num(listo.nota) + (listo.faltan?.length ? ' (provisional)' : '') : ' · sin web'}`;
   manda({ tipo: 'examen', nombre: t, email: '', negocio: R.negocio || '', servicio: 'Examen web', asunto: t, mensaje: resumenEx() + '\n\nNo ha dejado datos de contacto (si los deja, llegará otro aviso).' });
 }
 async function envia(f) {
