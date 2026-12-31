@@ -23,7 +23,7 @@ function estudio() {
   ];
   const rad = Math.PI / 180;
   for (let j = 0; j < H2; j++) {
-    const el = (.5 - (j + .5) / H2) * 180;
+    const el = (.5 - (j + .5) / H2) * 180, ce = Math.cos(el * rad), LF = L.filter(l => Math.abs(el - l[1]) - l[3] / 2 < l[5]); // solo las luces que tocan esta fila
     for (let i = 0; i < W2; i++) {
       const az = ((i + .5) / W2) * 360 - 180;
       // cúpula
@@ -32,8 +32,8 @@ function estudio() {
       else if (el > -3) c = .015;
       else { const t = Math.min(1, (-el - 3) / 40); c = .07 * (1 - t) + .01; }
       let mult = 1, add = 0;
-      for (const [la, le, lw, lh, li, ls] of L) {
-        let da = az - la; da = ((da + 540) % 360) - 180; da *= Math.cos(el * rad);
+      for (const [la, le, lw, lh, li, ls] of LF) {
+        let da = az - la; da = ((da + 540) % 360) - 180; da *= ce;
         const de = el - le;
         const ex = Math.abs(da) - lw / 2, ey = Math.abs(de) - lh / 2;
         const out = Math.max(ex, ey);
@@ -113,7 +113,9 @@ const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector
 function moverGotas(ins, T, v) { ins.userData.p.forEach((p, k) => { const a = p.a + T * p.v * .6; V.set(Math.cos(a) * p.r, p.y + Math.sin(T * .7 + p.ph) * .06 - v * p.s * 6, Math.sin(a) * p.r * .55 + p.z * .3); S3.setScalar(p.s); M4.compose(V, Q, S3); ins.setMatrixAt(k, M4); }); ins.instanceMatrix.needsUpdate = true; }
 
 async function crear() {
-  let hechos = 0; const [gA, gS, gL] = await Promise.all(['anillo', 'asterisco', 'lambda'].map(n => cargar(n).then(g => { hechos++; progreso(.2 + hechos * .25); return g; })));
+  let hechos = 0; const conLambda = !!document.querySelector('[data-3d="lambda"]'), [gA, gS] = await Promise.all(['anillo', 'asterisco'].map(n => cargar(n).then(g => { hechos++; progreso(.2 + hechos * .35); return g; })));
+  // la lambda sale más abajo en la página: se pide después y no retrasa la entrada
+  const pLambda = conLambda && cargar('lambda');
   const placa = norm(new RoundedBoxGeometry(2.3, 1.5, .3, 8, .13));
   const cubo = norm(new RoundedBoxGeometry(1.35, 1.35, 1.35, 8, .26));
   const caps = norm(new THREE.CapsuleGeometry(.46, 1.35, 24, 72)); caps.rotateZ(Math.PI / 2);
@@ -130,7 +132,7 @@ async function crear() {
       x: 0, y: 0, vx: 0, vy: 0, r: 1, ini: false, k: [.17, .14, .16, .15, .13][i] * (innerWidth < 800 ? .62 : 1) });
   });
   // piezas de escenario fijas en huecos [data-3d]
-  const G = { anillo: gA ? norm(gA.clone()) : toro(), asterisco: gS ? norm(gS.clone()) : estrella(), lambda: gL ? norm(gL) : estrella(), placa, cubo, capsula: caps };
+  const G = { anillo: gA ? norm(gA.clone()) : toro(), asterisco: gS ? norm(gS.clone()) : estrella(), lambda: estrella(), placa, cubo, capsula: caps };
   const MAT = { placa: MP, cubo: MC, capsula: MK };
   document.querySelectorAll('[data-3d]').forEach((el, i) => {
     const tipo = el.dataset['3d']; let m = MAT[tipo] || CROMO;
@@ -141,6 +143,7 @@ async function crear() {
     const grp = new THREE.Group(), mesh = new THREE.Mesh(G[tipo] || G.asterisco, m); mesh.userData.hueco = HUECOS.length; grp.add(mesh); const gt = gotas(+el.dataset.gotas || 14); grp.add(gt); scene.add(grp);
     HUECOS.push({ el, grp, mesh, gt, sm: sombra(), modo: el.dataset.modo || 'gira', i, rx: 0, ry: 0, model: tipo, base: { placa: -.2, cubo: -.4, anillo: 1.1, asterisco: .1, capsula: -.2, lambda: .05 }[tipo] || 0 });
   });
+  if (pLambda) { const hs = HUECOS.filter(h => h.model === 'lambda'); hs.forEach(h => h.mesh.visible = false); pLambda.then(g => { if (g) norm(g); hs.forEach(h => { if (g) h.mesh.geometry = g; h.mesh.visible = true; }); pide(2); }); }
   crearForja();
   document.documentElement.classList.add('gl-ok'); window.dispatchEvent(new Event('forja-lista'));
 }
