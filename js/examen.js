@@ -66,6 +66,7 @@ C.addEventListener('click', e => {
   else if ('rep' in b.dataset) { i = CON.length - 1; pinta(); }
   else if ('mide' in b.dataset) corrige();
   else if ('com' in b.dataset) comparte(b);
+  else if ('pdf' in b.dataset) informe(b);
 });
 C.addEventListener('submit', e => {
   e.preventDefault(); if (ocupado) return; const f = e.target; if (f.matches('.fd')) return envia(f);
@@ -117,20 +118,20 @@ function fallo(r) {
 }
 const num = n => String(n).replace('.', ','), AREAS = { velocidad: 'Velocidad', movil: 'En el móvil', claridad: 'Se entiende', diseno: 'Diseño', contacto: 'Contactar', google: 'Google', confianza: 'Confianza' };
 function resultado(r) {
-  listo = r; N.textContent = 'Tu nota'; const d = R.nota ? r.nota - R.nota : null;
+  listo = r; r.fecha = r.fecha || Date.now(); N.textContent = 'Tu nota'; const d = R.nota ? r.nota - R.nota : null;
   const tu = d === null ? '' : Math.abs(d) < .75 ? `Tú le ponías un ${R.nota}. Casi clavado.` : d < 0 ? `Tú le ponías un ${R.nota}. Somos algo más duros.` : `Tú le ponías un ${R.nota}. Vale más de lo que creías.`;
   const F = r.faltan || [], fal = F.map(k => AREAS[k].toLowerCase()), juntas = fal.length > 1 ? fal.slice(0, -1).join(', ') + ' y ' + fal[fal.length - 1] : fal[0];
   const prov = F.length ? `<div class="prov"><p><b>Nota provisional.</b> No hemos podido medir: ${juntas}. La nota sale solo de lo demás y puede cambiar.</p>${r.repetir ? '<button type="button" class="pill" data-mide>Medir otra vez</button>' : ''}</div>` : '';
   cambia(`<div class="res">
   <div class="cab"><div role="img" aria-label="${num(r.nota)} sobre 10">${hueco(num(r.nota), 'gr')}</div>
-  <div><p class="lb">${esc(r.web)}</p><h2 id="ex-h" tabindex="-1">${pal(r.titular)}</h2><p class="sum">${esc(r.resumen)}</p>${tu ? `<p class="tu">${tu}</p>` : ''}${prov}</div></div>
+  <div><p class="lb">${esc(r.web)}</p><h2 id="ex-h" tabindex="-1">${pal(r.titular)}</h2><p class="sum">${esc(r.resumen)}</p>${tu ? `<p class="tu">${tu}</p>` : ''}${prov}<div class="inf"><button type="button" class="pill llena" data-pdf>Descargar informe en PDF</button></div></div></div>
   <div class="b2 rv"><h3>Nota por partes</h3><div class="ar">${Object.keys(AREAS).filter(k => r.areas[k] != null || F.includes(k)).map(k => r.areas[k] == null ? `<div class="sin"><span>${AREAS[k]}</span><em>No se ha podido medir</em></div>` : `<div><span>${AREAS[k]}</span><i style="--v:${r.areas[k]}"></i><b>${num(r.areas[k])}</b></div>`).join('')}</div></div>
   ${r.contraste && r.contraste.length ? `<div class="b2 rv"><h3>Lo que dices y lo que vemos</h3><dl class="con">${r.contraste.map(c => `<div><dt>${esc(c.dices)}</dt><dd>${esc(c.vemos)}</dd></div>`).join('')}</dl></div>` : ''}
   ${r.cambios.length ? `<div class="b2 rv"><h3>Lo que más se notaría cambiar</h3><ol class="ca">${r.cambios.map(c => `<li><h4>${esc(c.titulo)}</h4><div><p>${esc(c.porque)}</p>${c.como ? `<p>${esc(c.como)}</p>` : ''}</div></li>`).join('')}</ol></div>` : ''}
   ${r.bien.length ? `<div class="b2 rv"><h3>Lo que ya funciona</h3><ul class="bi">${r.bien.map(b => `<li>${V}<span>${esc(b)}</span></li>`).join('')}</ul></div>` : ''}
   ${r.captura ? `<div class="b2 rv"><h3>Así se ve en un móvil</h3><div class="cap"><img src="${esc(r.captura)}" alt="Captura de ${esc(r.web)} en un móvil"></div></div>` : ''}
   ${dejado('¿La subimos de nota?', 'Déjanos tus datos y te decimos cómo lo haríamos y cuánto costaría. Sin compromiso.')}
-  <div class="ex-fin"><button type="button" class="pill" data-com>Compartir mi nota</button><button type="button" class="pill" data-otra>Examinar otra web</button></div>
+  <div class="ex-fin"><button type="button" class="pill llena" data-pdf>Descargar informe en PDF</button><button type="button" class="pill" data-com>Compartir mi nota</button><button type="button" class="pill" data-otra>Examinar otra web</button></div>
   <p class="pie-r">${r.pie || 'Hemos mirado la portada y poco más, de forma automática'}${r.ia ? ' y con ayuda de inteligencia artificial' : ''}. Puede equivocarse: es una orientación, no una auditoría completa.</p></div>`, () => { crEsp = null; pon(num(r.nota)); setTimeout(() => cr && cr.golpe(1, 0), 700); foco('#ex-h'); });
 }
 /* ---------- Recomendaciones para quien no tiene web ---------- */
@@ -185,14 +186,14 @@ const dejado = (h, p) => `<div class="dej rv"><div><h3>${h}</h3><p class="d">${p
 const quien = () => R.url ? R.url.replace(/^(https?:\/\/)?(www\.)?/i, '').replace(/\/.*$/, '') : R.negocio || 'sin web';
 const resumenEx = () => [R.negocio && 'Negocio: ' + R.negocio, R.url && 'Web: ' + R.url, listo && `Nota del examen: ${num(listo.nota)}${R.nota ? ` (él le ponía un ${R.nota})` : ''}${listo.ia ? '' : ' · sin IA, solo lo básico'}`, listo && listo.faltan?.length && 'NOTA PROVISIONAL, sin medir: ' + listo.faltan.map(k => AREAS[k]).join(', '), listo && 'Resumen: ' + listo.titular + '. ' + listo.resumen, listo && 'Cambios: ' + listo.cambios.map(c => c.titulo).join(' · '), !listo && R.consejos && 'Le hemos recomendado: ' + R.consejos, '', 'Lo que ha contestado:', ...(R.tiene === 'No' ? SIN : CON).filter(k => R[k] && !['negocio', 'url', 'nota'].includes(k)).map(k => `- ${Q[k].t} ${R[k]}`)].filter(x => x || x === '').join('\n');
 // Panel de Avylon y correo (script de Google, que además responde al cliente si ha dejado su correo)
-function manda(b) {
+function manda(b, inf) {
   const J = (u, o, h) => fetch(u, { method: 'POST', headers: h, keepalive: true, signal: AbortSignal.timeout(60000), body: JSON.stringify(o) }).then(r => r.ok, () => false);
-  return [J('https://panel-avylon.webapp-project.com/api/solicitudes', { ...b, name: b.nombre, message: b.mensaje, origen: 'avylon.es/examen' }, { 'Content-Type': 'application/json' }), J('https://script.google.com/macros/s/AKfycbxOy1J5ssW-N7mKr7qV9tbFfwoOZ6H-GXorvWRYplr8Hb3pRTpIyuqEgBxNt9i_1Mc/exec', b)];
+  return [J('https://panel-avylon.webapp-project.com/api/solicitudes', { ...b, name: b.nombre, message: b.mensaje, origen: 'avylon.es/examen', ...(inf && { informe: inf }) }, { 'Content-Type': 'application/json' }), J('https://script.google.com/macros/s/AKfycbxOy1J5ssW-N7mKr7qV9tbFfwoOZ6H-GXorvWRYplr8Hb3pRTpIyuqEgBxNt9i_1Mc/exec', inf ? { ...b, mensaje: b.mensaje + '\n\nInforme en PDF: ' + inf } : b)];
 }
 let avisado = '';
-function avisa() {
-  const k = JSON.stringify(R) + (listo ? listo.nota : ''); if (!REAL || k === avisado) return; avisado = k; const t = `Examen web: ${quien()}${listo ? ' · ' + num(listo.nota) + (listo.faltan?.length ? ' (provisional)' : '') : ' · sin web'}`;
-  manda({ tipo: 'examen', nombre: t, email: '', negocio: R.negocio || '', servicio: 'Examen web', asunto: t, mensaje: resumenEx() + '\n\nNo ha dejado datos de contacto (si los deja, llegará otro aviso).' });
+async function avisa() {
+  const k = JSON.stringify(R) + (listo ? listo.nota : ''); if (!REAL || k === avisado) return; avisado = k; const q = quien(), l = listo, neg = R.negocio || '', txt = resumenEx(), inf = await enlace(); const t = `Examen web: ${q}${l ? ' · ' + num(l.nota) + (l.faltan?.length ? ' (provisional)' : '') : ' · sin web'}`;
+  manda({ tipo: 'examen', nombre: t, email: '', negocio: neg, servicio: 'Examen web', asunto: t, mensaje: txt + '\n\nNo ha dejado datos de contacto (si los deja, llegará otro aviso).' }, inf);
 }
 async function envia(f) {
   const est = f.querySelector('.est'), d = Object.fromEntries(new FormData(f)); if (f.dataset.va) return;
@@ -202,7 +203,7 @@ async function envia(f) {
   if (d._honey) { est.textContent = 'Recibido.'; return; }
   f.dataset.va = 1; est.textContent = 'Enviando…';
   const txt = [d.tel && 'Teléfono: ' + d.tel, resumenEx()].filter(Boolean).join('\n');
-  const L = manda({ nombre: d.nombre, email: d.email, negocio: R.negocio || '', servicio: 'Páginas web', mensaje: txt, asunto: `Contacto desde el examen: ${d.nombre} · ${quien()}${listo ? ' · ' + num(listo.nota) : ''}` });
+  const inf = await enlace(), L = manda({ nombre: d.nombre, email: d.email, negocio: R.negocio || '', servicio: 'Páginas web', mensaje: txt, asunto: `Contacto desde el examen: ${d.nombre} · ${quien()}${listo ? ' · ' + num(listo.nota) : ''}` }, inf);
   const ok = await new Promise(res => { let n = 0; L.forEach(p => p.then(v => v ? res(true) : ++n === 2 && res(false))); });
   if (ok) { f.innerHTML = '<p style="font-size:clamp(22px,2vw,30px);letter-spacing:-.03em;line-height:1.15" role="status" tabindex="-1">Recibido. Te respondemos en menos de 24 horas.</p>'; f.firstChild.focus(); } else { delete f.dataset.va; est.textContent = 'No se ha podido enviar. Escríbenos a avylon.solutions@gmail.com.'; }
 }
@@ -246,6 +247,38 @@ async function comparte(b) {
   } else { i.remove(); z.querySelector('h3').textContent = 'Comparte tu nota.'; z.querySelector('.cmp-t p').textContent = 'La imagen no se ha podido crear en este navegador, pero puedes copiar el texto.'; }
   pone('Copiar texto y enlace', async k => { try { await navigator.clipboard.writeText(`${t} ${u}`); k.textContent = 'Copiado'; } catch { k.textContent = 'No se ha podido copiar'; } });
 }
+/* ---------- Informe en PDF: se fabrica en el navegador, no se guarda en ningún sitio ---------- */
+let hojaPdf = null;
+async function informe(b) {
+  if (b.dataset.va) return; const t = b.textContent, r = listo, m = turno; b.dataset.va = 1; b.setAttribute('aria-busy', 'true'); b.textContent = 'Preparando el informe…';
+  try {
+    if (!hojaPdf || hojaPdf.r !== r) {
+      if (!window.InformeAvylon) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = (window.RAIZ || '') + 'js/informe.js?v=1'; s.onload = ok; s.onerror = () => { s.remove(); no(Error('informe')); }; document.head.append(s); });
+      const n = await numeroCromo(num(r.nota)); let cromo = null; if (n) { const k = document.createElement('canvas'); k.width = n.width; k.height = n.height; const g = k.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, k.width, k.height); g.drawImage(n, 0, 0); cromo = { url: k.toDataURL('image/jpeg', .93), width: n.width, height: n.height }; }
+      hojaPdf = { r, f: await window.InformeAvylon({ r, suya: R.nota, areas: AREAS, num, cromo }) };
+    }
+    if (m !== turno) return;
+    const u = URL.createObjectURL(hojaPdf.f), a = document.createElement('a'); a.href = u; a.download = hojaPdf.f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); b.textContent = 'Informe descargado';
+  } catch { b.textContent = 'No se ha podido crear. Prueba otra vez'; }
+  finally { delete b.dataset.va; b.removeAttribute('aria-busy'); setTimeout(() => { if (b.isConnected) b.textContent = t; }, 3200); }
+}
+/* ---------- Enlace al informe: el resultado entero va dentro de la dirección, sin guardarlo en ningún servidor ---------- */
+const ORD = Object.keys(AREAS), pasa = async (b, t) => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(t)).arrayBuffer());
+async function enlace() {
+  if (!listo) return ''; const l = listo;
+  try {
+    const o = { d: l.fecha || Date.now(), w: l.web, n: l.nota, s: R.nota || 0, g: (R.negocio || '').slice(0, 200), i: l.ia ? 1 : 0, a: ORD.map(k => l.areas[k] ?? null), f: l.faltan || [], t: l.titular, r: l.resumen, b: l.bien, c: l.cambios.map(c => [c.titulo, c.porque, c.como || '']) };
+    const b = await pasa(new TextEncoder().encode(JSON.stringify(o)), new CompressionStream('deflate-raw')); let s = ''; b.forEach(x => { s += String.fromCharCode(x); });
+    return 'https://www.avylon.es/examen#informe=' + btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  } catch { return ''; }
+}
+async function abreInforme(h) {
+  let o; const S = (x, n) => String(x ?? '').slice(0, n), N10 = x => x === null || !Number.isFinite(+x) ? null : Math.max(0, Math.min(10, Math.round(+x * 10) / 10));
+  try { const b = Uint8Array.from(atob(h.slice(9).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)); o = JSON.parse(new TextDecoder().decode(await pasa(b, new DecompressionStream('deflate-raw')))); if (N10(o.n) === null || !Array.isArray(o.c) || !Array.isArray(o.b) || !Array.isArray(o.a)) throw 0; } catch { return empieza(); }
+  const areas = {}; ORD.forEach((k, j) => { areas[k] = N10(o.a[j] ?? null); });
+  R = { tiene: 'Sí', url: S(o.w, 120), negocio: S(o.g, 200), nota: N10(o.s) || undefined }; i = 0; C.innerHTML = '<i hidden></i>'; empieza();
+  resultado({ ok: true, fecha: +o.d > 1.7e12 && +o.d <= Date.now() + 864e5 ? +o.d : undefined, web: S(o.w, 120), nota: N10(o.n), ia: !!o.i, areas, faltan: (Array.isArray(o.f) ? o.f : []).filter(k => ORD.includes(k)), titular: S(o.t, 120), resumen: S(o.r, 520), bien: o.b.slice(0, 3).map(x => S(x, 260)), cambios: o.c.slice(0, 3).map(c => ({ titulo: S(c[0], 100), porque: S(c[1], 280), como: S(c[2], 280) })), contraste: [], captura: null });
+}
 /* ---------- Abrir y cerrar ---------- */
 const resto = () => [...document.body.children].filter(e => e !== ex && !/^(SCRIPT|STYLE)$/.test(e.tagName));
 function empieza(e) { e && e.preventDefault(); abre = document.activeElement; raiz.classList.add('en-examen'); ex.inert = false; forja(); cr && cr.anda(true); resto().forEach(x => { x.dataset.exI = x.inert ? 1 : ''; if (x.id !== 'cur') x.inert = true; }); if (!C.firstElementChild) pinta(); else foco('#ex-h'); if (location.hash !== '#empezar') try { history.pushState({ ex: 1 }, '', '#empezar'); } catch { /* visor */ } }
@@ -254,7 +287,7 @@ function cierra() { if (!raiz.classList.contains('en-examen')) return; if (histo
 addEventListener('popstate', () => { if (location.hash === '#empezar') empieza(); else if (raiz.classList.contains('en-examen')) oculta(); });
 ex.querySelector('#ex-x').addEventListener('click', cierra);
 document.querySelectorAll('[data-examen]').forEach(b => b.addEventListener('click', e => { e.stopImmediatePropagation(); empieza(e); }));
-if (location.hash === '#empezar') setTimeout(empieza, 300);
+if (location.hash === '#empezar') setTimeout(empieza, 300); else if (location.hash.startsWith('#informe=')) { const h = location.hash; setTimeout(() => abreInforme(h), 300); }
 
 function EJEMPLO(web) { return { ok: true, web, nota: 5.8, ia: true, areas: { velocidad: 4.1, movil: 7.2, claridad: 5, diseno: 5.5, contacto: 5, google: 6.3, confianza: 8 }, titular: 'Se ve bien, pero cuesta saber qué hacer', resumen: 'La portada carga con una foto grande y un «Bienvenidos», y hay que bajar bastante para encontrar los servicios. Quien entra con prisa desde el móvil no ve cómo pedir cita.', bien: ['La conexión es segura: aparece el candado.', 'Se adapta al móvil sin cortes.', 'El título para Google dice qué eres y dónde estás.'], cambios: [{ titulo: 'Un botón para pedir cita', porque: 'Quieres que la gente reserve, pero el teléfono solo está al pie y no se puede tocar para llamar.', como: 'Un botón fijo abajo en el móvil: «Pedir cita», directo a WhatsApp o a la reserva.' }, { titulo: 'Decir qué haces en la primera pantalla', porque: 'El titular es «Bienvenidos». No cuenta qué ofreces ni en qué barrio estás.', como: 'Cambiarlo por tu servicio y tu zona, con una frase que os distinga.' }, { titulo: 'Que abra más rápido', porque: 'Lo principal tarda unos 5,2 segundos en verse en un móvil normal.', como: 'Aligerar la foto de portada, que es lo que más pesa.' }], contraste: [{ dices: 'Quieres que la gente reserve.', vemos: 'El botón más visible lleva a la galería de fotos. Para pedir cita hay que bajar hasta el pie.' }, { dices: 'Lo que menos te gusta es cómo se ve en el móvil.', vemos: 'Se adapta bien. Lo que molesta es que la foto de portada ocupa toda la pantalla.' }], captura: null }; }
 }

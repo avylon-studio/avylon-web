@@ -150,3 +150,7 @@ body.p-examen .ph h1{line-height:.98}body.p-examen .ph h1 .w{padding-bottom:.2em
 @keyframes cmp{from{opacity:0;transform:scale(1.04)}}@keyframes late{from{opacity:.35}}
 @media (max-width:700px){.cmp{grid-template-columns:1fr}.cmp-i{max-width:320px}}
 @media (prefers-reduced-motion:reduce){.cmp-i img,.cmp-i:not(.ya) p{animation:none}}
+
+/* Informe en PDF */
+.res .inf{margin-top:26px}
+#ex [data-pdf][aria-busy]{opacity:.55}
